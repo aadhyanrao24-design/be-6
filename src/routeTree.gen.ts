@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Be6RealRangeRouteImport } from './routes/be-6-real-range'
+import { Route as ChargingRoadTripsRouteImport } from './routes/charging-road-trips'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Be6RealRangeRoute = Be6RealRangeRouteImport.update({
+  id: '/be-6-real-range',
+  path: '/be-6-real-range',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChargingRoadTripsRoute = ChargingRoadTripsRouteImport.update({
+  id: '/charging-road-trips',
+  path: '/charging-road-trips',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/be-6-real-range': typeof Be6RealRangeRoute
+  '/charging-road-trips': typeof ChargingRoadTripsRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/be-6-real-range': typeof Be6RealRangeRoute
+  '/charging-road-trips': typeof ChargingRoadTripsRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/be-6-real-range': typeof Be6RealRangeRoute
+  '/charging-road-trips': typeof ChargingRoadTripsRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/be-6-real-range' | '/charging-road-trips' | '/contact' | '/faq'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/be-6-real-range' | '/charging-road-trips' | '/contact' | '/faq'
+  id:
+    | '__root__'
+    | '/'
+    | '/be-6-real-range'
+    | '/charging-road-trips'
+    | '/contact'
+    | '/faq'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  Be6RealRangeRoute: typeof Be6RealRangeRoute
+  ChargingRoadTripsRoute: typeof ChargingRoadTripsRoute
+  ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/be-6-real-range': {
+      id: '/be-6-real-range'
+      path: '/be-6-real-range'
+      fullPath: '/be-6-real-range'
+      preLoaderRoute: typeof Be6RealRangeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/charging-road-trips': {
+      id: '/charging-road-trips'
+      path: '/charging-road-trips'
+      fullPath: '/charging-road-trips'
+      preLoaderRoute: typeof ChargingRoadTripsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  Be6RealRangeRoute: Be6RealRangeRoute,
+  ChargingRoadTripsRoute: ChargingRoadTripsRoute,
+  ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

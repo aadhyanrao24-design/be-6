@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">BE 6 SPORTEQ promotional video poster placeholder</title>
+  <desc id="description">Placeholder for a road-trip promotional video poster image.</desc>
+  <rect width="1200" height="675" fill="#171719" />
+  <path d="M0 500 320 410l190 45 235-146 455 97v269H0Z" fill="#222326" />
+  <path d="m0 535 290-72 210 42 251-152 449 93" fill="none" stroke="#45464a" stroke-width="2" />
+  <path d="M0 573h1200" fill="none" stroke="#c8102e" stroke-width="3" />
+  <path d="M650 0v675M0 337h1200" fill="none" stroke="#35363a" stroke-dasharray="5 12" stroke-width="1" />
+  <text x="72" y="115" fill="#c8102e" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="5">BE 6 SPORTEQ</text>
+  <text x="72" y="178" fill="#f3f3f3" font-family="Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="3">VIDEO POSTER PLACEHOLDER</text>
+  <text x="72" y="220" fill="#a5a6aa" font-family="Arial, sans-serif" font-size="18" letter-spacing="1">Replace with your road-trip film poster</text>
+</svg>

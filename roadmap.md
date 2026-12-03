@@ -1,0 +1,3 @@
+- [x] Translate the brief into five linked BE 6 SPORTEQ pages with shared navigation and disclosures.
+- [x] Add page-specific metadata, exact FAQ answers and structured data, and the demo-only test-drive form.
+- [ ] Verify all page routes, mobile layout, form behavior, and the preview build.
