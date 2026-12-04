@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 
 const navigation = [
   { label: "Home", to: "/" },
-  { label: "Real Range", to: "/be-6-real-range" },
+  { label: "BE 6 SPORTEQ", to: "/be-6-real-range" },
   { label: "Charging & Trips", to: "/charging-road-trips" },
-  { label: "FAQ", to: "/faq" },
+  { label: "FAQs", to: "/faq" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
@@ -124,11 +124,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand-mark" to="/" aria-label="BE 6 SPORTEQ home">
-          <span aria-hidden="true">BE</span>
-          <span>
-            BE 6 SPORTEQ
-            <small>MAHINDRA ELECTRIC</small>
-          </span>
+          <img src="/be6-sporteq-logo.png" width={492} height={146} alt="" />
         </Link>
         <nav className="desktop-navigation" aria-label="Main navigation">
           {navigation.map((item) => (
@@ -196,7 +192,7 @@ function SiteFooter() {
                 <Link to="/">Home</Link>
               </li>
               <li>
-                <Link to="/be-6-real-range">Real Range</Link>
+                <Link to="/be-6-real-range">BE 6 SPORTEQ</Link>
               </li>
               <li>
                 <Link to="/charging-road-trips">Charging &amp; Trips</Link>
@@ -207,7 +203,7 @@ function SiteFooter() {
             <p className="footer-heading">Support</p>
             <ul className="footer-links">
               <li>
-                <Link to="/faq">FAQ</Link>
+                <Link to="/faq">FAQs</Link>
               </li>
               <li>
                 <Link to="/contact">Contact</Link>
