@@ -3626,3 +3626,49 @@ main > div + .section > .wrap {
     border-radius: 1.1rem;
   }
 }
+
+
+/* Explicit inset for the full-width Trip Planner section on narrow screens.
+   The planner section is bare, so it needs its own outer gutter rather than
+   relying on the inner panel padding. */
+@media (max-width: 719px) {
+  main > section#trip-planner {
+    width: 100%;
+    padding-inline: 1.25rem;
+    box-sizing: border-box;
+  }
+
+  main > section#trip-planner > .wrap {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+    box-sizing: border-box;
+  }
+
+  main > section#trip-planner .planner {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 1.1rem;
+    border-radius: 1rem;
+  }
+
+  main > section#trip-planner .planner-form,
+  main > section#trip-planner .planner-field,
+  main > section#trip-planner .planner-input,
+  main > section#trip-planner .planner-prefs {
+    min-width: 0;
+    width: 100%;
+  }
+
+  main > section#trip-planner .planner-chips {
+    max-width: 100%;
+  }
+
+  main > section#trip-planner .planner-chip {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
