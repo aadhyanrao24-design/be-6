@@ -3215,3 +3215,20 @@ main > div + .section > .wrap {
 .read-more > span {
   display: inline;
 }
+
+/* Header: wordmark centred above the nav, emblem kept at the left edge. */
+.header-top {
+  position: relative;
+}
+
+.header-top .brand {
+  flex: 1;
+  justify-content: center;
+}
+
+.header-top .brand-emblem {
+  position: absolute;
+  top: 50%;
+  left: var(--gutter);
+  translate: 0 -50%;
+}
