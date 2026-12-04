@@ -24,6 +24,16 @@ const pages = [
     note: "Prices, claimed range, variants and warranty terms. The source for most figures here.",
   },
   {
+    name: "Autocar India, BE 6 road test",
+    url: "https://www.autocarindia.com/car-reviews-amp/mahindra-be-6-road-test-review-437526",
+    note: "Independent road-test measurements for the 79 kWh BE 6: 439 km city, 459 km highway and 449 km combined.",
+  },
+  {
+    name: "BE 6 SPORTEQ student project repository",
+    url: "https://github.com/aadhyanrao24-design/be-6",
+    note: "Public source-code repository for this student-built buyer guide; not an official Mahindra account.",
+  },
+  {
     name: "Charge_iN charging network",
     url: "https://www.mahindraelectricsuv.com/technology/Charge_IN.html",
     note: "Mahindra's own highway fast-charging network, station by station.",
@@ -107,7 +117,7 @@ function SourcesPage() {
         <SectionHead kicker="Independently tested" title="The road test we quote" />
         <div className="prose">
           <p>
-            Every tested range figure on this site comes from Autocar India&rsquo;s road test of the
+            Every tested range figure on this site comes from <a href="https://www.autocarindia.com/car-reviews-amp/mahindra-be-6-road-test-review-437526" target="_blank" rel="noopener noreferrer">Autocar India&rsquo;s independent BE 6 road test</a> of the
             79 kWh BE 6: about 449 km on a charge, 439 km in city traffic and 459 km on the highway.
             Mahindra&rsquo;s own claimed figures are higher, and we print both side by side rather
             than choosing the flattering one. Only the 79 kWh pack has a published independent test,
