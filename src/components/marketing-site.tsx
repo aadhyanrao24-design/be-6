@@ -371,6 +371,9 @@ function SiteFooter() {
               <li>
                 <Link to="/sources">Press and sources</Link>
               </li>
+              <li>
+                <Link to="/press">Press &amp; media</Link>
+              </li>
             </ul>
           </div>
           <div className="footer-channels">
