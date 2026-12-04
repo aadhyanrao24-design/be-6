@@ -128,28 +128,28 @@ function HomePage() {
         />
         <div className="spec-grid">
             <div className="spec-box">
-              <p className="spec-value">708 km†</p>
+              <p className="spec-value">708 km</p>
               <p className="spec-label">79 kWh battery</p>
             </div>
             <div className="spec-box">
-              <p className="spec-value">651 km†</p>
+              <p className="spec-value">651 km</p>
               <p className="spec-label">70 kWh battery</p>
             </div>
             <div className="spec-box">
-              <p className="spec-value">573 km†</p>
+              <p className="spec-value">573 km</p>
               <p className="spec-label">59 kWh battery</p>
             </div>
             <div className="spec-box">
-              <p className="spec-value">~20 min</p>
-              <p className="spec-label">DC fast charge, 20–80%**</p>
+              <p className="spec-value">{"\n"}</p>
+              <p className="spec-label">{"\n"}</p>
             </div>
             <div className="spec-box">
-              <p className="spec-value">From ~6 h</p>
-              <p className="spec-label">AC wall charger, 7.2 or 11.2 kW</p>
+              <p className="spec-value">{"\n"}</p>
+              <p className="spec-label">{"\n"}</p>
             </div>
             <div className="spec-box">
-              <p className="spec-value">~3.2 kW</p>
-              <p className="spec-label">Portable 3-pin home charger</p>
+              <p className="spec-value">{"\n"}</p>
+              <p className="spec-label">{"\n"}</p>
             </div>
         </div>
         <p className="footnote mt-5">
