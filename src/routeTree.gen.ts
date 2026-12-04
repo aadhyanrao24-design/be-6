@@ -16,6 +16,7 @@ import { Route as ChargingRoadTripsRouteImport } from './routes/charging-road-tr
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as SourcesRouteImport } from './routes/sources'
+import { Route as PressRouteImport } from './routes/press'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const SourcesRoute = SourcesRouteImport.update({
   path: '/sources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PressRoute = PressRouteImport.update({
+  id: '/press',
+  path: '/press',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/sources': typeof SourcesRoute
+  '/press': typeof PressRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/sources': typeof SourcesRoute
+  '/press': typeof PressRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -91,6 +99,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/sources'
+    | '/press'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/sources'
+    | '/press'
   id:
     | '__root__'
     | '/'
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/sources'
+    | '/press'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +130,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   SourcesRoute: typeof SourcesRoute
+  PressRoute: typeof PressRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/press': {
+      id: '/press'
+      path: '/press'
+      fullPath: '/press'
+      preLoaderRoute: typeof PressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   SourcesRoute: SourcesRoute,
+  PressRoute: PressRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
