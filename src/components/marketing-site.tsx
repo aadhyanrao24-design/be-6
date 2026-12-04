@@ -391,8 +391,12 @@ function SiteFooter() {
                 2026 Bengaluru petrol price. We publish nothing we cannot point back to a named
                 source.
               </p>
+              <p>
+                Where Mahindra gives a claimed figure and a road-tested one, we quote both and say
+                which test produced each. <Link to="/about">How we check the facts</Link>.
+              </p>
               <p className="footer-byline">
-                Written by {AUTHOR_NAME}. Last reviewed{" "}
+                Researched and written by {AUTHOR_NAME}. Last reviewed{" "}
                 <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. Questions about the project:{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
               </p>
@@ -426,34 +430,6 @@ function SiteFooter() {
 /* ------------------------------------------------------------------ */
 /* Trust line and citable answers                                      */
 /* ------------------------------------------------------------------ */
-
-/**
- * Who wrote this page, when it was last checked and where the numbers came
- * from. It sits inside <main> on purpose: tools that judge expertise and
- * trust read the main content and throw away the header and footer as
- * boilerplate, so a byline that lives only in the footer is not counted.
- */
-export function TrustLine() {
-  return (
-    <div className="trust-line" data-reveal>
-      <p className="trust-byline">
-        Researched and written by <span className="trust-author">{AUTHOR_NAME}</span>. Last reviewed{" "}
-        <time dateTime={UPDATED}>{UPDATED_LABEL}</time>.
-      </p>
-      <p className="trust-sources">
-        Prices, claimed range and warranty terms come from Mahindra&rsquo;s official BE 6 SPORTEQ
-        page at{" "}
-        <a href={SOURCE_URL} rel="noopener noreferrer" target="_blank">
-          mahindraelectricsuv.com
-        </a>{" "}
-        and its press releases, checked on 28 November 2026. According to Autocar India&rsquo;s road
-        test, the 79 kWh car covers about 449 km on a charge, and we quote that tested figure next
-        to the claimed one rather than instead of it.{" "}
-        <Link to="/about">About this project and how we check the facts</Link>.
-      </p>
-    </div>
-  );
-}
 
 /**
  * Short, self-contained answers. Each block states the question in its
@@ -950,14 +926,23 @@ export function HomeHero() {
     <section className="hero-section">
       <div className="wrap">
         <div className="hero">
-          <Photo
-            className="hero-media"
-            name="frontRed"
-            alt="Red BE 6 SPORTEQ Formula E Freedom Edition in a dark studio"
-            eager
-            position="60% 55%"
-            sizes="(min-width: 1360px) 1312px, 100vw"
-          />
+          {/* Mahindra's launch photograph of the two cars. Their own file carries
+              a white BE 6 SPORTEQ wordmark across the top, which would fight the
+              headline, so the band holding it is cropped out of both versions.
+              A phone gets the tighter crop, where the grey car still reads whole. */}
+          <picture>
+            <source media="(max-width: 719px)" srcSet="/photos/hero-lineup-tall.jpg" />
+            <img
+              className="hero-media"
+              src="/photos/hero-lineup-wide.jpg"
+              alt="Stealth Black and Tango Red BE 6 SPORTEQ side by side in a dark studio"
+              decoding="async"
+              fetchPriority="high"
+              height={590}
+              loading="eager"
+              width={1600}
+            />
+          </picture>
           <div className="hero-shade" aria-hidden="true" />
           <p className="hero-backword" aria-hidden="true">
             SPORTEQ

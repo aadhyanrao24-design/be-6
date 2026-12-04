@@ -17,7 +17,6 @@ import {
   SiteFrame,
   StatStrip,
   TextLink,
-  TrustLine,
 } from "@/components/marketing-site";
 
 const title = "BE 6 SPORTEQ | Range, Charging & Test Drive";
@@ -190,7 +189,6 @@ function HomePage() {
         title="Feel it on the road"
         position="50% 60%"
       />
-      <TrustLine />
     </SiteFrame>
   );
 }

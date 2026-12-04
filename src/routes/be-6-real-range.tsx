@@ -4,7 +4,6 @@ import { pageHead } from "@/lib/seo";
 import { FaqAssistant } from "@/components/faq-assistant";
 
 import {
-  TrustLine,
   batteries,
   BookButton,
   ColourPicker,
@@ -292,7 +291,6 @@ function RangePage() {
         alt="Rear of a red BE 6 SPORTEQ with its tail-light bar glowing"
         title="Feel the range for yourself"
       />
-      <TrustLine />
     </SiteFrame>
   );
 }

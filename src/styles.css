@@ -2172,41 +2172,7 @@ main > div + .section > .wrap {
   font-size: 0.86rem;
 }
 
-/* ------------------------------------------------------------------ */
-/* Trust line, citable answers and long-form prose                     */
-/* ------------------------------------------------------------------ */
-
-.trust-line {
-  display: grid;
-  width: min(100% - (var(--gutter) * 2), var(--container));
-  gap: 0.4rem;
-  margin-inline: auto;
-  padding-block: clamp(1.25rem, 3vw, 1.75rem);
-  border-bottom: 1px solid var(--line);
-  color: var(--text-muted);
-  font-size: 0.86rem;
-  line-height: 1.6;
-}
-
-.trust-line p {
-  max-width: 78ch;
-}
-
-.trust-author {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.trust-line a {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.trust-line a:hover,
-.trust-line a:focus-visible {
-  color: var(--text);
-}
+/* Citable answers and long-form prose */
 
 .answer-grid {
   display: grid;
@@ -2857,10 +2823,6 @@ main > div + .section > .wrap {
     line-height: 1.6;
   }
 
-  .trust-line {
-    font-size: 0.8rem;
-  }
-
   .kicker {
     font-size: 0.68rem;
   }
@@ -2873,10 +2835,11 @@ main > div + .section > .wrap {
     padding-block: clamp(2rem, 6vw, 3rem);
   }
 
-  /* Over a photo that is no longer cropped, the giant outline word just
-     floats across the car. It belongs on a wide screen only. */
+  /* The red outline word stands in for the white wordmark cropped out of
+     Mahindra's own file. */
   .hero-backword {
-    display: none;
+    top: 2%;
+    font-size: 17vw;
   }
 }
 
@@ -2893,6 +2856,7 @@ main > div + .section > .wrap {
   .hero-media {
     aspect-ratio: 3 / 2;
     background: var(--bg);
+    object-fit: cover;
   }
 
   .hero-title {
@@ -2925,10 +2889,6 @@ main > div + .section > .wrap {
   .feature-copy,
   .bubble {
     font-size: 0.85rem;
-  }
-
-  .trust-line {
-    font-size: 0.78rem;
   }
 
   .stat-value {
@@ -3081,4 +3041,19 @@ main > div + .section > .wrap {
   display: grid;
   gap: 0.75rem;
   margin-top: 0.75rem;
+}
+
+/* The two-car hero photo is wider than it is tall; the frame follows it so
+   nothing is cropped a second time. */
+@media (min-width: 720px) {
+  .hero {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 1600 / 590;
+  }
+
+  .hero-media {
+    object-fit: cover;
+  }
 }

@@ -7,7 +7,6 @@ import {
   Section,
   SectionHead,
   SiteFrame,
-  TrustLine,
 } from "@/components/marketing-site";
 import {
   AUTHOR_NAME,
@@ -132,7 +131,6 @@ function AboutPage() {
         alt="Graphite BE 6 SPORTEQ front three-quarter view in a studio"
         title="See the car for yourself"
       />
-      <TrustLine />
     </SiteFrame>
   );
 }

@@ -4,7 +4,6 @@ import { pageHead } from "@/lib/seo";
 import { TripPlanner } from "@/components/trip-planner";
 
 import {
-  TrustLine,
   CtaBand,
   FeatureList,
   PageHero,
@@ -186,7 +185,6 @@ function ChargingPage() {
         alt="Red BE 6 SPORTEQ seen from above in a dark studio"
         title="Try a longer drive"
       />
-      <TrustLine />
     </SiteFrame>
   );
 }

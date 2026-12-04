@@ -2,14 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import {
-  PageHeader,
-  Photo,
-  photoUrl,
-  Section,
-  SiteFrame,
-  TrustLine,
-} from "@/components/marketing-site";
+import { PageHeader, Photo, photoUrl, Section, SiteFrame } from "@/components/marketing-site";
 import { CONTACT_EMAIL, pageHead, PUBLISHER_NAME } from "@/lib/seo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -232,7 +225,6 @@ function ContactPage() {
           </div>
         </div>
       </Section>
-      <TrustLine />
     </SiteFrame>
   );
 }

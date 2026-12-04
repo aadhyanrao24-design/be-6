@@ -8,7 +8,6 @@ import {
   Section,
   SectionHead,
   SiteFrame,
-  TrustLine,
 } from "@/components/marketing-site";
 import { FaqAssistant } from "@/components/faq-assistant";
 import { pageHead } from "@/lib/seo";
@@ -127,7 +126,6 @@ function FAQPage() {
         alt="Graphite BE 6 SPORTEQ from the rear"
         title="Still have a question?"
       />
-      <TrustLine />
     </SiteFrame>
   );
 }
