@@ -555,7 +555,7 @@ export function FeatureTiles({
               sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 45vw"
             />
             <h3 className="tile-name">{item.name}</h3>
-            <p className="tile-copy">{item.copy}</p>
+            <p className="tile-copy"><ReadMoreText text={item.copy} /></p>
           </li>
         ))}
       </ul>
@@ -799,7 +799,7 @@ export function FeatureList({
           </span>
           <div>
             <h3 className="feature-name">{name}</h3>
-            <p className="feature-copy">{copy}</p>
+            <p className="feature-copy"><ReadMoreText text={copy} /></p>
           </div>
         </li>
       ))}
@@ -973,7 +973,7 @@ export function HighlightCarousel({
             />
             <div className="highlight-text">
               <h3 className="highlight-title">{item.title}</h3>
-              {item.copy ? <p className="highlight-copy">{item.copy}</p> : null}
+              {item.copy ? <p className="highlight-copy"><ReadMoreText text={item.copy} /></p> : null}
             </div>
           </li>
         ))}
