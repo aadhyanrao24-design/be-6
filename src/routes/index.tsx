@@ -128,16 +128,16 @@ function HomePage() {
         />
         <div className="spec-grid">
             <div className="spec-box">
-              <p className="spec-value">708 km</p>
-              <p className="spec-label">79 kWh battery</p>
+              <p className="spec-value">500+ km*</p>
+              <p className="spec-label">Real-world range on the 79 kWh version</p>
             </div>
             <div className="spec-box">
-              <p className="spec-value">651 km</p>
-              <p className="spec-label">70 kWh battery</p>
+              <p className="spec-value">20–80%</p>
+              <p className="spec-label">In about 20 minutes on DC fast charging**</p>
             </div>
             <div className="spec-box">
-              <p className="spec-value">573 km</p>
-              <p className="spec-label">59 kWh battery</p>
+              <p className="spec-value">₹19.45 Lakh</p>
+              <p className="spec-label">Starting price, ex-showroom</p>
             </div>
             <div className="spec-box">
               <p className="spec-value">{"\n"}</p>
