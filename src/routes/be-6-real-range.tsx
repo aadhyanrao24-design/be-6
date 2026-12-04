@@ -17,6 +17,7 @@ import {
   FeatureTiles,
   photoUrl,
   Section,
+  SectionRail,
   SectionHead,
   SiteFrame,
   TextLink,
@@ -80,6 +81,8 @@ function RangePage() {
         copy="Three batteries. Eight variants. From ₹19.45 Lakh."
         position="50% 60%"
       />
+
+      <SectionRail page="/be-6-real-range" />
 
       <Section id="compare" tone="white">
         <SectionHead kicker="Batteries" title="Compare the range" />

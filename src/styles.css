@@ -138,7 +138,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 8rem;
+  scroll-padding-top: calc(var(--header-h) + 3.25rem);
 }
 
 /* Lock the page horizontally so it can never be dragged or wobble sideways. */
@@ -539,47 +539,10 @@ sup {
 }
 
 /* Product and Guide dropdowns */
-.nav-item {
-  display: inline-flex;
-}
-
-.nav-link--parent {
-  gap: 0.25rem;
-}
-
-.nav-caret {
-  display: none;
-  width: 0.8rem;
-  height: 0.8rem;
-  transition: transform 160ms ease;
-}
-
-.nav-item[data-open="true"] .nav-caret {
-  transform: rotate(180deg);
-}
-
 @media (min-width: 370px) {
   .nav-caret {
     display: block;
   }
-}
-
-.nav-menu {
-  position: absolute;
-  top: calc(100% - 0.25rem);
-  right: var(--gutter);
-  left: var(--gutter);
-  z-index: 55;
-  display: none;
-  padding: 0.4rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 1rem;
-  background: var(--panel-2);
-  box-shadow: 0 24px 50px -24px oklch(0 0 0 / 0.8);
-}
-
-.nav-item[data-open="true"] .nav-menu {
-  display: grid;
 }
 
 @media (hover: hover) {
@@ -589,37 +552,7 @@ sup {
   }
 }
 
-.nav-menu a {
-  display: flex;
-  min-height: 2.75rem;
-  align-items: center;
-  padding: 0 0.9rem;
-  border-radius: 0.65rem;
-  color: var(--text);
-  font-size: 0.92rem;
-  font-weight: 500;
-}
-
-.nav-menu a:hover,
-.nav-menu a:focus-visible {
-  background: oklch(1 0 0 / 0.06);
-  color: var(--accent-text);
-  outline: none;
-}
-
 @media (min-width: 600px) {
-  .nav-item {
-    position: relative;
-  }
-
-  .nav-menu {
-    top: 100%;
-    right: auto;
-    left: 50%;
-    width: 15rem;
-    transform: translateX(-50%);
-  }
-
   .nav-menu::before {
     position: absolute;
     inset: -0.75rem 0 auto;
@@ -1841,23 +1774,7 @@ main > div + .section > .wrap {
 }
 
 .feature-icon,
-.menu-icon {
-  display: inline-grid;
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border-radius: 999px;
-  background: oklch(0.5 0.19 25 / 0.14);
-  color: var(--accent-text);
-}
-
 .feature-icon svg,
-.menu-icon svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
 .feature-name {
   font-size: 1rem;
   font-style: italic;
@@ -1894,97 +1811,7 @@ main > div + .section > .wrap {
 /* Dropdown menus: vertical list with icons                           */
 /* ================================================================== */
 
-.nav-menu {
-  gap: 0.15rem;
-  padding: 0.5rem;
-  border: 1px solid oklch(1 0 0 / 0.08);
-  border-top: 2px solid var(--accent);
-  border-radius: 0.9rem;
-  background: oklch(0.12 0.002 30 / 0.98);
-  box-shadow: 0 30px 60px -20px oklch(0 0 0 / 0.9);
-  list-style: none;
-}
-
-.nav-menu li + li:nth-child(2) {
-  margin-top: 0.25rem;
-  padding-top: 0.25rem;
-  border-top: 1px solid var(--line);
-}
-
-.nav-menu a.menu-link {
-  display: flex;
-  min-height: 3.25rem;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.45rem 0.6rem;
-  border-radius: 0.6rem;
-  color: var(--text);
-  transition: background 140ms ease;
-}
-
-.menu-icon {
-  width: 2.25rem;
-  height: 2.25rem;
-}
-
-.menu-icon svg {
-  width: 1.05rem;
-  height: 1.05rem;
-}
-
-.menu-text {
-  display: grid;
-  flex: 1;
-  gap: 0.1rem;
-  text-align: left;
-}
-
-.menu-label {
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.menu-hint {
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  line-height: 1.2;
-}
-
-.menu-arrow {
-  width: 0.95rem;
-  height: 0.95rem;
-  color: var(--text-muted);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition:
-    opacity 140ms ease,
-    transform 140ms ease;
-}
-
-.nav-menu a.menu-link:hover,
-.nav-menu a.menu-link:focus-visible {
-  background: oklch(1 0 0 / 0.05);
-  color: var(--text);
-}
-
-.nav-menu a.menu-link:hover .menu-icon,
-.nav-menu a.menu-link:focus-visible .menu-icon {
-  background: var(--accent);
-  color: oklch(0.98 0 0);
-}
-
-.nav-menu a.menu-link:hover .menu-arrow,
-.nav-menu a.menu-link:focus-visible .menu-arrow {
-  opacity: 1;
-  transform: none;
-}
-
 @media (min-width: 600px) {
-  .nav-menu {
-    width: 17.5rem;
-  }
-
   .nav-item:last-child .nav-menu {
     right: -1rem;
     left: auto;
@@ -3115,4 +2942,72 @@ main > div + .section > .wrap {
   height: 0.85rem;
   flex: none;
   color: var(--text-muted);
+}
+
+/* ================================================================== */
+/* Section rail                                                        */
+/*                                                                     */
+/* Pinned under the header on the two long pages: what is on this page,*/
+/* which part you are reading, and a tap to any other. On a phone it   */
+/* scrolls sideways rather than wrapping, so it never eats the screen. */
+/* ================================================================== */
+
+.section-rail {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  border-bottom: 1px solid var(--line);
+  background: oklch(0.13 0.002 30 / 0.94);
+  backdrop-filter: blur(14px);
+}
+
+.section-rail ul {
+  display: flex;
+  width: min(100% - (var(--gutter) * 2), var(--container));
+  gap: clamp(0.9rem, 2.4vw, 1.9rem);
+  margin-inline: auto;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.section-rail ul::-webkit-scrollbar {
+  display: none;
+}
+
+.section-rail a {
+  display: block;
+  padding: 0.7rem 0 0.6rem;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.section-rail a:hover,
+.section-rail a:focus-visible {
+  color: var(--text);
+}
+
+.section-rail a[aria-current="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+@media (max-width: 719px) {
+  .section-rail ul {
+    gap: 1.1rem;
+  }
+
+  .section-rail a {
+    font-size: 0.62rem;
+    padding: 0.6rem 0 0.5rem;
+  }
 }

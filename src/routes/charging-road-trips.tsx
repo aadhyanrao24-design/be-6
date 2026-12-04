@@ -13,6 +13,7 @@ import {
   Photo,
   photoUrl,
   Section,
+  SectionRail,
   SectionHead,
   SiteFrame,
   StatStrip,
@@ -89,6 +90,8 @@ function ChargingPage() {
         copy="At home or on the highway."
         position="55% 50%"
       />
+
+      <SectionRail page="/charging-road-trips" />
 
       <StatStrip
         label="BE 6 charging in numbers"

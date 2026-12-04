@@ -151,9 +151,11 @@ const pages: Page[] = [
     hint: "The whole car",
     sections: [
       { label: "Batteries", hint: "Range by pack", hash: "compare", icon: BatteryCharging },
+      { label: "Running cost", hint: "About ₹1.6 a km", hash: "running-cost", icon: IndianRupee },
       { label: "Price", hint: "From ₹19.45 Lakh", hash: "price", icon: IndianRupee },
       { label: "Features", hint: "What you get", hash: "features", icon: Sparkles },
       { label: "Colours", hint: "Pick a shade", hash: "colours", icon: Palette },
+      { label: "Ask", hint: "The assistant", hash: "ask", icon: MessageSquareText },
     ],
   },
   {
@@ -164,6 +166,7 @@ const pages: Page[] = [
     sections: [
       { label: "Ways to charge", hint: "Home and highway", hash: "ways-to-charge", icon: PlugZap },
       { label: "Plan a trip", hint: "Three checks", hash: "trip-plan", icon: RouteIcon },
+      { label: "Trip planner", hint: "Your route", hash: "trip-planner", icon: RouteIcon },
       { label: "Road-trip stops", hint: "On the way", hash: "road-trip", icon: Mountain },
     ],
   },
@@ -230,26 +233,6 @@ function Wordmark() {
 }
 
 function SiteHeader({ pathname }: { pathname: string }) {
-  const [open, setOpen] = useState<string | null>(null);
-  const navRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (event: Event) => {
-      if (event instanceof KeyboardEvent && event.key !== "Escape") return;
-      if (event instanceof MouseEvent && navRef.current?.contains(event.target as Node)) return;
-      setOpen(null);
-    };
-    document.addEventListener("click", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("click", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, [open]);
-
-  useEffect(() => setOpen(null), [pathname]);
-
   return (
     <header className="site-header">
       <div className="header-top">
@@ -257,96 +240,103 @@ function SiteHeader({ pathname }: { pathname: string }) {
           <Wordmark />
         </Link>
       </div>
-      <nav className="header-nav" aria-label="Main navigation" ref={navRef}>
-        {pages.map((page) => {
-          const current = pathname === page.to ? "page" : undefined;
-          if (!page.sections) {
-            return (
-              <Link key={page.to} className="nav-link" to={page.to} aria-current={current}>
-                {page.label}
-              </Link>
-            );
-          }
-          const isOpen = open === page.to;
-          const menuId = `menu-${page.label.toLowerCase()}`;
-          return (
-            <div key={page.to} className="nav-item" data-open={isOpen}>
-              <Link
-                className="nav-link nav-link--parent"
-                to={page.to}
-                aria-current={current}
-                aria-haspopup="true"
-                aria-expanded={isOpen}
-                aria-controls={menuId}
-                onClick={(event) => {
-                  // On touch screens the first tap opens the list; the list has an
-                  // Overview link for the page itself.
-                  if (window.matchMedia("(hover: none)").matches && !isOpen) {
-                    event.preventDefault();
-                    setOpen(page.to);
-                  }
-                }}
-              >
-                {page.label}
-                <ChevronDown className="nav-caret" aria-hidden="true" />
-              </Link>
-              <ul id={menuId} className="nav-menu">
-                <li>
-                  <MenuLink
-                    to={page.to}
-                    icon={page.icon ?? Car}
-                    label={`All of ${page.label}`}
-                    hint={page.hint ?? ""}
-                    onPick={() => setOpen(null)}
-                  />
-                </li>
-                {page.sections.map((section) => (
-                  <li key={section.hash}>
-                    <MenuLink
-                      to={page.to}
-                      hash={section.hash}
-                      icon={section.icon}
-                      label={section.label}
-                      hint={section.hint}
-                      onPick={() => setOpen(null)}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
+      {/* Five plain links. The sections of a long page are reached from the
+          rail on that page, not from a menu that hides them behind a hover. */}
+      <nav className="header-nav" aria-label="Main navigation">
+        {pages.map((page) => (
+          <Link
+            key={page.to}
+            className="nav-link"
+            to={page.to}
+            aria-current={pathname === page.to ? "page" : undefined}
+          >
+            {page.label}
+          </Link>
+        ))}
       </nav>
     </header>
   );
 }
 
-function MenuLink({
-  to,
-  hash,
-  icon: Icon,
-  label,
-  hint,
-  onPick,
-}: {
-  to: string;
-  hash?: string;
-  icon: LucideIcon;
-  label: string;
-  hint: string;
-  onPick: () => void;
-}) {
+/**
+ * The sections of the page you are on, pinned under the header. It marks the
+ * one you are reading and jumps to any other, so a long page can be scanned
+ * and navigated without scrolling it blind.
+ */
+export function SectionRail({ page }: { page: string }) {
+  const entry = pages.find((item) => item.to === page);
+  const sections = entry?.sections ?? [];
+  const [active, setActive] = useState(sections[0]?.hash ?? "");
+  const [top, setTop] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (sections.length === 0) return;
+
+    const read = () => {
+      const header = document.querySelector(".site-header");
+      const rail = document.querySelector(".section-rail");
+      const line =
+        (header?.getBoundingClientRect().height ?? 0) +
+        (rail?.getBoundingClientRect().height ?? 0) +
+        // A little past the rail, so a section jumped to counts as the one
+        // you are reading rather than the one above it.
+        64;
+
+      let current = sections[0]?.hash ?? "";
+      for (const section of sections) {
+        const element = document.getElementById(section.hash);
+        if (element && element.getBoundingClientRect().top <= line) current = section.hash;
+      }
+      setActive(current);
+    };
+
+    // Pin the rail to the header's real height rather than a guess, so no
+    // sliver of the page shows through between the two.
+    const measure = () => {
+      const header = document.querySelector(".site-header");
+      setTop(header ? Math.round(header.getBoundingClientRect().height) : null);
+    };
+
+    read();
+    measure();
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+      window.removeEventListener("resize", measure);
+    };
+  }, [sections]);
+
+  if (sections.length === 0) return null;
+
   return (
-    <Link className="menu-link" to={to} {...(hash ? { hash } : {})} onClick={onPick}>
-      <span className="menu-icon" aria-hidden="true">
-        <Icon />
-      </span>
-      <span className="menu-text">
-        <span className="menu-label">{label}</span>
-        <span className="menu-hint">{hint}</span>
-      </span>
-      <ChevronRight className="menu-arrow" aria-hidden="true" />
-    </Link>
+    <nav
+      className="section-rail"
+      aria-label="Sections on this page"
+      style={top === null ? undefined : { top: `${top}px` }}
+    >
+      <ul>
+        {sections.map((section) => (
+          <li key={section.hash}>
+            <a
+              aria-current={active === section.hash ? "true" : undefined}
+              href={`#${section.hash}`}
+              onClick={(event) => {
+                const element = document.getElementById(section.hash);
+                if (!element) return;
+                event.preventDefault();
+                element.scrollIntoView({ behavior: "smooth", block: "start" });
+                history.replaceState(null, "", `#${section.hash}`);
+              }}
+            >
+              {section.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
