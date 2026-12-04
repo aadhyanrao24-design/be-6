@@ -28,27 +28,27 @@ const faqs = [
   {
     question: "What is the real-world range of the Mahindra BE 6?",
     answer:
-      "The Mahindra BE 6 with the 79 kWh battery has an official claimed range of 683 km under the MIDC test cycle. In Autocar India's independent road test, the same battery covered about 449 km on one charge: 439 km in city driving and 459 km on the highway. The 683 km figure is a certified test-cycle result, while 449 km is the distance recorded in that road test; neither guarantees the range on every journey. Speed, traffic, temperature, terrain, tyre pressure, passenger load and air-conditioning can all affect actual range. No comparable independent road-test figure is stated here for the 59 kWh or 70 kWh packs.",
+      "The 79 kWh BE 6 has a claimed MIDC range of 683 km. Autocar India's independent test recorded about 449 km: 439 km in the city and 459 km on the highway. Real range varies with speed, traffic, weather, terrain, load and air-conditioning. No comparable independent test figure is cited here for the 59 or 70 kWh packs.",
   },
   {
     question: "How long does the BE 6 take to charge?",
     answer:
-      "At a fast (DC) charger that is powerful enough for its battery, every BE 6 goes from 20% to 80% in about 20 minutes, roughly a coffee break. At home, an 11.2 kW wall charger fills it from 10% to 100% in 6 to 8 hours, so you can simply charge overnight.",
+      "A compatible DC fast charger can take the BE 6 from 20% to 80% in about 20 minutes. With the optional 11.2 kW home wall charger, a 10%–100% charge takes approximately 6–8 hours. Actual times vary with charger output, battery temperature and conditions.",
   },
   {
     question: "What does the BE 6 cost per km to run?",
     answer:
-      "The Mahindra BE 6 costs an estimated ₹1.6 per kilometre to charge at home in Bengaluru, using an electricity rate of about ₹8 per unit (one unit equals one kWh), an assumed efficiency of 5.68 km per kWh and a 10% allowance for charging losses. Public DC fast charging at approximately ₹22 per unit works out to about ₹3.9 per kilometre. For comparison, a petrol hatchback returning 15 km per litre costs about ₹7.4 per kilometre at the November 2026 Bengaluru petrol price. These are energy-cost estimates, not total ownership costs; actual bills vary by tariff, charger, driving style and fuel price.",
+      "Illustrative Bengaluru energy costs: home charging about ₹1.6/km, public DC charging about ₹3.9/km and a 15 km/l petrol hatchback about ₹7.4/km. The EV estimates assume ₹8/kWh at home, ₹22/kWh on public DC and 5.68 km/kWh with 10% charging losses. These are energy costs, not total ownership costs; actual bills vary.",
   },
   {
     question: "What is the BE 6 battery warranty?",
     answer:
-      "Mahindra states that the BE 6 high-voltage traction battery is covered for the lifetime of the first private owner, subject to the warranty's terms and conditions. This cover applies to the main rechargeable battery pack that powers the electric motor, not to every part of the vehicle. If the car is sold to a subsequent owner, the stated battery cover is 10 years or 2,00,000 km from the original delivery date, whichever comes first. Buyers and second owners should check the vehicle's warranty booklet for eligibility, exclusions, servicing requirements and transfer conditions before relying on the cover.",
+      "Mahindra states that the high-voltage battery has lifetime cover for the first private owner, subject to written terms. For a subsequent owner, the stated cover is 10 years or 2,00,000 km from original delivery, whichever comes first. This applies to the traction battery, not the entire vehicle. Check the warranty booklet for eligibility, exclusions and transfer conditions.",
   },
   {
     question: "Can I take the BE 6 on a highway road trip?",
     answer:
-      "Yes, the Mahindra BE 6 can be used for highway journeys, but a road trip needs charging stops planned around the route rather than the claimed range alone. Autocar India's road test recorded about 459 km in highway driving for the 79 kWh version; this is a test result, not a guaranteed distance in every condition. A compatible DC fast charger can take the battery from 20% to 80% in about 20 minutes, depending on the charger and conditions. Mahindra's Charge_iN network and the Me4U app can help drivers locate public charging points. Check live charger availability, connector compatibility and a backup stop before departure.",
+      "Yes. Plan charging stops around your route rather than relying on the claimed range. Autocar India recorded about 459 km in highway driving with the 79 kWh version; this is one test, not a guarantee. Check live charger availability, connector compatibility and a backup stop before departure. A compatible DC charger may take the battery from 20% to 80% in about 20 minutes.",
   },
 ];
 
