@@ -89,10 +89,10 @@ function PressPage() {
             </a>
           </li>
           <li>
-            <a href="https://www.autocarindia.com/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.autocarindia.com/car-reviews-amp/mahindra-be-6-road-test-review-437526" target="_blank" rel="noopener noreferrer">
               <span>
-                <strong>Autocar India</strong>
-                Independent automotive road-test publisher; see the cited BE 6 road test.
+                <strong>Autocar India BE 6 road test</strong>
+                Independent automotive road-test figures cited in this guide.
               </span>
               <ExternalLink aria-hidden="true" />
             </a>
@@ -101,11 +101,13 @@ function PressPage() {
       </Section>
 
       <Section id="contact" bare>
-        <SectionHead kicker="Media enquiries" title="Contact the project team" />
+        <SectionHead kicker="Corrections and enquiries" title="Get in touch through the project team" />
         <div className="prose">
           <p>
-            For questions about the student project, corrections or requests for clarification,
-            contact <a href="mailto:sporteq.project@atlasuniversity.edu.in">sporteq.project@atlasuniversity.edu.in</a>.
+            This student project does not publish a dedicated media inbox. For a correction,
+            identify the page and passage, and include the original source that supports the change.
+            Please use the project team&rsquo;s established Atlas SkillTech University communication
+            channel to pass it on.
           </p>
           <p>
             Please contact Mahindra or an authorised dealer for official product statements,
