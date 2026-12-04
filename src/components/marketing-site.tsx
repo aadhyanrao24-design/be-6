@@ -244,7 +244,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
       </div>
       <nav className="header-nav" aria-label="Main navigation">
         {pages.map((page) => {
-          if (page.label !== "Product" && page.label !== "Guide") {
+          if (!page.sections?.length) {
             return (
               <Link
                 key={page.to}
