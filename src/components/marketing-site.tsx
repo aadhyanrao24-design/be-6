@@ -165,9 +165,9 @@ const pages: Page[] = [
     icon: BookOpen,
     hint: "Charging made easy",
     sections: [
+      { label: "Plan a trip", hint: "Three checks", hash: "trip-plan", icon: RouteIcon },
       { label: "Trip planner", hint: "Your route", hash: "trip-planner", icon: RouteIcon },
       { label: "Ways to charge", hint: "Home and highway", hash: "ways-to-charge", icon: PlugZap },
-      { label: "Plan a trip", hint: "Three checks", hash: "trip-plan", icon: RouteIcon },
       { label: "Road-trip stops", hint: "On the way", hash: "road-trip", icon: Mountain },
     ],
   },
