@@ -390,78 +390,83 @@ function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-panel">
-          <div className="footer-top">
-            <Link className="brand" to="/" aria-label="BE 6 SPORTEQ home">
-              <Wordmark />
-            </Link>
-            <ul className="footer-links">
-              {pages.map((page) => (
-                <li key={page.to}>
-                  <Link to={page.to}>{page.label}</Link>
+          <details className="footer-mobile-details">
+            <summary className="footer-mobile-summary">Site information &amp; sources</summary>
+            <div className="footer-mobile-content">
+            <div className="footer-top">
+              <Link className="brand" to="/" aria-label="BE 6 SPORTEQ home">
+                <Wordmark />
+              </Link>
+              <ul className="footer-links">
+                {pages.map((page) => (
+                  <li key={page.to}>
+                    <Link to={page.to}>{page.label}</Link>
+                  </li>
+                ))}
+                <li>
+                  <Link to="/about">About this project</Link>
                 </li>
-              ))}
-              <li>
-                <Link to="/about">About this project</Link>
-              </li>
-              <li>
-                <Link to="/sources">Press and sources</Link>
-              </li>
-              <li>
-                <Link to="/press">Press &amp; media</Link>
-              </li>
-            </ul>
-          </div>
-          <div className="footer-channels">
-            <p className="footer-channels-label">
-              Mahindra&rsquo;s official channels &mdash; they belong to Mahindra Electric Origin
-              SUVs, not to this student project
-            </p>
-            <ul className="channel-row">
-              {CHANNELS.map((channel) => (
-                <li key={channel.href}>
-                  <a href={channel.href} rel="nofollow noopener noreferrer" target="_blank">
-                    {channel.label}
+                <li>
+                  <Link to="/sources">Press and sources</Link>
+                </li>
+                <li>
+                  <Link to="/press">Press &amp; media</Link>
+                </li>
+              </ul>
+            </div>
+            <div className="footer-channels">
+              <p className="footer-channels-label">
+                Mahindra&rsquo;s official channels &mdash; they belong to Mahindra Electric Origin
+                SUVs, not to this student project
+              </p>
+              <ul className="channel-row">
+                {CHANNELS.map((channel) => (
+                  <li key={channel.href}>
+                    <a href={channel.href} rel="nofollow noopener noreferrer" target="_blank">
+                      {channel.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <details className="footer-about">
+              <summary className="footer-heading">About this project</summary>
+              <div className="footer-about-body">
+                <p>
+                  We are a BBA Marketing student team at{" "}
+                  <strong>Atlas SkillTech University, Mumbai</strong>. We built this guide for the
+                  Schbang &times; Atlas brief on Mahindra&rsquo;s Electric Origin SUVs. We read the
+                  official BE 6 SPORTEQ pages, drove the numbers through our own comparison, and wrote
+                  every answer here in plain language so a first-time EV buyer can act on it.
+                </p>
+                <p>
+                  Prices, claimed range, warranty terms and the Charge_iN network come from
+                  Mahindra&rsquo;s official site,{" "}
+                  <a href={SOURCE_URL} rel="noopener noreferrer" target="_blank">
+                    mahindraelectricsuv.com
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <details className="footer-about">
-            <summary className="footer-heading">About this project</summary>
-            <div className="footer-about-body">
-              <p>
-                We are a BBA Marketing student team at{" "}
-                <strong>Atlas SkillTech University, Mumbai</strong>. We built this guide for the
-                Schbang &times; Atlas brief on Mahindra&rsquo;s Electric Origin SUVs. We read the
-                official BE 6 SPORTEQ pages, drove the numbers through our own comparison, and wrote
-                every answer here in plain language so a first-time EV buyer can act on it.
-              </p>
-              <p>
-                Prices, claimed range, warranty terms and the Charge_iN network come from
-                Mahindra&rsquo;s official site,{" "}
-                <a href={SOURCE_URL} rel="noopener noreferrer" target="_blank">
-                  mahindraelectricsuv.com
-                </a>
-                , and its press releases. Independently measured range comes from Autocar
-                India&rsquo;s road test, and running costs from the BESCOM tariff and the November
-                2026 Bengaluru petrol price. We publish nothing we cannot point back to a named
-                source.
-              </p>
-              <p>
-                Where Mahindra gives a claimed figure and a road-tested one, we quote both and say
-                which test produced each. <Link to="/about">How we check the facts</Link>.
-              </p>
-              <p className="footer-byline">
-                Researched and written by {AUTHOR_NAME}. Last reviewed{" "}
-                <time dateTime={UPDATED}>{UPDATED_LABEL}</time>.
-              </p>
+                  , and its press releases. Independently measured range comes from Autocar
+                  India&rsquo;s road test, and running costs from the BESCOM tariff and the November
+                  2026 Bengaluru petrol price. We publish nothing we cannot point back to a named
+                  source.
+                </p>
+                <p>
+                  Where Mahindra gives a claimed figure and a road-tested one, we quote both and say
+                  which test produced each. <Link to="/about">How we check the facts</Link>.
+                </p>
+                <p className="footer-byline">
+                  Researched and written by {AUTHOR_NAME}. Last reviewed{" "}
+                  <time dateTime={UPDATED}>{UPDATED_LABEL}</time>.
+                </p>
+              </div>
+            </details>
+  
+            <div className="footer-notes">
+              <p><ReadMoreText text="† Claimed range on the MIDC test cycle. * Autocar India road test of the 79 kWh car: 449 km combined, 439 km city, 459 km highway. Only the 79 kWh pack has a published independent test. ** 20–80% on a DC charger rated for that battery; times vary with battery, charger and conditions. ‡ Running cost worked out for Bengaluru in November 2026 at about ₹8 a unit, 5.68 km per kWh and a 10% charging loss; public fast charging at ₹22 a unit comes to about ₹3.9 per km. Prices are ex-showroom. Colours on screen are indicative." /></p>
+              <p><ReadMoreText text="Student project for Atlas SkillTech University. Not an official Mahindra website and not affiliated with Mahindra & Mahindra. Facts and images are from mahindraelectricsuv.com, Mahindra press releases and Autocar India road tests, each listed on the about page. The test-drive form stores nothing, sends nothing and shares nothing." /></p>
+            </div>
             </div>
           </details>
-
-          <div className="footer-notes">
-            <p><ReadMoreText text="† Claimed range on the MIDC test cycle. * Autocar India road test of the 79 kWh car: 449 km combined, 439 km city, 459 km highway. Only the 79 kWh pack has a published independent test. ** 20–80% on a DC charger rated for that battery; times vary with battery, charger and conditions. ‡ Running cost worked out for Bengaluru in November 2026 at about ₹8 a unit, 5.68 km per kWh and a 10% charging loss; public fast charging at ₹22 a unit comes to about ₹3.9 per km. Prices are ex-showroom. Colours on screen are indicative." /></p>
-            <p><ReadMoreText text="Student project for Atlas SkillTech University. Not an official Mahindra website and not affiliated with Mahindra & Mahindra. Facts and images are from mahindraelectricsuv.com, Mahindra press releases and Autocar India road tests, each listed on the about page. The test-drive form stores nothing, sends nothing and shares nothing." /></p>
-          </div>
         </div>
       </div>
     </footer>
