@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import {
   ActionLink,
-  ImagePlaceholder,
   PageSection,
   SectionHeading,
   ShowMore,
@@ -118,21 +117,46 @@ function HomePage() {
       </section>
 
       <PageSection>
-        <div className="section-inner">
-          <div className="feature-banner">
-            <ImagePlaceholder
-              label="BE 6 SPORTEQ banner photo"
-              caption="Image placeholder · Add a side-profile road-trip photo"
-            />
-            <div className="banner-copy">
-              <p className="eyebrow">Room for the long way round</p>
-              <h2 className="section-title">500+ km Real-World Range*</h2>
-              <p className="banner-subtitle">79 kWh battery</p>
-              <ActionLink />
-              <p className="banner-footnote">*Mahindra internal city-driving tests.</p>
+        <SectionHeading eyebrow="BE 6 SPORTEQ" title="Range &amp; Fast Charging" />
+        <img
+          className="spec-image"
+          src="/be6-charging.jpg"
+          width={1920}
+          height={705}
+          alt="Grey Mahindra BE 6 SPORTEQ plugged into a wall charger"
+          loading="lazy"
+        />
+        <div className="spec-grid">
+            <div className="spec-box">
+              <p className="spec-value">708 km†</p>
+              <p className="spec-label">79 kWh battery</p>
             </div>
-          </div>
+            <div className="spec-box">
+              <p className="spec-value">651 km†</p>
+              <p className="spec-label">70 kWh battery</p>
+            </div>
+            <div className="spec-box">
+              <p className="spec-value">573 km†</p>
+              <p className="spec-label">59 kWh battery</p>
+            </div>
+            <div className="spec-box">
+              <p className="spec-value">~20 min</p>
+              <p className="spec-label">DC fast charge, 20–80%**</p>
+            </div>
+            <div className="spec-box">
+              <p className="spec-value">From ~6 h</p>
+              <p className="spec-label">AC wall charger, 7.2 or 11.2 kW</p>
+            </div>
+            <div className="spec-box">
+              <p className="spec-value">~3.2 kW</p>
+              <p className="spec-label">Portable 3-pin home charger</p>
+            </div>
         </div>
+        <p className="footnote mt-5">
+          †MIDC-claimed (test-cycle) range; real-world range is lower. Charging times vary with
+          battery, charger and conditions.
+        </p>
+        <ActionLink className="mt-5" />
       </PageSection>
 
       <PageSection className="pt-0">

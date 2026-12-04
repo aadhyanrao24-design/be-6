@@ -648,6 +648,47 @@ body {
   line-height: 1.5;
 }
 
+.spec-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--border);
+  border-top: 0;
+  background: var(--border);
+}
+
+.spec-box {
+  padding: 1.5rem clamp(1rem, 3vw, 2rem);
+  background: var(--card);
+}
+
+.spec-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.spec-label {
+  margin: 0.6rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .feature-banner {
   position: relative;
   display: grid;
