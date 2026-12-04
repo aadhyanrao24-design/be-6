@@ -1756,7 +1756,10 @@ main > div + .section > .wrap {
 }
 
 .hero-backword {
-  -webkit-text-stroke: 1px oklch(0.63 0.2 25 / 0.35);
+  top: 3%;
+  -webkit-text-stroke: 1px oklch(1 0 0 / 0.16);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 80%);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 80%);
 }
 
 /* Buttons: Tango Red, white text */
