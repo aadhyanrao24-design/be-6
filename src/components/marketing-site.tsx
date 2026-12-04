@@ -424,22 +424,8 @@ function SiteFooter() {
           </details>
 
           <div className="footer-notes">
-            <p>
-              † Claimed range on the MIDC test cycle. * Autocar India road test of the 79 kWh car:
-              449 km combined, 439 km city, 459 km highway. Only the 79 kWh pack has a published
-              independent test. ** 20–80% on a DC charger rated for that battery; times vary with
-              battery, charger and conditions. ‡ Running cost worked out for Bengaluru in November
-              2026 at about ₹8 a unit, 5.68 km per kWh and a 10% charging loss; public fast charging
-              at ₹22 a unit comes to about ₹3.9 per km. Prices are ex-showroom. Colours on screen
-              are indicative.
-            </p>
-            <p>
-              Student project for Atlas SkillTech University. Not an official Mahindra website and
-              not affiliated with Mahindra &amp; Mahindra. Facts and images are from
-              mahindraelectricsuv.com, Mahindra press releases and Autocar India road tests, each
-              listed on the about page. The test-drive form stores nothing, sends nothing and shares
-              nothing.
-            </p>
+            <p><ReadMoreText text="† Claimed range on the MIDC test cycle. * Autocar India road test of the 79 kWh car: 449 km combined, 439 km city, 459 km highway. Only the 79 kWh pack has a published independent test. ** 20–80% on a DC charger rated for that battery; times vary with battery, charger and conditions. ‡ Running cost worked out for Bengaluru in November 2026 at about ₹8 a unit, 5.68 km per kWh and a 10% charging loss; public fast charging at ₹22 a unit comes to about ₹3.9 per km. Prices are ex-showroom. Colours on screen are indicative." /></p>
+            <p><ReadMoreText text="Student project for Atlas SkillTech University. Not an official Mahindra website and not affiliated with Mahindra & Mahindra. Facts and images are from mahindraelectricsuv.com, Mahindra press releases and Autocar India road tests, each listed on the about page. The test-drive form stores nothing, sends nothing and shares nothing." /></p>
           </div>
         </div>
       </div>
