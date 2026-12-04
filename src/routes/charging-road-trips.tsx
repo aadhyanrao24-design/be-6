@@ -28,10 +28,10 @@ const description =
 const chargingOptions = [
   {
     name: "Charge_iN network",
-    copy: "50 Mahindra stations with 180 kW chargers on highway corridors, open to every EV brand. The first two are Hoskote on NH75 out of Bengaluru and Murthal on NH44 out of Delhi, and Mahindra is aiming for 250 stations by December 2027.",
+    copy: "50 highway stations with 180 kW chargers, open to all EV brands. Current locations and rollout plans can change; check the network before departure.",
     icon: icons.Zap,
   },
-  { name: "Me4U app", copy: "About 35,000 public points.", icon: icons.MapPin },
+  { name: "Me4U app", copy: "Lists around 35,000 public charging points.", icon: icons.MapPin },
   { name: "Home charging", copy: "11.2 kW wall charger option.", icon: icons.House },
 ];
 
@@ -117,6 +117,7 @@ function ChargingPage() {
           <div className="split-text">
             <h2 className="h2">Ways to charge</h2>
             <FeatureList items={chargingOptions} />
+            <p className="fine-print">Network size and station availability can change. Check the charger status and connector details in the relevant app before setting off.</p>
           </div>
         </div>
       </Section>
@@ -127,15 +128,11 @@ function ChargingPage() {
           title="Plan your trip"
           action={<TextLink to="/faq">Charging FAQs</TextLink>}
         />
-        <ol className="steps">
-          {steps.map(({ title, icon: Icon }, index) => (
-            <li className="step" key={title}>
-              <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
-              <Icon className="step-icon" aria-hidden="true" />
-              <h3>{title}</h3>
-            </li>
-          ))}
-        </ol>
+        <dl className="compare-rows">
+          <div className="compare-row"><dt>01 · Map your route</dt><dd>Check total distance, terrain and expected conditions.</dd></div>
+          <div className="compare-row"><dt>02 · Mark charging stops</dt><dd>Confirm live availability and connector compatibility.</dd></div>
+          <div className="compare-row"><dt>03 · Keep a range margin</dt><dd>Leave a buffer for speed, weather, traffic and detours.</dd></div>
+        </dl>
       </Section>
 
       <Section id="trip-planner" bare>
