@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react";
 import {
   PageHeader,
   PageMeta,
+  ReadMoreText,
   Section,
   SectionHead,
   SiteFrame,
@@ -34,17 +35,8 @@ function PressPage() {
       <Section id="overview" bare>
         <SectionHead kicker="About the project" title="An independent student buyer guide" />
         <div className="prose">
-          <p>
-            This website is a coursework project created by a BBA Marketing student team at Atlas
-            SkillTech University, Mumbai, for the Schbang × Atlas brief. It explains the Mahindra
-            BE 6 SPORTEQ using manufacturer information, a named independent road test and clearly
-            labelled cost estimates.
-          </p>
-          <p>
-            The project is not Mahindra&rsquo;s official website and is not affiliated with,
-            endorsed by or sponsored by Mahindra &amp; Mahindra. The team does not represent the
-            manufacturer or its dealers.
-          </p>
+          <p><ReadMoreText text="This website is a coursework project created by a BBA Marketing student team at Atlas SkillTech University, Mumbai, for the Schbang × Atlas brief. It explains the Mahindra BE 6 SPORTEQ using manufacturer information, a named independent road test and clearly labelled cost estimates." /></p>
+          <p><ReadMoreText text="The project is not Mahindra’s official website and is not affiliated with, endorsed by or sponsored by Mahindra & Mahindra. The team does not represent the manufacturer or its dealers." /></p>
         </div>
       </Section>
 
@@ -63,20 +55,9 @@ function PressPage() {
       <Section id="figures" bare>
         <SectionHead kicker="Evidence and figures" title="What the guide reports" />
         <div className="prose">
-          <p>
-            Mahindra&rsquo;s stated MIDC ranges are 557 km for the 59 kWh battery, 651 km for the
-            70 kWh battery and 683 km for the 79 kWh battery. These are manufacturer-claimed,
-            certified-cycle figures, not guaranteed everyday distances.
-          </p>
-          <p>
-            The guide cites Autocar India&rsquo;s independent test of the 79 kWh version: about
-            449 km overall, comprising 439 km in city driving and 459 km on the highway. The guide
-            does not assign independent test results to the 59 kWh or 70 kWh versions.
-          </p>
-          <p>
-            Running-cost examples are estimates based on stated electricity and fuel-price
-            assumptions. They are not a quote for an individual driver&rsquo;s bill.
-          </p>
+          <p><ReadMoreText text="Mahindra’s stated MIDC ranges are 557 km for the 59 kWh battery, 651 km for the 70 kWh battery and 683 km for the 79 kWh battery. These are manufacturer-claimed, certified-cycle figures, not guaranteed everyday distances." /></p>
+          <p><ReadMoreText text="The guide cites Autocar India’s independent test of the 79 kWh version: about 449 km overall, comprising 439 km in city driving and 459 km on the highway. The guide does not assign independent test results to the 59 kWh or 70 kWh versions." /></p>
+          <p><ReadMoreText text="Running-cost examples are estimates based on stated electricity and fuel-price assumptions. They are not a quote for an individual driver’s bill." /></p>
         </div>
         <ul className="source-list">
           <li>
@@ -103,16 +84,8 @@ function PressPage() {
       <Section id="contact" bare>
         <SectionHead kicker="Corrections and enquiries" title="Get in touch through the project team" />
         <div className="prose">
-          <p>
-            This student project does not publish a dedicated media inbox. For a correction,
-            identify the page and passage, and include the original source that supports the change.
-            Please use the project team&rsquo;s established Atlas SkillTech University communication
-            channel to pass it on.
-          </p>
-          <p>
-            Please contact Mahindra or an authorised dealer for official product statements,
-            current prices, vehicle specifications and warranty decisions.
-          </p>
+          <p><ReadMoreText text="This student project does not publish a dedicated media inbox. For a correction, identify the page and passage, and include the original source that supports the change. Please use the project team’s established Atlas SkillTech University communication channel to pass it on." /></p>
+          <p><ReadMoreText text="Please contact Mahindra or an authorised dealer for official product statements, current prices, vehicle specifications and warranty decisions." /></p>
         </div>
       </Section>
       <PageMeta />
