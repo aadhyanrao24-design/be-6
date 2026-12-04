@@ -17,7 +17,7 @@ import {
 
 const title = "BE 6 SPORTEQ | Range, Charging & Test Drive";
 const description =
-  "Mahindra BE 6 SPORTEQ: up to 708 km MIDC range, about 300 km added in 20 minutes of DC fast charging, from ₹19.45 Lakh. Book a test drive.";
+  "Mahindra BE 6 SPORTEQ: 500+ km real-world range, 20–80% in about 20 minutes on DC fast charging, from ₹19.45 Lakh. Book a test drive.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,9 +59,9 @@ function HomePage() {
               <dd>₹19.45 Lakh</dd>
             </div>
             <div>
-              <dt>Range up to</dt>
+              <dt>Real-world range</dt>
               <dd>
-                708 km<sup>†</sup>
+                500+ km<sup>*</sup>
               </dd>
             </div>
             <div>
@@ -77,9 +77,9 @@ function HomePage() {
       <StatStrip
         label="BE 6 SPORTEQ in numbers"
         stats={[
-          { label: "Claimed range, 79 kWh", value: "708 km", mark: "†" },
           { label: "Real-world range, 79 kWh", value: "500+ km", mark: "*" },
-          { label: "Added in 20 min, DC fast", value: "300 km", mark: "**" },
+          { label: "20–80% on DC fast charging", value: "20 min", mark: "**" },
+          { label: "Starting price, ex-showroom", value: "₹19.45 Lakh" },
           { label: "Variants", value: "8" },
         ]}
       />
