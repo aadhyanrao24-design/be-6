@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 
+import mahindraEmblem from "@/assets/mahindra-emblem.png.asset.json";
 import { cn } from "@/lib/utils";
 import { AUTHOR_NAME, CONTACT_EMAIL, SOURCE_URL, UPDATED, UPDATED_LABEL } from "@/lib/seo";
 
@@ -236,7 +237,8 @@ function SiteHeader({ pathname }: { pathname: string }) {
   return (
     <header className="site-header">
       <div className="header-top">
-        <Link className="brand" to="/" aria-label="BE 6 SPORTEQ home">
+        <Link className="brand" to="/" aria-label="Mahindra BE 6 SPORTEQ home">
+          <img className="brand-emblem" src={mahindraEmblem.url} alt="" aria-hidden="true" />
           <Wordmark />
         </Link>
       </div>
