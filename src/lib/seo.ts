@@ -23,6 +23,7 @@ const organization = {
   "@id": `${SITE_URL}/#publisher`,
   name: PUBLISHER_NAME,
   url: SITE_URL,
+  sameAs: ["https://github.com/aadhyanrao24-design/be-6"],
   description:
     "A student marketing project at Atlas SkillTech University, Mumbai, documenting the Mahindra BE 6 SPORTEQ electric SUV coupé for the Schbang brief.",
   parentOrganization: {
