@@ -51,8 +51,6 @@ function AboutPage() {
         copy="Who wrote this guide, and how we check what goes on it."
       />
 
-      <TrustLine />
-
       <Section id="who" bare>
         <SectionHead kicker="Who we are" title="A student team, not a dealership" />
         <div className="prose">
@@ -134,6 +132,7 @@ function AboutPage() {
         alt="Graphite BE 6 SPORTEQ front three-quarter view in a studio"
         title="See the car for yourself"
       />
+      <TrustLine />
     </SiteFrame>
   );
 }

@@ -102,8 +102,6 @@ function ChargingPage() {
         ]}
       />
 
-      <TrustLine />
-
       <Section id="ways-to-charge" tone="white">
         <div className="split">
           <div className="split-media">
@@ -188,6 +186,7 @@ function ChargingPage() {
         alt="Red BE 6 SPORTEQ seen from above in a dark studio"
         title="Try a longer drive"
       />
+      <TrustLine />
     </SiteFrame>
   );
 }

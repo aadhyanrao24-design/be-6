@@ -370,30 +370,35 @@ function SiteFooter() {
               </li>
             </ul>
           </div>
-          <div className="footer-about">
-            <h2 className="footer-heading">About this project</h2>
-            <p>
-              We are a BBA Marketing student team at{" "}
-              <strong>Atlas SkillTech University, Mumbai</strong>. We built this guide for the
-              Schbang &times; Atlas brief on Mahindra&rsquo;s Electric Origin SUVs. We read the
-              official BE 6 SPORTEQ pages, drove the numbers through our own comparison, and wrote
-              every answer here in plain language so a first-time EV buyer can act on it.
-            </p>
-            <p>
-              Every range, price and charging figure on this site is taken from Mahindra&rsquo;s
-              official site,{" "}
-              <a href={SOURCE_URL} rel="noopener noreferrer" target="_blank">
-                mahindraelectricsuv.com
-              </a>
-              . Where Mahindra gives a claimed figure and a real-world figure, we quote both and say
-              which test produced it. We publish nothing we cannot point back to that source.
-            </p>
-            <p className="footer-byline">
-              Written by {AUTHOR_NAME}. Last reviewed{" "}
-              <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. Questions about the project:{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-            </p>
-          </div>
+          <details className="footer-about">
+            <summary className="footer-heading">About this project</summary>
+            <div className="footer-about-body">
+              <p>
+                We are a BBA Marketing student team at{" "}
+                <strong>Atlas SkillTech University, Mumbai</strong>. We built this guide for the
+                Schbang &times; Atlas brief on Mahindra&rsquo;s Electric Origin SUVs. We read the
+                official BE 6 SPORTEQ pages, drove the numbers through our own comparison, and wrote
+                every answer here in plain language so a first-time EV buyer can act on it.
+              </p>
+              <p>
+                Prices, claimed range, warranty terms and the Charge_iN network come from
+                Mahindra&rsquo;s official site,{" "}
+                <a href={SOURCE_URL} rel="noopener noreferrer" target="_blank">
+                  mahindraelectricsuv.com
+                </a>
+                , and its press releases. Independently measured range comes from Autocar
+                India&rsquo;s road test, and running costs from the BESCOM tariff and the November
+                2026 Bengaluru petrol price. We publish nothing we cannot point back to a named
+                source.
+              </p>
+              <p className="footer-byline">
+                Written by {AUTHOR_NAME}. Last reviewed{" "}
+                <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. Questions about the project:{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </p>
+            </div>
+          </details>
+
           <div className="footer-notes">
             <p>
               † Claimed range on the MIDC test cycle. * Autocar India road test of the 79 kWh car:

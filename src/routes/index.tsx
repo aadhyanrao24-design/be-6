@@ -63,8 +63,6 @@ function HomePage() {
     <SiteFrame>
       <HomeHero />
 
-      <TrustLine />
-
       <div id="numbers">
         <StatStrip
           label="BE 6 SPORTEQ in numbers"
@@ -192,6 +190,7 @@ function HomePage() {
         title="Feel it on the road"
         position="50% 60%"
       />
+      <TrustLine />
     </SiteFrame>
   );
 }

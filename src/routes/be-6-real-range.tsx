@@ -79,8 +79,6 @@ function RangePage() {
         position="50% 60%"
       />
 
-      <TrustLine />
-
       <Section id="compare" tone="white">
         <SectionHead kicker="Batteries" title="Compare the range" />
         <div className="compare">
@@ -294,6 +292,7 @@ function RangePage() {
         alt="Rear of a red BE 6 SPORTEQ with its tail-light bar glowing"
         title="Feel the range for yourself"
       />
+      <TrustLine />
     </SiteFrame>
   );
 }

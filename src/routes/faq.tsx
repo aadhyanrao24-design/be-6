@@ -100,8 +100,6 @@ function FAQPage() {
         </div>
       </Section>
 
-      <TrustLine />
-
       <Section className="faq-section">
         <Accordion
           className="faq-list"
@@ -129,6 +127,7 @@ function FAQPage() {
         alt="Graphite BE 6 SPORTEQ from the rear"
         title="Still have a question?"
       />
+      <TrustLine />
     </SiteFrame>
   );
 }

@@ -96,8 +96,6 @@ function ContactPage() {
         copy="Tell us where you are and how to reach you, and we will take it from there."
       />
 
-      <TrustLine />
-
       <Section className="contact-section">
         <div className="contact">
           <aside className="contact-aside">
@@ -234,6 +232,7 @@ function ContactPage() {
           </div>
         </div>
       </Section>
+      <TrustLine />
     </SiteFrame>
   );
 }
