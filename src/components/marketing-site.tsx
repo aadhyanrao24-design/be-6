@@ -234,6 +234,8 @@ function Wordmark() {
 }
 
 function SiteHeader({ pathname }: { pathname: string }) {
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+
   return (
     <header className="site-header">
       <div className="header-top">
@@ -258,16 +260,21 @@ function SiteHeader({ pathname }: { pathname: string }) {
           }
 
           return (
-            <details className="nav-item" key={page.to}>
+            <details className="nav-item" key={page.to} open={openMenu === page.to}>
               <summary
                 className="nav-link nav-dropdown-trigger"
                 aria-current={pathname === page.to ? "page" : undefined}
+                aria-expanded={openMenu === page.to}
+                onClick={(event) => {
+                  event.preventDefault();
+                  setOpenMenu((current) => current === page.to ? null : page.to);
+                }}
               >
                 {page.label}
                 <ChevronDown className="nav-caret" aria-hidden="true" />
               </summary>
               <div className="nav-menu">
-                <Link className="nav-menu-main" to={page.to}>
+                <Link className="nav-menu-main" to={page.to} onClick={() => setOpenMenu(null)}>
                   Explore {page.label}
                   <ArrowRight aria-hidden="true" />
                 </Link>
@@ -277,6 +284,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
                     key={section.hash}
                     to={page.to}
                     hash={section.hash}
+                    onClick={() => setOpenMenu(null)}
                   >
                     {section.label}
                   </Link>
