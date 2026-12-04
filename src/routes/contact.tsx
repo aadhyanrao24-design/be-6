@@ -16,13 +16,13 @@ import {
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Book a BE 6 Test Drive | Mahindra SPORTEQ" },
+      { title: "Contact Us | Book a BE 6 SPORTEQ Test Drive" },
       {
         name: "description",
         content:
           "Choose your city, date and BE 6 battery size interest in this demo test-drive booking form.",
       },
-      { property: "og:title", content: "Book a BE 6 Test Drive | Mahindra SPORTEQ" },
+      { property: "og:title", content: "Contact Us | Book a BE 6 SPORTEQ Test Drive" },
       {
         property: "og:description",
         content:
@@ -54,8 +54,8 @@ function ContactPage() {
   return (
     <SiteFrame>
       <PageHeader
-        title="Book a test drive"
-        copy="Choose a city, a date and the battery you are curious about."
+        title="Contact us"
+        copy="Book a demo test drive. Choose a city, a date and the battery you are curious about."
       />
 
       <Section className="contact-section">

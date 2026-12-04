@@ -1,18 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BatteryCharging,
-  CarFront,
-  ChevronDown,
-  ChevronRight,
-  CircleHelp,
-  Gauge,
-  Menu,
-  Pause,
-  Play,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, Pause, Play } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 
 import { cn } from "@/lib/utils";
@@ -50,9 +37,13 @@ export const features = [
   { name: "Secure 360 Pro", copy: "360° monitoring, live location tracking and a dashcam." },
 ] as const;
 
-const navigation = [
-  { label: "BE 6 SPORTEQ", to: "/be-6-real-range" },
-  { label: "Charging & Trips", to: "/charging-road-trips" },
+/** The five pages. All five sit in one row under the logo, in a header that
+ * stays at the top of the screen on every device. */
+const pages = [
+  { label: "Home", to: "/" },
+  { label: "Contact Us", to: "/contact" },
+  { label: "Product", to: "/be-6-real-range" },
+  { label: "Guide", to: "/charging-road-trips" },
   { label: "FAQ", to: "/faq" },
 ] as const;
 
@@ -65,16 +56,9 @@ export function SiteFrame({ children }: { children: ReactNode; overlayHeader?: b
 
   return (
     <div className="site">
-      <p className="announce">
-        <span className="wrap">
-          BE 6 SPORTEQ from ₹19.45 Lakh. <Link to="/contact">Book a test drive</Link>
-        </span>
-      </p>
       <SiteHeader pathname={pathname} />
       <main>{children}</main>
       <SiteFooter />
-      <FloatingTray />
-      <MobileActionBar pathname={pathname} />
     </div>
   );
 }
@@ -88,166 +72,26 @@ function Wordmark() {
 }
 
 function SiteHeader({ pathname }: { pathname: string }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
-
-  const menuItems = [
-    { label: "Home", to: "/" },
-    ...navigation,
-    { label: "Contact", to: "/contact" },
-  ];
-
   return (
-    <>
-      <header className="site-header">
-        <div className="header-bar">
-          <div className="header-left">
-            <button
-              type="button"
-              className="menu-button"
-              aria-label="Open menu"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              onClick={() => setMenuOpen(true)}
-            >
-              <Menu aria-hidden="true" />
-            </button>
-            <nav className="nav-desktop" aria-label="Main navigation">
-              {navigation.map((item) => (
-                <Link
-                  key={item.to}
-                  className="nav-link"
-                  to={item.to}
-                  aria-current={pathname === item.to ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          <Link className="brand" to="/" aria-label="BE 6 SPORTEQ home">
-            <Wordmark />
-          </Link>
-
-          <div className="header-right">
-            <Link
-              className="nav-link nav-link--wide"
-              to="/contact"
-              aria-current={pathname === "/contact" ? "page" : undefined}
-            >
-              Contact
-            </Link>
-            <Link className="btn btn-dark btn-small header-cta" to="/contact">
-              Book a test drive
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      {menuOpen ? (
-        <div
-          id="mobile-menu"
-          className="menu-panel"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu"
-        >
-          <div className="header-bar">
-            <div className="header-left">
-              <button
-                type="button"
-                className="menu-button"
-                aria-label="Close menu"
-                onClick={() => setMenuOpen(false)}
-              >
-                <X aria-hidden="true" />
-              </button>
-            </div>
-            <Link
-              className="brand"
-              to="/"
-              aria-label="BE 6 SPORTEQ home"
-              onClick={() => setMenuOpen(false)}
-            >
-              <Wordmark />
-            </Link>
-            <div className="header-right" />
-          </div>
-          <nav className="wrap menu-links" aria-label="Main navigation">
-            {menuItems.map((item) => (
-              <Link
-                key={item.to}
-                className="menu-link"
-                to={item.to}
-                aria-current={pathname === item.to ? "page" : undefined}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-                <ChevronRight aria-hidden="true" />
-              </Link>
-            ))}
-            <Link
-              className="btn btn-dark menu-cta"
-              to="/contact"
-              onClick={() => setMenuOpen(false)}
-            >
-              <ArrowRight aria-hidden="true" /> Book a test drive
-            </Link>
-          </nav>
-        </div>
-      ) : null}
-    </>
-  );
-}
-
-/** Right-edge quick links on wide screens, like the Range Rover site. */
-function FloatingTray() {
-  const items = [
-    { label: "Book a test drive", to: "/contact", icon: CarFront },
-    { label: "Compare range", to: "/be-6-real-range", icon: Gauge },
-    { label: "Charging", to: "/charging-road-trips", icon: BatteryCharging },
-    { label: "FAQ", to: "/faq", icon: CircleHelp },
-  ];
-  return (
-    <nav className="tray" aria-label="Quick links">
-      {items.map(({ label, to, icon: Icon }) => (
-        <Link key={to} className="tray-link" to={to}>
-          <Icon aria-hidden="true" />
-          <span>{label}</span>
+    <header className="site-header">
+      <div className="header-top">
+        <Link className="brand" to="/" aria-label="BE 6 SPORTEQ home">
+          <Wordmark />
         </Link>
-      ))}
-    </nav>
-  );
-}
-
-function MobileActionBar({ pathname }: { pathname: string }) {
-  return (
-    <nav className="action-bar" aria-label="Quick actions">
-      <Link
-        className="action-bar-link"
-        to="/be-6-real-range"
-        aria-current={pathname === "/be-6-real-range" ? "page" : undefined}
-      >
-        Range
-      </Link>
-      <Link
-        className="action-bar-link"
-        to="/charging-road-trips"
-        aria-current={pathname === "/charging-road-trips" ? "page" : undefined}
-      >
-        Charging
-      </Link>
-      <Link className="action-bar-link action-bar-link--primary" to="/contact">
-        Test drive
-      </Link>
-    </nav>
+      </div>
+      <nav className="header-nav" aria-label="Main navigation">
+        {pages.map((page) => (
+          <Link
+            key={page.to}
+            className="nav-link"
+            to={page.to}
+            aria-current={pathname === page.to ? "page" : undefined}
+          >
+            {page.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
   );
 }
 
@@ -260,18 +104,11 @@ function SiteFooter() {
             <Wordmark />
           </Link>
           <ul className="footer-links">
-            <li>
-              <Link to="/be-6-real-range">BE 6 SPORTEQ</Link>
-            </li>
-            <li>
-              <Link to="/charging-road-trips">Charging &amp; Trips</Link>
-            </li>
-            <li>
-              <Link to="/faq">FAQ</Link>
-            </li>
-            <li>
-              <Link to="/contact">Book a test drive</Link>
-            </li>
+            {pages.map((page) => (
+              <li key={page.to}>
+                <Link to={page.to}>{page.label}</Link>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -433,7 +270,7 @@ export function StatStrip({
   label: string;
 }) {
   return (
-    <section className="stat-strip" aria-label={label}>
+    <section className="stat-strip stat-strip--red" aria-label={label}>
       <div className="wrap">
         <dl className="stat-grid">
           {stats.map((stat) => (

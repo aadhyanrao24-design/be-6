@@ -37,8 +37,8 @@ function RangePage() {
       <PageHero
         image="/be6-still-highway.jpg"
         alt="BE 6 driving on an open highway through green hills"
-        title="BE 6 SPORTEQ range"
-        copy="Three battery packs, two ways to read range: the certified claim, and what Mahindra measured in city driving."
+        title="BE 6 SPORTEQ"
+        copy="Three battery packs, eight variants, from ₹19.45 Lakh. Here is the range, the price and what you get."
         position="60% 50%"
       />
 

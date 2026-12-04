@@ -12,6 +12,7 @@ import {
   Section,
   SectionHead,
   SiteFrame,
+  StatStrip,
   TextLink,
 } from "@/components/marketing-site";
 
@@ -59,6 +60,16 @@ function HomePage() {
         <HeroScrollCue target="#batteries" />
       </section>
 
+      <StatStrip
+        label="BE 6 SPORTEQ in numbers"
+        stats={[
+          { label: "Real-world range, 79 kWh", value: "500+ km", mark: "*" },
+          { label: "20–80% on DC fast charging", value: "20 min", mark: "**" },
+          { label: "Starting price, ex-showroom", value: "₹19.45 Lakh" },
+          { label: "Variants", value: "8" },
+        ]}
+      />
+
       <Section id="batteries" tone="white">
         <SectionHead title="Choose your battery" />
         <BatteryCards />
@@ -80,7 +91,7 @@ function HomePage() {
           ]}
           actions={
             <>
-              <ButtonLink to="/charging-road-trips">Charging &amp; trips</ButtonLink>
+              <ButtonLink to="/charging-road-trips">Charging guide</ButtonLink>
               <TextLink to="/faq">Charging FAQs</TextLink>
             </>
           }

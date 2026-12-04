@@ -71,8 +71,8 @@ function ChargingPage() {
       <PageHero
         image="/be6-still-charging-stop.jpg"
         alt="A red BE 6 plugged into a roadside fast charger"
-        title="Charging & road trips"
-        copy="Stop for a coffee, plug in, and get back on the road."
+        title="Charging guide"
+        copy="How to charge the BE 6 SPORTEQ at home and on the highway, and how to plan a road trip."
         position="55% 50%"
       />
 
