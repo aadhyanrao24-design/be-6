@@ -2881,3 +2881,67 @@ main > div + .section > .wrap {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Phones: hero presence, and one more step down in type               */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 719px) {
+  /* A 16:9 photo across a phone is only a shallow band, which makes the
+     car look small. Giving the frame a taller shape and letting the photo
+     sit inside it whole keeps every panel of the car visible while the
+     picture carries the top of the page. The frame is the page colour, so
+     the space above and below the car reads as part of the design. */
+  .hero-media {
+    aspect-ratio: 3 / 2;
+    background: var(--bg);
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 7.6vw, 2.2rem);
+  }
+
+  .hero-sub,
+  .lede {
+    font-size: 0.9rem;
+  }
+
+  .h1 {
+    font-size: clamp(1.65rem, 7.2vw, 2.1rem);
+  }
+
+  .h2 {
+    font-size: clamp(1.2rem, 5.2vw, 1.5rem);
+  }
+
+  .answer-question,
+  .feature-name,
+  .card-title {
+    font-size: 0.95rem;
+  }
+
+  .answer-copy,
+  .prose,
+  .cost-saving,
+  .tile-copy,
+  .feature-copy,
+  .bubble {
+    font-size: 0.85rem;
+  }
+
+  .trust-line {
+    font-size: 0.78rem;
+  }
+
+  .stat-value {
+    font-size: clamp(1.45rem, 6.2vw, 1.9rem);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  .btn {
+    font-size: 0.78rem;
+  }
+}
