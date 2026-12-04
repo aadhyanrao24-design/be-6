@@ -1,11 +1,35 @@
 import { useState, type FormEvent } from "react";
-import { Loader2, MapPin, Navigation, Sparkles } from "lucide-react";
+import { ExternalLink, Loader2, MapPin, Navigation, PlugZap, Sparkles } from "lucide-react";
 
 import { planTrip } from "@/lib/assistant.server";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 const preferences = ["Fastest", "Cheapest", "Most scenic", "Fewest stops"];
+
+/** Turn-by-turn driving directions for the route the visitor typed. */
+function directionsUrl(from: string, to: string) {
+  const params = new URLSearchParams({
+    api: "1",
+    origin: from,
+    destination: to,
+    travelmode: "driving",
+  });
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
+}
+
+/**
+ * Google Maps has no public link that filters a route to charging stops, so
+ * this searches for charging stations along the corridor between the two
+ * places, which is the closest a link can get without an API key.
+ */
+function chargersUrl(from: string, to: string) {
+  const params = new URLSearchParams({
+    api: "1",
+    query: `EV charging stations between ${from} and ${to}`,
+  });
+  return `https://www.google.com/maps/search/?${params.toString()}`;
+}
 
 /**
  * Asks where the driver is going and returns a charging plan for that route,
@@ -18,6 +42,7 @@ export function TripPlanner() {
   const [plan, setPlan] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [route, setRoute] = useState<{ from: string; to: string } | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,6 +53,7 @@ export function TripPlanner() {
     try {
       const result = await planTrip({ data: { from, to, preference } });
       setPlan(result.plan);
+      setRoute({ from, to });
     } catch (error) {
       console.error(error);
       setFailed(true);
@@ -122,14 +148,59 @@ export function TripPlanner() {
         </p>
       ) : null}
 
-      {plan ? (
+      {plan && route ? (
         <div className="planner-result" role="status">
           {plan.split("\n\n").map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
           ))}
+
+          {/* The plan says how often to stop. These open the actual road and the
+              actual chargers on it, which only a live map can know. */}
+          <div className="planner-links">
+            <a
+              className="planner-link"
+              href={directionsUrl(route.from, route.to)}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <Navigation aria-hidden="true" />
+              <span>
+                <strong>Open the route in Google Maps</strong>
+                Turn-by-turn from {route.from} to {route.to}
+              </span>
+              <ExternalLink aria-hidden="true" className="planner-link-out" />
+            </a>
+            <a
+              className="planner-link"
+              href={chargersUrl(route.from, route.to)}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <PlugZap aria-hidden="true" />
+              <span>
+                <strong>Charging points along the way</strong>
+                Every public charger Google knows on this road
+              </span>
+              <ExternalLink aria-hidden="true" className="planner-link-out" />
+            </a>
+            <a
+              className="planner-link"
+              href="https://www.mahindraelectricsuv.com/technology/Charge_IN.html"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <MapPin aria-hidden="true" />
+              <span>
+                <strong>Mahindra Charge_iN network</strong>
+                The 180 kW highway stations, on Mahindra&rsquo;s own site
+              </span>
+              <ExternalLink aria-hidden="true" className="planner-link-out" />
+            </a>
+          </div>
+
           <p className="planner-note">
-            A guide, not a route map. Check live charger availability in the Me4U app before you set
-            off.
+            Distances and charger locations come from Google Maps, not from us. Check a charger is
+            working in the Me4U app before you rely on it.
           </p>
         </div>
       ) : null}

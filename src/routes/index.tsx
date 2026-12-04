@@ -4,12 +4,9 @@ import { pageHead } from "@/lib/seo";
 
 import {
   BatteryCards,
-  ButtonLink,
-  Collage,
   CtaBand,
   HighlightCarousel,
   HomeHero,
-  PhotoGallery,
   QuickAnswers,
   photoUrl,
   Section,
@@ -74,21 +71,6 @@ function HomePage() {
         />
       </div>
 
-      <Collage
-        kicker="Cockpit"
-        title="Three screens. One driver."
-        images={[
-          { name: "dashboard", alt: "Three-screen digital cockpit of the BE 6 SPORTEQ" },
-          { name: "cabin", alt: "Racing Tan cabin seen from the rear seats" },
-          { name: "ambient", alt: "Dashboard lit by ambient lighting at night" },
-        ]}
-        actions={
-          <ButtonLink to="/be-6-real-range" hash="features">
-            What you get
-          </ButtonLink>
-        }
-      />
-
       <HighlightCarousel
         kicker="Formula E Freedom Edition"
         title="Built to be driven"
@@ -117,34 +99,6 @@ function HomePage() {
             photo: "platform",
             alt: "Cutaway of the INGLO platform showing the adaptive suspension",
             title: "Adaptive suspension",
-          },
-        ]}
-      />
-
-      <PhotoGallery
-        id="gallery"
-        kicker="Gallery"
-        title="Up close"
-        slots={[
-          {
-            file: "home-1.jpg",
-            label: "Black BE 6 SPORTEQ from above, rear view",
-            fallback: "topRearGraphite",
-          },
-          {
-            file: "home-2.jpg",
-            label: "Front wheel and headlamp detail",
-            fallback: "wheelGraphite",
-          },
-          {
-            file: "home-3.jpg",
-            label: "BE steering wheel and driver display",
-            fallback: "steering",
-          },
-          {
-            file: "home-4.jpg",
-            label: "Top-down view of the Infinity Roof",
-            fallback: "roofGraphite",
           },
         ]}
       />

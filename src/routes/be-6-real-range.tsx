@@ -6,10 +6,13 @@ import { FaqAssistant } from "@/components/faq-assistant";
 import {
   batteries,
   BookButton,
+  ButtonLink,
   ColourPicker,
+  Collage,
   CtaBand,
   FeatureList,
   PageHero,
+  PhotoGallery,
   Photo,
   FeatureTiles,
   photoUrl,
@@ -244,11 +247,6 @@ function RangePage() {
         title="The details that matter"
         items={[
           {
-            photo: "feCockpit",
-            name: "Race-ready cockpit",
-            copy: "Dual screens with the controls you need in reach.",
-          },
-          {
             photo: "seats",
             name: "Formula E seats",
             copy: "Exclusive badging and illuminated detailing.",
@@ -264,11 +262,6 @@ function RangePage() {
             copy: "A tricolour stripe down the flank.",
           },
           {
-            photo: "ambient",
-            name: "Infinity Roof",
-            copy: "Ambient light in 16 million hues.",
-          },
-          {
             photo: "steering",
             name: "Driver display",
             copy: "Range, mode and navigation at a glance.",
@@ -282,6 +275,45 @@ function RangePage() {
             photo: "drift",
             name: "Drift Mode",
             copy: "Turns off ESP for controlled drifts.",
+          },
+        ]}
+      />
+
+      <Collage
+        kicker="Cockpit"
+        title="Three screens. One driver."
+        images={[
+          { name: "dashboard", alt: "Three-screen digital cockpit of the BE 6 SPORTEQ" },
+          { name: "cabin", alt: "Racing Tan cabin seen from the rear seats" },
+          { name: "ambient", alt: "Dashboard lit by ambient lighting at night" },
+        ]}
+        actions={<ButtonLink to="/charging-road-trips">Charging and road trips</ButtonLink>}
+      />
+
+      <PhotoGallery
+        id="gallery"
+        kicker="Gallery"
+        title="Up close"
+        slots={[
+          {
+            file: "home-1.jpg",
+            label: "Black BE 6 SPORTEQ from above, rear view",
+            fallback: "topRearGraphite",
+          },
+          {
+            file: "home-2.jpg",
+            label: "Front wheel and headlamp detail",
+            fallback: "wheelGraphite",
+          },
+          {
+            file: "home-3.jpg",
+            label: "BE steering wheel and driver display",
+            fallback: "steering",
+          },
+          {
+            file: "home-4.jpg",
+            label: "Top-down view of the Infinity Roof",
+            fallback: "roofGraphite",
           },
         ]}
       />

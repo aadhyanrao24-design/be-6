@@ -3057,3 +3057,62 @@ main > div + .section > .wrap {
     object-fit: cover;
   }
 }
+
+/* Trip planner: the links that open the real road */
+.planner-links {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.planner-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid oklch(1 0 0 / 0.1);
+  border-radius: 0.8rem;
+  background: oklch(1 0 0 / 0.03);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.planner-link:hover,
+.planner-link:focus-visible {
+  border-color: var(--accent);
+  background: oklch(0.5 0.19 25 / 0.1);
+}
+
+.planner-link > svg:first-child {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  color: var(--accent-text);
+}
+
+.planner-link span {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.planner-link strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.planner-link span {
+  color: var(--text-muted);
+}
+
+.planner-link-out {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex: none;
+  color: var(--text-muted);
+}

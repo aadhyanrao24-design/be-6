@@ -164,7 +164,7 @@ function fallbackPlan({ from, to, preference }: TripInput): string {
         : "Charge at the hotel or at home overnight wherever you can, because at about ₹1.6 per km that is the cheapest electricity you will buy.";
 
   return [
-    `${from} to ${to}`,
+    `${from} to ${to}`.replace(/^\w/, (c) => c.toUpperCase()),
     "",
     `Before you go. Charge to 100% overnight at home. On an 11.2 kW wall charger that is about 8 hours for the 79 kWh battery, so plug in after dinner.`,
     "",
