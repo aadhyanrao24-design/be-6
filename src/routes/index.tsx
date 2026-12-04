@@ -87,10 +87,13 @@ function HomePage() {
             className="video-player"
             controls
             playsInline
-            preload="none"
-            poster="/be6-roadtrip-poster.svg"
-            aria-label="BE 6 road-trip promotional video placeholder"
-          />
+            preload="metadata"
+            poster="/be6-roadtrip-poster.jpg"
+            aria-label="BE 6 SPORTEQ road-trip video"
+          >
+            <source src="/be6-roadtrip.mp4" type="video/mp4" />
+            Your browser does not support embedded video.
+          </video>
         </div>
         <p className="video-caption">
           500+ km real-world range applies to the 79 kWh version in Mahindra&apos;s internal
