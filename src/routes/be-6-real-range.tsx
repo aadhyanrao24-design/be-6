@@ -86,6 +86,33 @@ function RangePage() {
 
       <SectionRail page="/be-6-real-range" />
 
+      <Section id="ask" bare>
+        <SectionHead
+          kicker="Electric assistant"
+          title="Ask it anything"
+          copy="Range, charging, running cost, warranty, variants. Straight answers from this car's own numbers."
+        />
+        <div className="ask-panel">
+          <div className="ask-visual">
+            <Photo
+              name="frontGraphite"
+              alt="Graphite BE 6 SPORTEQ, front three-quarter view"
+              sizes="(min-width: 960px) 40vw, 90vw"
+            />
+          </div>
+          <FaqAssistant
+            hint="Ask about this car. Every answer comes from the figures on this page."
+            openers={[
+              "Which battery should I pick?",
+              "What does the 79 kWh cost?",
+              "Is it cheaper than petrol?",
+              "What colours are there?",
+            ]}
+            tilted={false}
+          />
+        </div>
+      </Section>
+
       <Section id="compare" tone="white">
         <SectionHead kicker="Batteries" title="Compare the range" />
         <div className="compare">
@@ -210,32 +237,6 @@ function RangePage() {
         <ColourPicker />
       </Section>
 
-      <Section id="ask" bare>
-        <SectionHead
-          kicker="Electric assistant"
-          title="Ask it anything"
-          copy="Range, charging, running cost, warranty, variants. Straight answers from this car's own numbers."
-        />
-        <div className="ask-panel">
-          <div className="ask-visual">
-            <Photo
-              name="frontGraphite"
-              alt="Graphite BE 6 SPORTEQ, front three-quarter view"
-              sizes="(min-width: 960px) 40vw, 90vw"
-            />
-          </div>
-          <FaqAssistant
-            hint="Ask about this car. Every answer comes from the figures on this page."
-            openers={[
-              "Which battery should I pick?",
-              "What does the 79 kWh cost?",
-              "Is it cheaper than petrol?",
-              "What colours are there?",
-            ]}
-            tilted={false}
-          />
-        </div>
-      </Section>
 
       <FeatureTiles
         id="photos"
