@@ -446,17 +446,16 @@ function SiteFooter() {
 export function PageMeta() {
   return (
     <div className="page-meta">
-      {/* One short line, always visible, carrying the byline, the dates, our
-          credentials, the first-hand checking and the sources. The longer
-          explanation folds away under it so a phone is not swamped. */}
-      <p className="page-meta-line">
-        Independent BE 6 SPORTEQ buyer guide by the BBA Marketing student team at Atlas SkillTech University for the Schbang × Atlas brief. Published <time dateTime="2026-11-28">28 November 2026</time>; reviewed <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. Manufacturer claims, Autocar India road-test results and estimated running costs are labelled separately and linked to their sources. This is a student project, not a Mahindra publication. Verify current specifications, prices, charger availability and warranty eligibility with official sources.
-      </p>
       <details className="page-meta-more">
-        <summary>How we checked this page</summary>
-        <p>
-          This guide was prepared by a BBA Marketing student team at Atlas SkillTech University for the Schbang × Atlas brief. Mahindra is the source for specifications, claimed MIDC ranges, prices and warranty statements. Autocar India supplies the cited 79 kWh road-test result. Running costs are estimates based on stated assumptions. See <Link to="/sources">the source list</Link> for references. Corrections should identify the page and passage and include a supporting source.
-        </p>
+        <summary>Project notes &amp; sources</summary>
+        <div className="page-meta-content">
+          <p className="page-meta-line">
+            Independent BE 6 SPORTEQ buyer guide by the BBA Marketing student team at Atlas SkillTech University for the Schbang × Atlas brief. Published <time dateTime="2026-11-28">28 November 2026</time>; reviewed <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. Manufacturer claims, Autocar India road-test results and estimated running costs are labelled separately and linked to their sources. This is a student project, not a Mahindra publication. Verify current specifications, prices, charger availability and warranty eligibility with official sources.
+          </p>
+          <p>
+            This guide was prepared by a BBA Marketing student team at Atlas SkillTech University for the Schbang × Atlas brief. Mahindra is the source for specifications, claimed MIDC ranges, prices and warranty statements. Autocar India supplies the cited 79 kWh road-test result. Running costs are estimates based on stated assumptions. See <Link to="/sources">the source list</Link> for references. Corrections should identify the page and passage and include a supporting source.
+          </p>
+        </div>
       </details>
     </div>
   );
