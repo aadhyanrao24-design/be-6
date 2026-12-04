@@ -15,6 +15,8 @@ import {
   IndianRupee,
   Lightbulb,
   MapPin,
+  Menu,
+  X,
   MessageSquareText,
   MonitorSmartphone,
   Mountain,
@@ -232,6 +234,7 @@ function Wordmark() {
 
 function SiteHeader({ pathname }: { pathname: string }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="site-header">
@@ -241,7 +244,11 @@ function SiteHeader({ pathname }: { pathname: string }) {
           <Wordmark />
         </Link>
       </div>
-      <nav className="header-nav" aria-label="Main navigation">
+      <button className="mobile-menu-toggle" type="button" aria-label={mobileOpen ? "Close site menu" : "Open site menu"} aria-expanded={mobileOpen} aria-controls="site-main-navigation" onClick={() => setMobileOpen((open) => !open)}>
+        {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+      </button>
+      {mobileOpen ? <button className="mobile-menu-backdrop" aria-label="Close site menu" onClick={() => setMobileOpen(false)} /> : null}
+      <nav id="site-main-navigation" className={cn("header-nav", mobileOpen && "header-nav--mobile-open")} aria-label="Main navigation">
         {pages.map((page) => {
           if (!page.sections?.length) {
             return (
@@ -271,7 +278,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
                 <ChevronDown className="nav-caret" aria-hidden="true" />
               </summary>
               <div className="nav-menu">
-                <Link className="nav-menu-main" to={page.to} onClick={() => setOpenMenu(null)}>
+                <Link className="nav-menu-main" to={page.to} onClick={() => { setOpenMenu(null); setMobileOpen(false); }}>
                   Explore {page.label}
                   <ArrowRight aria-hidden="true" />
                 </Link>
@@ -281,7 +288,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
                     key={section.hash}
                     to={page.to}
                     hash={section.hash}
-                    onClick={() => setOpenMenu(null)}
+                    onClick={() => { setOpenMenu(null); setMobileOpen(false); }}
                   >
                     {section.label}
                   </Link>
@@ -354,8 +361,10 @@ export function SectionRail({ page }: { page: string }) {
       aria-label="Sections on this page"
       style={top === null ? undefined : { top: `${top}px` }}
     >
-      <ul>
-        {sections.map((section) => (
+      <details className="section-rail-mobile-menu">
+        <summary><Menu aria-hidden="true" /> <span>On this page</span><ChevronDown aria-hidden="true" /></summary>
+        <ul>
+          {sections.map((section) => (
           <li key={section.hash}>
             <a
               aria-current={active === section.hash ? "true" : undefined}
@@ -371,8 +380,9 @@ export function SectionRail({ page }: { page: string }) {
               {section.label}
             </a>
           </li>
-        ))}
-      </ul>
+          ))}
+        </ul>
+      </details>
     </nav>
   );
 }
