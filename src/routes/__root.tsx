@@ -121,8 +121,41 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * Tidies the address bar.
+ *
+ * Lovable's publish flow and ad or social links append throwaway query
+ * parameters (`?__lovable_receipt=...`, `?utm_source=...`, `?fbclid=...`).
+ * They are not part of any page, they make a link ugly to share, and they
+ * give crawlers several URLs for one page. Once the page has loaded we drop
+ * them with replaceState, which rewrites the address bar without reloading
+ * or adding a history entry.
+ *
+ * Preview hosts (`preview--*.lovable.app`) are left alone, because Lovable's
+ * own editor tooling reads those parameters there.
+ */
+function useTidyUrl() {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hostname.includes("preview--")) return;
+
+    const url = new URL(window.location.href);
+    const junk = [...url.searchParams.keys()].filter(
+      (key) =>
+        key.startsWith("__lovable") ||
+        key.startsWith("utm_") ||
+        ["fbclid", "gclid", "mc_cid", "mc_eid", "ref"].includes(key),
+    );
+    if (junk.length === 0) return;
+
+    junk.forEach((key) => url.searchParams.delete(key));
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  }, []);
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useTidyUrl();
 
   return (
     <QueryClientProvider client={queryClient}>
