@@ -462,17 +462,19 @@ export function PageMeta() {
           credentials, the first-hand checking and the sources. The longer
           explanation folds away under it so a phone is not swamped. */}
       <p className="page-meta-line">
-        This BE 6 SPORTEQ buyer guide is an independent student project researched and written
-        by {AUTHOR_NAME}, a BBA Marketing student team at Atlas SkillTech University, Mumbai.
-        Published <time dateTime="2026-11-28">28 November 2026</time> and reviewed{" "}
-        <time dateTime={UPDATED}>{UPDATED_LABEL}</time>, it compares all three battery packs,
-        distinguishes Mahindra&rsquo;s certified MIDC figures from Autocar India&rsquo;s independent
-        79 kWh road test, and shows how Bengaluru home and public charging affect estimated cost
-        per kilometre. We identify which figures are manufacturer claims, which come from a
-        published road test and which are our own calculations. The guide also explains the
-        first-private-owner battery warranty and the different cover stated for later owners.
-        It is a student buyer guide, not a Mahindra publication or a substitute for the vehicle
-        specification sheet, live charger information or the written warranty booklet.
+        The BBA Marketing student team at Atlas SkillTech University, Mumbai, prepared this
+        independent Mahindra BE 6 SPORTEQ buyer guide for the Schbang × Atlas brief. By{" "}
+        {AUTHOR_NAME}. Published <time dateTime="2026-11-28">28 November 2026</time> and reviewed{" "}
+        <time dateTime={UPDATED}>{UPDATED_LABEL}</time>, it compares three battery packs: 59 kWh
+        with 557 km claimed MIDC range, 70 kWh with 651 km and 79 kWh with 683 km. Autocar India
+        recorded about 449 km in its 79 kWh road test (439 km city; 459 km highway), so the guide
+        labels the 683 km figure as a manufacturer claim and 449 km as a test result. It also
+        calculates Bengaluru energy costs using stated assumptions: about ₹1.6/km at home, ₹3.9/km
+        on public DC charging and ₹7.4/km for the petrol comparison. These are estimates, not
+        guaranteed costs. The guide explains the battery warranty for first and later owners and
+        links readers to the original sources. It is a student project, not a Mahindra publication;
+        confirm live charger status, vehicle specifications and warranty eligibility with the
+        relevant official source before making a purchase or journey.
       </p>
       <details className="page-meta-more">
         <summary>How we checked this page</summary>
