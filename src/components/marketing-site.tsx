@@ -151,12 +151,12 @@ const pages: Page[] = [
     icon: Car,
     hint: "The whole car",
     sections: [
+      { label: "Ask", hint: "The assistant", hash: "ask", icon: MessageSquareText },
       { label: "Batteries", hint: "Range by pack", hash: "compare", icon: BatteryCharging },
       { label: "Running cost", hint: "About ₹1.6 a km", hash: "running-cost", icon: IndianRupee },
       { label: "Price", hint: "From ₹19.45 Lakh", hash: "price", icon: IndianRupee },
       { label: "Features", hint: "What you get", hash: "features", icon: Sparkles },
       { label: "Colours", hint: "Pick a shade", hash: "colours", icon: Palette },
-      { label: "Ask", hint: "The assistant", hash: "ask", icon: MessageSquareText },
     ],
   },
   {
@@ -165,9 +165,9 @@ const pages: Page[] = [
     icon: BookOpen,
     hint: "Charging made easy",
     sections: [
+      { label: "Trip planner", hint: "Your route", hash: "trip-planner", icon: RouteIcon },
       { label: "Ways to charge", hint: "Home and highway", hash: "ways-to-charge", icon: PlugZap },
       { label: "Plan a trip", hint: "Three checks", hash: "trip-plan", icon: RouteIcon },
-      { label: "Trip planner", hint: "Your route", hash: "trip-planner", icon: RouteIcon },
       { label: "Road-trip stops", hint: "On the way", hash: "road-trip", icon: Mountain },
     ],
   },
@@ -242,19 +242,49 @@ function SiteHeader({ pathname }: { pathname: string }) {
           <Wordmark />
         </Link>
       </div>
-      {/* Five plain links. The sections of a long page are reached from the
-          rail on that page, not from a menu that hides them behind a hover. */}
       <nav className="header-nav" aria-label="Main navigation">
-        {pages.map((page) => (
-          <Link
-            key={page.to}
-            className="nav-link"
-            to={page.to}
-            aria-current={pathname === page.to ? "page" : undefined}
-          >
-            {page.label}
-          </Link>
-        ))}
+        {pages.map((page) => {
+          if (page.label !== "Product" && page.label !== "Guide") {
+            return (
+              <Link
+                key={page.to}
+                className="nav-link"
+                to={page.to}
+                aria-current={pathname === page.to ? "page" : undefined}
+              >
+                {page.label}
+              </Link>
+            );
+          }
+
+          return (
+            <details className="nav-item" key={page.to}>
+              <summary
+                className="nav-link nav-dropdown-trigger"
+                aria-current={pathname === page.to ? "page" : undefined}
+              >
+                {page.label}
+                <ChevronDown className="nav-caret" aria-hidden="true" />
+              </summary>
+              <div className="nav-menu">
+                <Link className="nav-menu-main" to={page.to}>
+                  Explore {page.label}
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+                {page.sections?.map((section) => (
+                  <Link
+                    className="nav-menu-link"
+                    key={section.hash}
+                    to={page.to}
+                    hash={section.hash}
+                  >
+                    {section.label}
+                  </Link>
+                ))}
+              </div>
+            </details>
+          );
+        })}
       </nav>
     </header>
   );
