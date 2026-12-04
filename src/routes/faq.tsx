@@ -3,6 +3,7 @@ import { createFileRoute, useRouterState } from "@tanstack/react-router";
 
 import {
   PageMeta,
+  ReadMoreText,
   CtaBand,
   PageHeader,
   photoUrl,
@@ -116,7 +117,7 @@ function FAQPage() {
               key={faq.question}
             >
               <AccordionTrigger className="faq-trigger">{faq.question}</AccordionTrigger>
-              <AccordionContent className="faq-answer">{faq.answer}</AccordionContent>
+              <AccordionContent className="faq-answer"><ReadMoreText text={faq.answer} /></AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
