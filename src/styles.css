@@ -135,6 +135,22 @@ html {
   scroll-padding-top: 6rem;
 }
 
+/* Lock the page horizontally so it can never be dragged or wobble sideways. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  overscroll-behavior-x: none;
+}
+
+.display-title,
+.section-title {
+  overflow-wrap: anywhere;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1136,7 +1152,7 @@ html {
   }
 
   .display-title {
-    font-size: clamp(3.2rem, 15vw, 4.8rem);
+    font-size: clamp(2.4rem, 12vw, 4.2rem);
   }
 
   .section-heading-row {
