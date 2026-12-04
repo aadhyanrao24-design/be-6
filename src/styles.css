@@ -3521,3 +3521,71 @@ main > div + .section > .wrap {
     padding: 1.1rem;
   }
 }
+
+
+/* Keep the site footer compact on phones; details remain available on demand. */
+.footer-mobile-details {
+  display: contents;
+}
+.footer-mobile-summary {
+  display: none;
+}
+@media (max-width: 599px) {
+  .footer-mobile-details {
+    display: block;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-top: 1rem;
+  }
+  .footer-mobile-summary {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.9rem;
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    list-style: none;
+    cursor: pointer;
+  }
+  .footer-mobile-summary::-webkit-details-marker {
+    display: none;
+  }
+  .footer-mobile-summary::after {
+    content: "+";
+    color: var(--accent-text);
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .footer-mobile-details[open] > .footer-mobile-summary::after {
+    content: "−";
+  }
+  .footer-mobile-content {
+    padding: 0.25rem 0 1rem;
+  }
+  .footer-mobile-content .footer-top {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .footer-mobile-content .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.15rem;
+  }
+  .footer-mobile-content .footer-channels {
+    margin-top: 1.1rem;
+  }
+  .footer-mobile-content .footer-about {
+    margin-top: 1rem;
+  }
+  .footer-mobile-content .footer-notes {
+    margin-top: 1rem;
+  }
+  .footer-mobile-content .footer-notes p + p {
+    margin-top: 0.75rem;
+  }
+}
