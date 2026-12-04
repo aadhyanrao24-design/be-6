@@ -2895,11 +2895,6 @@ main > div + .section > .wrap {
   .hero-media {
     aspect-ratio: 3 / 2;
     background: var(--bg);
-    /* Fills the taller frame instead of floating in it. The photo is wider
-       than the frame, so the trim comes off the empty studio either side
-       and the car itself stays whole. */
-    object-fit: cover;
-    object-position: 50% 50%;
   }
 
   .hero-title {
