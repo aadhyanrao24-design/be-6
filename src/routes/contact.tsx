@@ -10,7 +10,7 @@ import {
   Section,
   SiteFrame,
 } from "@/components/marketing-site";
-import { CONTACT_EMAIL, pageHead, PUBLISHER_NAME } from "@/lib/seo";
+import { pageHead, PUBLISHER_NAME } from "@/lib/seo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -21,9 +21,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const title = "Contact Us | Book a BE 6 SPORTEQ Test Drive";
+const title = "Contact | BE 6 SPORTEQ Guide";
 const description =
-  "Request a BE 6 SPORTEQ test drive. Tell us your name, city and state and how to reach you. A student project, so nothing you type is stored or sent.";
+  "A demonstration test-drive request form for an independent student project. Submissions are not stored or sent.";
 
 export const Route = createFileRoute("/contact")({
   head: () =>
@@ -41,7 +41,6 @@ export const Route = createFileRoute("/contact")({
           mainEntity: {
             "@type": "Organization",
             name: PUBLISHER_NAME,
-            email: CONTACT_EMAIL,
             url: "https://sporteq.lovable.app/contact",
           },
         },
@@ -92,8 +91,8 @@ function ContactPage() {
   return (
     <SiteFrame>
       <PageHeader
-        title="Contact us"
-        copy="Tell us where you are and how to reach you, and we will take it from there."
+        title="Test-drive form demo"
+        copy="A non-functional demonstration of a vehicle enquiry form. This student project cannot arrange test drives."
       />
 
       <Section className="contact-section">
