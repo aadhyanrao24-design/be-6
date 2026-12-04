@@ -462,20 +462,26 @@ export function PageMeta() {
           credentials, the first-hand checking and the sources. The longer
           explanation folds away under it so a phone is not swamped. */}
       <p className="page-meta-line">
-        By {AUTHOR_NAME}. Published <time dateTime="2026-11-28">28 November 2026</time>, updated{" "}
-        <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. We checked every figure on this page
-        ourselves against Mahindra&rsquo;s official pages and Autocar India&rsquo;s road test.
+        This independent BE 6 SPORTEQ buyer guide is researched and written by {AUTHOR_NAME}.
+        Published <time dateTime="2026-11-28">28 November 2026</time> and last reviewed{" "}
+        <time dateTime={UPDATED}>{UPDATED_LABEL}</time>, it compares the 59, 70 and 79 kWh battery
+        packs, separates Mahindra&rsquo;s MIDC range claims from Autocar India&rsquo;s 79 kWh road
+        test, and explains Bengaluru charging costs and battery-warranty conditions.
       </p>
       <details className="page-meta-more">
         <summary>How we checked this page</summary>
         <p>
-          We study marketing at Atlas SkillTech University in Mumbai and built this guide for the
-          Schbang &times; Atlas brief. Claimed range, prices, warranty terms and the Charge_iN
-          network come from Mahindra&rsquo;s official site; independently measured range comes from
-          Autocar India&rsquo;s road test; running costs come from the BESCOM tariff and the
-          November 2026 Bengaluru petrol price. Where a claimed figure and a tested figure differ,
-          we print both and name the test. See <Link to="/sources">our sources</Link>. Corrections
-          welcome: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          We are a BBA Marketing student team at Atlas SkillTech University, Mumbai, and prepared
+          this guide for the Schbang &times; Atlas brief. Mahindra&rsquo;s official BE 6 SPORTEQ
+          material is the source for battery capacities, claimed MIDC ranges, prices, warranty
+          statements and Charge_iN charging information. Autocar India&rsquo;s independent road
+          test is the source for the 79 kWh car&rsquo;s reported 449 km combined result, including
+          439 km in city driving and 459 km on the highway. The Bengaluru running-cost examples
+          use the stated BESCOM electricity rate assumptions and November 2026 petrol price; they
+          are estimates, not guaranteed bills. We label claimed figures, test results and our own
+          calculations separately. See <Link to="/sources">the source list</Link> for the material
+          behind each topic. Corrections welcome:{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </details>
     </div>
