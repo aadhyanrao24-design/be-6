@@ -101,7 +101,7 @@ function FAQPage() {
         </div>
       </Section>
 
-      <Section className="faq-section">
+      <Section id="answers" className="faq-section">
         <Accordion
           className="faq-list"
           type="single"
