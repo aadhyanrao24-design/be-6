@@ -112,9 +112,10 @@ function AboutPage() {
             or an authorised dealer.
           </p>
           <p>
-            The test-drive form on the contact page is a demonstration built to show how a booking
-            flow would work. It asks for no real personal data, stores nothing, sends nothing and
-            sets no tracking cookies. Nothing you type into it leaves your browser.
+            The test-drive form on the contact page shows how a booking flow would work. It stores
+            nothing, sends nothing and sets no tracking cookies: whatever you type stays in your own
+            browser and is gone when you close the tab. Because of that, please put made-up details
+            into it rather than your real email or phone number.
           </p>
           <p>
             We carry no advertising, no affiliate links and no sponsored placements. If we get

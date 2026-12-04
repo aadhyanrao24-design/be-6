@@ -6,9 +6,11 @@ import {
   PageHeader,
   photoUrl,
   Section,
+  SectionHead,
   SiteFrame,
   TrustLine,
 } from "@/components/marketing-site";
+import { FaqAssistant } from "@/components/faq-assistant";
 import { pageHead } from "@/lib/seo";
 import {
   Accordion,
@@ -86,6 +88,17 @@ function FAQPage() {
   return (
     <SiteFrame>
       <PageHeader title="BE 6 questions, answered" copy="Range, charging, cost and warranty." />
+
+      <Section id="assistant" bare>
+        <SectionHead
+          kicker="Ask first"
+          title="Not in the list? Ask."
+          copy="The assistant answers from the figures published on this site."
+        />
+        <div className="assistant-stage">
+          <FaqAssistant />
+        </div>
+      </Section>
 
       <TrustLine />
 

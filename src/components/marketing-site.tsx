@@ -400,16 +400,16 @@ function SiteFooter() {
               449 km combined, 439 km city, 459 km highway. Only the 79 kWh pack has a published
               independent test. ** 20–80% on a DC charger rated for that battery; times vary with
               battery, charger and conditions. ‡ Running cost worked out for Bengaluru in November
-              2026 at about ₹8 a unit, 5.68 km per kWh and a 10% charging loss; public fast
-              charging at ₹22 a unit comes to about ₹3.9 per km. Prices are ex-showroom. Colours on
-              screen are indicative.
+              2026 at about ₹8 a unit, 5.68 km per kWh and a 10% charging loss; public fast charging
+              at ₹22 a unit comes to about ₹3.9 per km. Prices are ex-showroom. Colours on screen
+              are indicative.
             </p>
             <p>
               Student project for Atlas SkillTech University. Not an official Mahindra website and
               not affiliated with Mahindra &amp; Mahindra. Facts and images are from
               mahindraelectricsuv.com, Mahindra press releases and Autocar India road tests, each
-              listed on the about page. The test-drive form is a demo: it stores nothing, sends
-              nothing and asks for no real personal data.
+              listed on the about page. The test-drive form stores nothing, sends nothing and shares
+              nothing.
             </p>
           </div>
         </div>
@@ -441,9 +441,9 @@ export function TrustLine() {
         <a href={SOURCE_URL} rel="noopener noreferrer" target="_blank">
           mahindraelectricsuv.com
         </a>{" "}
-        and its press releases, checked on 28 November 2026. According to Autocar India&rsquo;s
-        road test, the 79 kWh car covers about 449 km on a charge, and we quote that tested figure
-        next to the claimed one rather than instead of it.{" "}
+        and its press releases, checked on 28 November 2026. According to Autocar India&rsquo;s road
+        test, the 79 kWh car covers about 449 km on a charge, and we quote that tested figure next
+        to the claimed one rather than instead of it.{" "}
         <Link to="/about">About this project and how we check the facts</Link>.
       </p>
     </div>
@@ -475,6 +475,44 @@ export function QuickAnswers({
           </article>
         ))}
       </div>
+    </Section>
+  );
+}
+
+/**
+ * Small feature tiles: a compact photo, the feature's name and one line on
+ * what it does. Used where a wall of large photos would push the page long
+ * without telling the reader anything.
+ */
+export function FeatureTiles({
+  id,
+  kicker,
+  title,
+  items,
+}: {
+  id?: string;
+  kicker?: string;
+  title: string;
+  items: { photo: PhotoKey; name: string; copy: string; position?: string }[];
+}) {
+  return (
+    <Section id={id} bare>
+      <SectionHead kicker={kicker} title={title} />
+      <ul className="tile-grid">
+        {items.map((item) => (
+          <li className="tile" key={item.name} data-reveal>
+            <Photo
+              className="tile-media"
+              name={item.photo}
+              alt={item.name}
+              position={item.position}
+              sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 45vw"
+            />
+            <h3 className="tile-name">{item.name}</h3>
+            <p className="tile-copy">{item.copy}</p>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
@@ -925,9 +963,7 @@ export function HomeHero() {
               BE 6 SPORTEQ
               <span className="sr-only"> electric SUV: range, charging and road trips</span>
             </h1>
-            <p className="hero-sub">
-              683 km claimed, 449 km road tested.* From ₹19.45 Lakh.
-            </p>
+            <p className="hero-sub">683 km claimed, 449 km road tested.* From ₹19.45 Lakh.</p>
             <div className="button-row">
               <BookButton />
               <ButtonLink to="/be-6-real-range" tone="ghost">

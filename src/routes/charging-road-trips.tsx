@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { pageHead } from "@/lib/seo";
+import { TripPlanner } from "@/components/trip-planner";
 
 import {
   TrustLine,
@@ -134,6 +135,10 @@ function ChargingPage() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section id="trip-planner" bare>
+        <TripPlanner />
       </Section>
 
       <HighlightCarousel

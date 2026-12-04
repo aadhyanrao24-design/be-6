@@ -10,7 +10,7 @@ import {
   CtaBand,
   FeatureList,
   PageHero,
-  PhotoGallery,
+  FeatureTiles,
   photoUrl,
   Section,
   SectionHead,
@@ -212,21 +212,50 @@ function RangePage() {
         <ColourPicker />
       </Section>
 
-      <PhotoGallery
+      <FeatureTiles
         id="photos"
-        kicker="Gallery"
-        title="In the details"
-        slots={[
+        kicker="Inside and out"
+        title="The details that matter"
+        items={[
           {
-            file: "product-1.jpg",
-            label: "Graphite BE 6 SPORTEQ, front three-quarter",
-            fallback: "frontGraphiteSide",
+            photo: "feCockpit",
+            name: "Race-ready cockpit",
+            copy: "Dual screens with the controls you need in reach.",
           },
-          { file: "product-2.jpg", label: "Dual-screen race-ready cockpit", fallback: "feCockpit" },
           {
-            file: "product-3.jpg",
-            label: "Roof spoiler and rear side detail",
-            fallback: "sideDetailGraphite",
+            photo: "seats",
+            name: "Formula E seats",
+            copy: "Exclusive badging and illuminated detailing.",
+          },
+          {
+            photo: "wheel",
+            name: "R20 alloy wheels",
+            copy: "Aerodynamic design on a race-ready stance.",
+          },
+          {
+            photo: "decal",
+            name: "Freedom decal",
+            copy: "A tricolour stripe down the flank.",
+          },
+          {
+            photo: "ambient",
+            name: "Infinity Roof",
+            copy: "Ambient light in 16 million hues.",
+          },
+          {
+            photo: "steering",
+            name: "Driver display",
+            copy: "Range, mode and navigation at a glance.",
+          },
+          {
+            photo: "platform",
+            name: "Adaptive suspension",
+            copy: "Reads the road and adjusts as you drive.",
+          },
+          {
+            photo: "drift",
+            name: "Drift Mode",
+            copy: "Turns off ESP for controlled drifts.",
           },
         ]}
       />

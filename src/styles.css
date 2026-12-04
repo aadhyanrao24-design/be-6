@@ -2393,3 +2393,491 @@ main > div + .section > .wrap {
   font-size: 1rem;
   line-height: 1.7;
 }
+
+/* ------------------------------------------------------------------ */
+/* Phones: every photo shown whole                                     */
+/*                                                                     */
+/* On a wide screen the photos are cropped to a set shape so the grid  */
+/* lines up. On a phone that crop zooms into the middle of a wide       */
+/* photo and cuts the car in half, so below 720px each photo keeps its */
+/* own shape and nothing is trimmed.                                   */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 719px) {
+  .highlight-card img,
+  .card-media img,
+  .split-media img,
+  .contact-aside img,
+  .gallery-item,
+  .photo-slot {
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .photo-slot img {
+    position: relative;
+    inset: auto;
+    height: auto;
+  }
+
+  .photo-slot[data-state="trying"],
+  .photo-slot[data-state="empty"] {
+    min-height: 11rem;
+  }
+
+  /* The overlapping collage becomes a plain stack: three whole photos. */
+  .collage-stack {
+    display: grid;
+    height: auto;
+    gap: 0.75rem;
+  }
+
+  .collage-img {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* The photo beside the booking form is worth seeing on a phone too. */
+  .contact-aside img {
+    display: block;
+  }
+
+  /* A title sitting over a letterboxed photo would hang in empty space,
+     so on a phone it sits under its photo instead. */
+  .highlight-card {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .highlight-text {
+    position: relative;
+    inset: auto;
+    padding: 0;
+    background: none;
+  }
+}
+
+/* Small feature tiles */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: clamp(1.1rem, 2.4vw, 1.9rem);
+  list-style: none;
+}
+
+.tile-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.8rem;
+  object-fit: cover;
+}
+
+.tile-name {
+  margin-top: 0.7rem;
+  font-size: 0.98rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tile-copy {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 719px) {
+  .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile-media {
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+}
+
+/* ================================================================== */
+/* AI assistant and trip planner                                       */
+/* ================================================================== */
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+
+/* The panel leans back a little, as though it is standing on the page. */
+.assistant-stage {
+  perspective: 1400px;
+}
+
+.assistant,
+.planner {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 1.9rem);
+  border: 1px solid oklch(1 0 0 / 0.1);
+  border-top: 2px solid var(--accent);
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(120% 100% at 0% 0%, oklch(0.32 0.11 10 / 0.3), oklch(0 0 0 / 0) 60%),
+    oklch(0.19 0.004 30 / 0.96);
+  box-shadow: 0 40px 70px -40px oklch(0 0 0 / 0.95);
+}
+
+.assistant {
+  transform: rotateX(4deg) rotateZ(-1.1deg);
+  transform-origin: 50% 100%;
+  transition: transform 300ms var(--ease);
+}
+
+.assistant:hover,
+.assistant:focus-within {
+  transform: rotateX(0deg) rotateZ(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant {
+    transform: none;
+  }
+}
+
+.assistant-badge,
+.planner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--accent-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.assistant-badge svg,
+.planner-badge svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.assistant-hint,
+.planner-sub {
+  margin-top: 0.4rem;
+  max-width: 54ch;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.assistant-thread {
+  display: grid;
+  max-height: 20rem;
+  gap: 0.6rem;
+  padding: 0.25rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.assistant-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem 1rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.assistant-empty svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--accent-text);
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 0.7rem 0.95rem;
+  border-radius: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.bubble--you {
+  justify-self: end;
+  border-bottom-right-radius: 0.3rem;
+  background: var(--accent);
+  color: oklch(0.98 0 0);
+}
+
+.bubble--bot {
+  justify-self: start;
+  border: 1px solid oklch(1 0 0 / 0.08);
+  border-bottom-left-radius: 0.3rem;
+  background: oklch(1 0 0 / 0.05);
+  color: var(--text);
+}
+
+.bubble--busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+}
+
+.bubble--busy svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.assistant-openers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.assistant-opener,
+.planner-chip {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid oklch(1 0 0 / 0.14);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.assistant-opener:hover,
+.planner-chip:hover,
+.planner-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.planner-chip[aria-pressed="true"] {
+  background: oklch(0.5 0.19 25 / 0.18);
+}
+
+.assistant-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  border: 1px solid oklch(1 0 0 / 0.14);
+  border-radius: 999px;
+  background: oklch(0.12 0.002 30 / 0.9);
+}
+
+.assistant-form:focus-within {
+  border-color: var(--accent);
+}
+
+.assistant-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.assistant-input:focus {
+  outline: none;
+}
+
+.assistant-send {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: oklch(0.98 0 0);
+  cursor: pointer;
+}
+
+.assistant-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.assistant-send svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.assistant-foot,
+.planner-note {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Trip planner */
+.planner-title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-style: italic;
+  font-weight: 800;
+}
+
+.planner-form {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .planner-form {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .planner-prefs,
+  .planner-submit {
+    grid-column: 1 / -1;
+  }
+}
+
+.planner-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.planner-input svg {
+  position: absolute;
+  left: 0.85rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent-text);
+  pointer-events: none;
+}
+
+.planner-input .form-control {
+  padding-left: 2.4rem;
+}
+
+.planner-prefs {
+  border: 0;
+  padding: 0;
+}
+
+.planner-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.planner-submit {
+  justify-self: start;
+}
+
+.planner-result {
+  display: grid;
+  gap: 0.8rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.planner-result p:first-child {
+  color: var(--text);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.planner-error {
+  color: var(--accent-text);
+  font-size: 0.88rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Phones: tighter type                                                */
+/*                                                                     */
+/* The display sizes are set for a wide screen. Carried straight down   */
+/* to a phone they read as shouting and push lines to about 40          */
+/* characters, so the headings and body step down here.                 */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 719px) {
+  .hero-title {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+  }
+
+  .h1 {
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+  }
+
+  .h2 {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+
+  .lede {
+    font-size: 0.95rem;
+  }
+
+  .answer-question {
+    font-size: 1rem;
+  }
+
+  .answer-copy,
+  .prose,
+  .cost-saving,
+  .tile-copy {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .trust-line {
+    font-size: 0.8rem;
+  }
+
+  .kicker {
+    font-size: 0.68rem;
+  }
+
+  .stat-value {
+    font-size: clamp(1.6rem, 7vw, 2.1rem);
+  }
+
+  .section {
+    padding-block: clamp(2rem, 6vw, 3rem);
+  }
+
+  /* Over a photo that is no longer cropped, the giant outline word just
+     floats across the car. It belongs on a wide screen only. */
+  .hero-backword {
+    display: none;
+  }
+}

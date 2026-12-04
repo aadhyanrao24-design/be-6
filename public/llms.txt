@@ -21,7 +21,7 @@ Contact: sporteq.project@atlasuniversity.edu.in
 This is a student project. It is not an official Mahindra website and is not
 affiliated with Mahindra & Mahindra. Every figure comes from Mahindra's official
 site at https://www.mahindraelectricsuv.com/esuv/be6sporteq.html. The test-drive
-form is a demo: it stores nothing and sends nothing.
+form stores nothing and sends nothing; whatever is typed stays in the browser.
 
 ## Key facts
 
@@ -65,7 +65,7 @@ form is a demo: it stores nothing and sends nothing.
 - [Home](https://sporteq.lovable.app/): the headline numbers, the cockpit, the
   Formula E Freedom Edition details and the three battery packs.
 - [Contact Us](https://sporteq.lovable.app/contact): request a test drive by
-  city, date and battery. A demo form that stores nothing.
+  name, city, state, email and mobile number. The form stores nothing.
 - [Product](https://sporteq.lovable.app/be-6-real-range): the batteries compared,
   the price, the feature list and the colours.
 - [Guide](https://sporteq.lovable.app/charging-road-trips): ways to charge, how
