@@ -1,5 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, Pause, Play, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BatteryCharging,
+  CarFront,
+  ChevronDown,
+  ChevronRight,
+  CircleHelp,
+  Gauge,
+  Menu,
+  Pause,
+  Play,
+  X,
+} from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 
 import { cn } from "@/lib/utils";
@@ -9,9 +22,9 @@ import { cn } from "@/lib/utils";
 /* ------------------------------------------------------------------ */
 
 export const batteries = [
-  { id: "59", label: "59 kWh", midc: 573, realWorld: "400+" },
-  { id: "70", label: "70 kWh", midc: 651, realWorld: "450+" },
-  { id: "79", label: "79 kWh", midc: 708, realWorld: "500+" },
+  { id: "59", label: "59 kWh", midc: 573, realWorld: "400+", image: "/be6-still-road.jpg" },
+  { id: "70", label: "70 kWh", midc: 651, realWorld: "450+", image: "/be6-still-highway-rear.jpg" },
+  { id: "79", label: "79 kWh", midc: 708, realWorld: "500+", image: "/be6-still-front.jpg" },
 ] as const;
 
 export const features = [
@@ -19,22 +32,13 @@ export const features = [
     name: "Coast-to-coast Digital Cockpit",
     copy: "Three connected displays run across the dashboard.",
   },
-  {
-    name: "Racing Tan Interiors",
-    copy: "Leatherette upholstery with a Light Beige headliner.",
-  },
+  { name: "Racing Tan Interiors", copy: "Leatherette upholstery with a Light Beige headliner." },
   {
     name: "TEQ_Talk with Google Gemini",
     copy: "Ask for things in plain language, like the nearest café.",
   },
-  {
-    name: "Harman Kardon Audio",
-    copy: "1400 watts through 16 speakers, with Dolby Atmos.",
-  },
-  {
-    name: "Infinity Roof & LightMeUp",
-    copy: "Ambient lighting in 16 million hues.",
-  },
+  { name: "Harman Kardon Audio", copy: "1400 watts through 16 speakers, with Dolby Atmos." },
+  { name: "Infinity Roof & LightMeUp", copy: "Ambient lighting in 16 million hues." },
   {
     name: "Intelligent Adaptive Suspension",
     copy: "Adjusts to the road for ride comfort and control.",
@@ -43,53 +47,48 @@ export const features = [
     name: "Drift Mode & Custom Drive Mode",
     copy: "Set your own power, steering and suspension feel.",
   },
-  {
-    name: "Secure 360 Pro",
-    copy: "360° monitoring, live location tracking and a dashcam.",
-  },
+  { name: "Secure 360 Pro", copy: "360° monitoring, live location tracking and a dashcam." },
 ] as const;
 
 const navigation = [
   { label: "BE 6 SPORTEQ", to: "/be-6-real-range" },
   { label: "Charging & Trips", to: "/charging-road-trips" },
   { label: "FAQ", to: "/faq" },
-  { label: "Contact", to: "/contact" },
 ] as const;
 
 /* ------------------------------------------------------------------ */
 /* Frame                                                               */
 /* ------------------------------------------------------------------ */
 
-export function SiteFrame({
-  children,
-  overlayHeader = false,
-}: {
-  children: ReactNode;
-  /** Header sits transparent over a full-bleed image until the page scrolls. */
-  overlayHeader?: boolean;
-}) {
+export function SiteFrame({ children }: { children: ReactNode; overlayHeader?: boolean }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   return (
-    <div className={cn("site", !overlayHeader && "site--solid-header")}>
-      <SiteHeader pathname={pathname} overlay={overlayHeader} />
+    <div className="site">
+      <p className="announce">
+        <span className="wrap">
+          BE 6 SPORTEQ from ₹19.45 Lakh. <Link to="/contact">Book a test drive</Link>
+        </span>
+      </p>
+      <SiteHeader pathname={pathname} />
       <main>{children}</main>
       <SiteFooter />
+      <FloatingTray />
       <MobileActionBar pathname={pathname} />
     </div>
   );
 }
 
-function SiteHeader({ pathname, overlay }: { pathname: string; overlay: boolean }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+function Wordmark() {
+  return (
+    <span className="wordmark" aria-hidden="true">
+      BE 6 SPORTEQ
+    </span>
+  );
+}
 
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 24);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
+function SiteHeader({ pathname }: { pathname: string }) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -98,66 +97,133 @@ function SiteHeader({ pathname, overlay }: { pathname: string; overlay: boolean 
     };
   }, [menuOpen]);
 
-  const solid = !overlay || scrolled || menuOpen;
+  const menuItems = [
+    { label: "Home", to: "/" },
+    ...navigation,
+    { label: "Contact", to: "/contact" },
+  ];
 
   return (
     <>
-      <header className={cn("site-header", solid && "site-header--solid")}>
-        <div className="wrap header-bar">
+      <header className="site-header">
+        <div className="header-bar">
+          <div className="header-left">
+            <button
+              type="button"
+              className="menu-button"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(true)}
+            >
+              <Menu aria-hidden="true" />
+            </button>
+            <nav className="nav-desktop" aria-label="Main navigation">
+              {navigation.map((item) => (
+                <Link
+                  key={item.to}
+                  className="nav-link"
+                  to={item.to}
+                  aria-current={pathname === item.to ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
           <Link className="brand" to="/" aria-label="BE 6 SPORTEQ home">
-            <img src="/be6-sporteq-wordmark.png" width={335} height={63} alt="" />
+            <Wordmark />
           </Link>
 
-          <nav className="nav-desktop" aria-label="Main navigation">
-            {navigation.map((item) => (
-              <Link
-                key={item.to}
-                className="nav-link"
-                to={item.to}
-                aria-current={pathname === item.to ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <Link className="btn btn-outline header-cta" to="/contact">
-            Book a test drive
-          </Link>
-
-          <button
-            type="button"
-            className="menu-button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
+          <div className="header-right">
+            <Link
+              className="nav-link nav-link--wide"
+              to="/contact"
+              aria-current={pathname === "/contact" ? "page" : undefined}
+            >
+              Contact
+            </Link>
+            <Link className="btn btn-dark btn-small header-cta" to="/contact">
+              Book a test drive
+            </Link>
+          </div>
         </div>
       </header>
+
       {menuOpen ? (
-        <nav id="mobile-menu" className="nav-mobile" aria-label="Main navigation">
-          <div className="wrap">
-            <Link className="nav-mobile-link" to="/" onClick={() => setMenuOpen(false)}>
-              Home
+        <div
+          id="mobile-menu"
+          className="menu-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+        >
+          <div className="header-bar">
+            <div className="header-left">
+              <button
+                type="button"
+                className="menu-button"
+                aria-label="Close menu"
+                onClick={() => setMenuOpen(false)}
+              >
+                <X aria-hidden="true" />
+              </button>
+            </div>
+            <Link
+              className="brand"
+              to="/"
+              aria-label="BE 6 SPORTEQ home"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Wordmark />
             </Link>
-            {navigation.map((item) => (
+            <div className="header-right" />
+          </div>
+          <nav className="wrap menu-links" aria-label="Main navigation">
+            {menuItems.map((item) => (
               <Link
                 key={item.to}
-                className="nav-mobile-link"
+                className="menu-link"
                 to={item.to}
                 aria-current={pathname === item.to ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
+                <ChevronRight aria-hidden="true" />
               </Link>
             ))}
-          </div>
-        </nav>
+            <Link
+              className="btn btn-dark menu-cta"
+              to="/contact"
+              onClick={() => setMenuOpen(false)}
+            >
+              <ArrowRight aria-hidden="true" /> Book a test drive
+            </Link>
+          </nav>
+        </div>
       ) : null}
     </>
+  );
+}
+
+/** Right-edge quick links on wide screens, like the Range Rover site. */
+function FloatingTray() {
+  const items = [
+    { label: "Book a test drive", to: "/contact", icon: CarFront },
+    { label: "Compare range", to: "/be-6-real-range", icon: Gauge },
+    { label: "Charging", to: "/charging-road-trips", icon: BatteryCharging },
+    { label: "FAQ", to: "/faq", icon: CircleHelp },
+  ];
+  return (
+    <nav className="tray" aria-label="Quick links">
+      {items.map(({ label, to, icon: Icon }) => (
+        <Link key={to} className="tray-link" to={to}>
+          <Icon aria-hidden="true" />
+          <span>{label}</span>
+        </Link>
+      ))}
+    </nav>
   );
 }
 
@@ -179,7 +245,7 @@ function MobileActionBar({ pathname }: { pathname: string }) {
         Charging
       </Link>
       <Link className="action-bar-link action-bar-link--primary" to="/contact">
-        Book test drive
+        Test drive
       </Link>
     </nav>
   );
@@ -191,7 +257,7 @@ function SiteFooter() {
       <div className="wrap">
         <div className="footer-top">
           <Link className="brand brand--footer" to="/" aria-label="BE 6 SPORTEQ home">
-            <img src="/be6-sporteq-wordmark.png" width={335} height={63} alt="" />
+            <Wordmark />
           </Link>
           <ul className="footer-links">
             <li>
@@ -235,13 +301,34 @@ function SiteFooter() {
 export function BookButton({
   className,
   label = "Book a test drive",
+  tone = "dark",
 }: {
   className?: string;
   label?: string;
+  tone?: "dark" | "light";
 }) {
   return (
-    <Link className={cn("btn btn-primary", className)} to="/contact">
-      {label} <ArrowUpRight aria-hidden="true" />
+    <Link
+      className={cn("btn", tone === "light" ? "btn-light" : "btn-dark", className)}
+      to="/contact"
+    >
+      <ArrowRight aria-hidden="true" /> {label}
+    </Link>
+  );
+}
+
+export function ButtonLink({
+  to,
+  children,
+  tone = "dark",
+}: {
+  to: string;
+  children: ReactNode;
+  tone?: "dark" | "light";
+}) {
+  return (
+    <Link className={cn("btn", tone === "light" ? "btn-light" : "btn-dark")} to={to}>
+      <ArrowRight aria-hidden="true" /> {children}
     </Link>
   );
 }
@@ -249,7 +336,7 @@ export function BookButton({
 export function TextLink({ to, children }: { to: string; children: ReactNode }) {
   return (
     <Link className="text-link" to={to}>
-      {children} <ArrowRight aria-hidden="true" />
+      <ChevronRight aria-hidden="true" /> {children}
     </Link>
   );
 }
@@ -258,15 +345,15 @@ export function Section({
   children,
   id,
   className,
-  tone = "default",
+  tone = "grey",
 }: {
   children: ReactNode;
   id?: string;
   className?: string;
-  tone?: "default" | "raised" | "light";
+  tone?: "grey" | "white";
 }) {
   return (
-    <section id={id} className={cn("section", tone !== "default" && `section--${tone}`, className)}>
+    <section id={id} className={cn("section", `section--${tone}`, className)}>
       <div className="wrap">{children}</div>
     </section>
   );
@@ -276,25 +363,23 @@ export function SectionHead({
   title,
   copy,
   action,
-  as: Heading = "h2",
 }: {
   title: string;
   copy?: string;
   action?: ReactNode;
-  as?: "h2" | "h3";
 }) {
   return (
     <div className="section-head">
       <div className="section-head-text">
-        <Heading className="h2">{title}</Heading>
-        {copy ? <p className="body-lg">{copy}</p> : null}
+        <h2 className="h2">{title}</h2>
+        {copy ? <p className="lede">{copy}</p> : null}
       </div>
       {action ? <div className="section-head-action">{action}</div> : null}
     </div>
   );
 }
 
-/** Full-bleed image header for inner pages. The site header floats over it. */
+/** Full-bleed image header for inner pages. */
 export function PageHero({
   image,
   alt,
@@ -322,7 +407,7 @@ export function PageHero({
       <div className="page-hero-shade" aria-hidden="true" />
       <div className="wrap page-hero-content">
         <h1 className="h1">{title}</h1>
-        <p className="body-lg">{copy}</p>
+        <p className="lede">{copy}</p>
       </div>
     </section>
   );
@@ -334,7 +419,7 @@ export function PageHeader({ title, copy }: { title: string; copy: string }) {
     <section className="page-header">
       <div className="wrap">
         <h1 className="h1">{title}</h1>
-        <p className="body-lg">{copy}</p>
+        <p className="lede">{copy}</p>
       </div>
     </section>
   );
@@ -407,13 +492,49 @@ export function CtaBand({
       <div className="cta-band-shade" aria-hidden="true" />
       <div className="wrap cta-band-content">
         <h2 className="h2">{title}</h2>
-        <p className="body-lg">{copy}</p>
-        <div className="button-row">
-          <BookButton />
-          <TextLink to="/faq">Read the FAQ</TextLink>
-        </div>
+        <p className="lede">{copy}</p>
+        <BookButton tone="light" />
       </div>
     </section>
+  );
+}
+
+/** Text on one side, a four-photo collage on the other. */
+export function Mosaic({
+  title,
+  copy,
+  images,
+  actions,
+  reverse = false,
+}: {
+  title: string;
+  copy: string;
+  images: { src: string; alt: string; position?: string }[];
+  actions: ReactNode;
+  reverse?: boolean;
+}) {
+  return (
+    <div className={cn("mosaic", reverse && "mosaic--reverse")}>
+      <div className="mosaic-text">
+        <h2 className="h2">{title}</h2>
+        <p className="lede">{copy}</p>
+        <div className="action-stack">{actions}</div>
+      </div>
+      <div className="mosaic-grid">
+        {images.slice(0, 4).map((image, index) => (
+          <img
+            key={image.src}
+            className={`mosaic-img mosaic-img--${index + 1}`}
+            src={image.src}
+            alt={image.alt}
+            width={1600}
+            height={900}
+            loading="lazy"
+            style={image.position ? { objectPosition: image.position } : undefined}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -427,8 +548,7 @@ export function HeroVideo() {
   const [src, setSrc] = useState<string | null>(null);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setPlaying(false);
       return;
     }
@@ -476,26 +596,65 @@ export function HeroVideo() {
   );
 }
 
+export function HeroScrollCue({ target }: { target: string }) {
+  return (
+    <a className="hero-cue" href={target} aria-label="Scroll to the next section">
+      <ChevronDown aria-hidden="true" />
+    </a>
+  );
+}
+
+export function BatteryCards() {
+  return (
+    <ul className="cards">
+      {batteries.map((battery) => (
+        <li className="card" key={battery.id}>
+          <img src={battery.image} alt="" width={1600} height={900} loading="lazy" />
+          <h3 className="card-title">{battery.label} battery</h3>
+          <dl className="card-specs">
+            <div>
+              <dt>Claimed range</dt>
+              <dd>
+                {battery.midc} km<sup>†</sup>
+              </dd>
+            </div>
+            <div>
+              <dt>Real-world</dt>
+              <dd>
+                {battery.realWorld} km<sup>*</sup>
+              </dd>
+            </div>
+          </dl>
+          <div className="action-stack">
+            <ButtonLink to="/be-6-real-range">Explore</ButtonLink>
+            <TextLink to="/contact">Book a test drive</TextLink>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const tripStops = [
   {
     image: "/be6-still-packing.jpg",
     title: "Load up",
-    copy: "Bags in, and the weekend starts at the kerb.",
+    copy: "Bags in. The weekend starts at the kerb.",
   },
   {
     image: "/be6-still-road.jpg",
     title: "Take the long way",
-    copy: "Ghat roads, highway stretches, whatever the route throws at you.",
+    copy: "Ghat roads, highways, whatever the route brings.",
   },
   {
     image: "/be6-still-charging-stop.jpg",
     title: "Plug in",
-    copy: "Up to 300 km of range in about 20 minutes on a DC fast charger.**",
+    copy: "Up to 300 km of range in about 20 minutes.**",
   },
   {
     image: "/be6-still-cafe.jpg",
     title: "Grab a coffee",
-    copy: "The stop is about as long as a cup of chai.",
+    copy: "The stop lasts about as long as a cup of chai.",
   },
   {
     image: "/be6-still-highway.jpg",
@@ -534,11 +693,10 @@ export function RoadTripCarousel() {
   }
 
   return (
-    <section className="section trip">
+    <section className="section section--white trip">
       <div className="wrap">
         <SectionHead
           title="One road trip, five stops"
-          copy="Range and charging matter most once you leave the city. Here is how a day out looks."
           action={
             <div className="carousel-controls">
               <button
@@ -579,59 +737,13 @@ export function RoadTripCarousel() {
   );
 }
 
-export function BatteryPicker() {
-  const [selected, setSelected] = useState<(typeof batteries)[number]["id"]>("79");
-  const battery = batteries.find((item) => item.id === selected) ?? batteries[2];
-  const maxRange = 708;
-
-  return (
-    <div className="picker">
-      <div className="segmented" role="radiogroup" aria-label="Battery pack">
-        {batteries.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="radio"
-            aria-checked={item.id === selected}
-            className="segment"
-            onClick={() => setSelected(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="picker-readout" aria-live="polite">
-        <div className="picker-figure">
-          <p className="picker-label">Claimed range, MIDC</p>
-          <p className="picker-value">
-            {battery.midc} km<sup>†</sup>
-          </p>
-          <div className="range-bar" aria-hidden="true">
-            <span style={{ width: `${(battery.midc / maxRange) * 100}%` }} />
-          </div>
-        </div>
-        <div className="picker-figure">
-          <p className="picker-label">Real-world range</p>
-          <p className="picker-value">
-            {battery.realWorld} km<sup>*</sup>
-          </p>
-          <div className="range-bar range-bar--muted" aria-hidden="true">
-            <span style={{ width: `${(parseInt(battery.realWorld, 10) / maxRange) * 100}%` }} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const colours: { name: string; hex: string }[] = [
   { name: "Tango Red", hex: "#a3161c" },
   { name: "Ruby Velvet", hex: "#5e1222" },
   { name: "Firestorm Orange", hex: "#c9501d" },
   { name: "Desert Myst", hex: "#a99880" },
   { name: "Deep Forest", hex: "#2e3a31" },
-  { name: "Everest White", hex: "#e9e7e2" },
+  { name: "Everest White", hex: "#ecebe7" },
   { name: "Stealth Black", hex: "#141518" },
 ];
 
@@ -644,7 +756,7 @@ export function ColourPicker() {
         <span className="colour-preview-sheen" />
       </div>
       <div className="colour-side">
-        <p className="picker-label">Selected</p>
+        <h2 className="h2">Colours</h2>
         <p className="colour-name" aria-live="polite">
           {selected.name}
         </p>
@@ -663,9 +775,7 @@ export function ColourPicker() {
             />
           ))}
         </div>
-        <p className="fine-print">
-          Colour choice depends on the variant. Shades on screen are indicative.
-        </p>
+        <p className="fine-print">Up to seven colours, depending on the variant.</p>
       </div>
     </div>
   );

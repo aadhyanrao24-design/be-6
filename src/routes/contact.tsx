@@ -154,7 +154,7 @@ function ContactPage() {
                 </div>
 
                 <div className="form-field form-field--wide">
-                  <button className="btn btn-primary form-submit" type="submit">
+                  <button className="btn btn-dark form-submit" type="submit">
                     Book test drive <ArrowUpRight aria-hidden="true" />
                   </button>
                 </div>

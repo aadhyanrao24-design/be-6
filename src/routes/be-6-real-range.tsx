@@ -33,7 +33,7 @@ export const Route = createFileRoute("/be-6-real-range")({
 
 function RangePage() {
   return (
-    <SiteFrame overlayHeader>
+    <SiteFrame>
       <PageHero
         image="/be6-still-highway.jpg"
         alt="BE 6 driving on an open highway through green hills"
@@ -42,7 +42,7 @@ function RangePage() {
         position="60% 50%"
       />
 
-      <Section>
+      <Section tone="white">
         <SectionHead
           title="Compare the batteries"
           copy="Claimed range comes from the MIDC test cycle. Real-world range comes from Mahindra's own city tests."
@@ -78,7 +78,7 @@ function RangePage() {
         </p>
       </Section>
 
-      <Section tone="raised">
+      <Section>
         <div className="price-panel">
           <div className="split-text">
             <h2 className="h2">Price</h2>
@@ -111,7 +111,7 @@ function RangePage() {
         </div>
       </Section>
 
-      <Section>
+      <Section tone="white">
         <SectionHead
           title="What you get"
           copy="The highlights Mahindra lists for the SPORTEQ."

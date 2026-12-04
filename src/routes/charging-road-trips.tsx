@@ -4,6 +4,7 @@ import {
   CtaBand,
   FeatureList,
   PageHero,
+  RoadTripCarousel,
   Section,
   SectionHead,
   SiteFrame,
@@ -66,7 +67,7 @@ export const Route = createFileRoute("/charging-road-trips")({
 
 function ChargingPage() {
   return (
-    <SiteFrame overlayHeader>
+    <SiteFrame>
       <PageHero
         image="/be6-still-charging-stop.jpg"
         alt="A red BE 6 plugged into a roadside fast charger"
@@ -85,7 +86,7 @@ function ChargingPage() {
         ]}
       />
 
-      <Section>
+      <Section tone="white">
         <div className="split">
           <div className="split-media">
             <img
@@ -106,7 +107,7 @@ function ChargingPage() {
         </div>
       </Section>
 
-      <Section tone="raised" id="trip-plan">
+      <Section id="trip-plan">
         <SectionHead
           title="Plan your trip"
           copy="Three checks before a long drive."
@@ -122,6 +123,8 @@ function ChargingPage() {
           ))}
         </ol>
       </Section>
+
+      <RoadTripCarousel />
 
       <CtaBand
         image="/be6-still-road.jpg"
