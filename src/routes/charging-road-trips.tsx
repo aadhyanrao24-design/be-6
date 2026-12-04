@@ -4,7 +4,9 @@ import {
   CtaBand,
   FeatureList,
   PageHero,
-  RoadTripCarousel,
+  HighlightCarousel,
+  Photo,
+  photoUrl,
   Section,
   SectionHead,
   SiteFrame,
@@ -57,7 +59,7 @@ export const Route = createFileRoute("/charging-road-trips")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:image", content: "/be6-still-charging-stop.jpg" },
+      { property: "og:image", content: photoUrl("charging", 1200) },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -69,8 +71,8 @@ function ChargingPage() {
   return (
     <SiteFrame>
       <PageHero
-        image="/be6-still-charging-stop.jpg"
-        alt="A red BE 6 plugged into a roadside fast charger"
+        photo="charging"
+        alt="Grey BE 6 SPORTEQ plugged into a charger in a dark studio"
         title="Charging guide"
         copy="How to charge the BE 6 SPORTEQ at home and on the highway, and how to plan a road trip."
         position="55% 50%"
@@ -89,17 +91,15 @@ function ChargingPage() {
       <Section id="ways-to-charge" tone="white">
         <div className="split">
           <div className="split-media">
-            <img
-              src="/be6-still-cafe.jpg"
-              alt="A driver drinks coffee in a café while the BE 6 charges outside"
-              width={1600}
-              height={900}
-              loading="lazy"
+            <Photo
+              name="rearGraphite"
+              alt="Rear three-quarter view of a graphite BE 6 SPORTEQ"
+              sizes="(min-width: 900px) 40vw, 90vw"
             />
           </div>
           <div className="split-text">
             <h2 className="h2">Ways to charge</h2>
-            <p className="body-lg">
+            <p className="lede">
               At home overnight, or on the highway in the time it takes to eat.
             </p>
             <FeatureList items={chargingOptions} />
@@ -124,11 +124,37 @@ function ChargingPage() {
         </ol>
       </Section>
 
-      <RoadTripCarousel />
+      <HighlightCarousel
+        id="road-trip"
+        kicker="On the road"
+        title="Road-trip stops"
+        items={[
+          {
+            photo: "topDownRed",
+            title: "Set off with a full charge",
+            copy: "Charge overnight at home before a long day out.",
+          },
+          {
+            photo: "frontRed",
+            title: "Stop at a fast charger",
+            copy: "Up to 300 km of range in about 20 minutes.**",
+          },
+          {
+            photo: "drift",
+            title: "Pick your drive mode",
+            copy: "Custom Drive Mode sets power, steering and suspension.",
+          },
+          {
+            photo: "rearRed",
+            title: "Keep a margin",
+            copy: "Speed, heat and AC use all cut range.",
+          },
+        ]}
+      />
 
       <CtaBand
-        image="/be6-still-road.jpg"
-        alt="BE 6 on a winding ghat road"
+        photo="topRed"
+        alt="Red BE 6 SPORTEQ seen from above in a dark studio"
         title="Try a longer drive"
         copy="Book a test drive and ask about charging at your dealer."
       />

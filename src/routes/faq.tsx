@@ -95,8 +95,8 @@ function FAQPage() {
       </Section>
 
       <CtaBand
-        image="/be6-still-highway.jpg"
-        alt="BE 6 on an open highway"
+        photo="rearGraphite"
+        alt="Graphite BE 6 SPORTEQ from the rear"
         title="Still have a question?"
         copy="Ask it on a test drive."
       />

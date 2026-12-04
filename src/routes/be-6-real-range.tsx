@@ -3,9 +3,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   batteries,
   BookButton,
+  ColourPicker,
   CtaBand,
   FeatureList,
   PageHero,
+  photoUrl,
   Section,
   SectionHead,
   SiteFrame,
@@ -23,7 +25,7 @@ export const Route = createFileRoute("/be-6-real-range")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:image", content: "/be6-still-highway.jpg" },
+      { property: "og:image", content: photoUrl("sideRed", 1200) },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -35,11 +37,11 @@ function RangePage() {
   return (
     <SiteFrame>
       <PageHero
-        image="/be6-still-highway.jpg"
-        alt="BE 6 driving on an open highway through green hills"
+        photo="sideRed"
+        alt="Red BE 6 SPORTEQ side view in a dark studio"
         title="BE 6 SPORTEQ"
         copy="Three battery packs, eight variants, from ₹19.45 Lakh. Here is the range, the price and what you get."
-        position="60% 50%"
+        position="50% 60%"
       />
 
       <Section id="compare" tone="white">
@@ -83,7 +85,7 @@ function RangePage() {
           <div className="split-text">
             <h2 className="h2">Price</h2>
             <p className="price-value">₹19.45 Lakh</p>
-            <p className="body-lg">
+            <p className="lede">
               Starting ex-showroom price for the SPORTEQ One, with the battery included.
             </p>
             <div className="button-row">
@@ -120,9 +122,13 @@ function RangePage() {
         <FeatureList />
       </Section>
 
+      <Section id="colours">
+        <ColourPicker />
+      </Section>
+
       <CtaBand
-        image="/be6-still-highway-rear.jpg"
-        alt="Rear view of a BE 6 on a hill road"
+        photo="rearRed"
+        alt="Rear of a red BE 6 SPORTEQ with its tail-light bar glowing"
         title="Feel the range for yourself"
         copy="Take the BE 6 SPORTEQ out on roads you know."
       />

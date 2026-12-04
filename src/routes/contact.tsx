@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PageHeader, Section, SiteFrame } from "@/components/marketing-site";
+import { PageHeader, Photo, Section, SiteFrame } from "@/components/marketing-site";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -61,12 +61,10 @@ function ContactPage() {
       <Section className="contact-section">
         <div className="contact">
           <aside className="contact-aside">
-            <img
-              src="/be6-still-packing.jpg"
-              alt="Two people loading bags into the boot of a red BE 6"
-              width={1600}
-              height={780}
-              loading="lazy"
+            <Photo
+              name="frontGraphite"
+              alt="Graphite BE 6 SPORTEQ front three-quarter view"
+              sizes="(min-width: 960px) 40vw, 90vw"
             />
             <ul className="contact-points">
               <li>
@@ -154,7 +152,7 @@ function ContactPage() {
                 </div>
 
                 <div className="form-field form-field--wide">
-                  <button className="btn btn-dark form-submit" type="submit">
+                  <button className="btn btn-accent form-submit" type="submit">
                     Book test drive <ArrowUpRight aria-hidden="true" />
                   </button>
                 </div>

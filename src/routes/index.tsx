@@ -2,13 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import {
   BatteryCards,
-  BookButton,
   ButtonLink,
-  ColourPicker,
+  Collage,
   CtaBand,
-  HeroScrollCue,
-  HeroVideo,
-  Mosaic,
+  HighlightCarousel,
+  HomeHero,
+  photoUrl,
   Section,
   SectionHead,
   SiteFrame,
@@ -27,11 +26,10 @@ export const Route = createFileRoute("/")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:image", content: "/be6-still-road.jpg" },
+      { property: "og:image", content: photoUrl("frontRed", 1200) },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "preload", as: "image", href: "/be6-still-road.jpg" }],
   }),
   component: HomePage,
 });
@@ -39,106 +37,83 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <SiteFrame>
-      <section className="hero">
-        <HeroVideo />
-        <div className="hero-shade" aria-hidden="true" />
-        <div className="wrap hero-content">
-          <h1 className="hero-title">
-            BE 6 SPORTEQ
-            <span className="sr-only"> electric SUV: range, charging and road trips</span>
-          </h1>
-          <p className="hero-sub">
-            Go further on every road trip. Up to 500+ km real-world range.*
-          </p>
-          <div className="button-row">
-            <BookButton tone="light" />
-            <a className="btn btn-ghost" href="#batteries">
-              Explore the range
-            </a>
-          </div>
-        </div>
-        <HeroScrollCue target="#batteries" />
-      </section>
+      <HomeHero />
 
-      <StatStrip
-        label="BE 6 SPORTEQ in numbers"
-        stats={[
-          { label: "Real-world range, 79 kWh", value: "500+ km", mark: "*" },
-          { label: "20–80% on DC fast charging", value: "20 min", mark: "**" },
-          { label: "Starting price, ex-showroom", value: "₹19.45 Lakh" },
-          { label: "Variants", value: "8" },
+      <div id="numbers">
+        <StatStrip
+          label="BE 6 SPORTEQ in numbers"
+          stats={[
+            { label: "Real-world range, 79 kWh", value: "500+ km", mark: "*" },
+            { label: "20–80% on DC fast charging", value: "20 min", mark: "**" },
+            { label: "Starting price, ex-showroom", value: "₹19.45 Lakh" },
+            { label: "Variants", value: "8" },
+          ]}
+        />
+      </div>
+
+      <Collage
+        kicker="Cockpit"
+        title="Three screens. One driver."
+        copy="A coast-to-coast digital cockpit, Racing Tan interiors and ambient light in 16 million hues."
+        images={[
+          { name: "dashboard", alt: "Three-screen digital cockpit of the BE 6 SPORTEQ" },
+          { name: "cabin", alt: "Racing Tan cabin seen from the rear seats" },
+          { name: "ambient", alt: "Dashboard lit by ambient lighting at night" },
+        ]}
+        actions={
+          <ButtonLink to="/be-6-real-range" hash="features">
+            What you get
+          </ButtonLink>
+        }
+      />
+
+      <HighlightCarousel
+        kicker="Formula E Freedom Edition"
+        title="Built to be driven"
+        items={[
+          {
+            photo: "decal",
+            title: "Freedom decal",
+            copy: "A tricolour decal celebrating India's racing ambition.",
+          },
+          {
+            photo: "wheel",
+            title: "R20 alloy wheels",
+            copy: "Larger wheels for a race-ready stance.",
+          },
+          {
+            photo: "seats",
+            title: "Formula E seats",
+            copy: "Exclusive badging with illuminated detailing.",
+          },
+          {
+            photo: "drift",
+            title: "Drift Mode",
+            copy: "Turns off ESP for controlled drifting in suitable conditions.",
+          },
+          {
+            photo: "platform",
+            title: "Adaptive suspension",
+            copy: "Adjusts to the road for comfort and control.",
+          },
         ]}
       />
 
-      <Section id="batteries" tone="white">
-        <SectionHead title="Choose your battery" />
+      <Section id="batteries">
+        <SectionHead
+          kicker="Range"
+          title="Choose your battery"
+          action={<TextLink to="/be-6-real-range">Compare all three</TextLink>}
+        />
         <BatteryCards />
       </Section>
 
-      <Section>
-        <Mosaic
-          title="Made for the long way round"
-          copy="About 20 minutes on a fast charger, then back on the road.**"
-          images={[
-            { src: "/be6-still-road.jpg", alt: "BE 6 on a winding ghat road" },
-            { src: "/be6-still-charging-stop.jpg", alt: "BE 6 at a roadside fast charger" },
-            {
-              src: "/be6-still-cafe.jpg",
-              alt: "Coffee break while the car charges",
-              position: "30% 50%",
-            },
-            { src: "/be6-still-highway.jpg", alt: "BE 6 on an open highway" },
-          ]}
-          actions={
-            <>
-              <ButtonLink to="/charging-road-trips">Charging guide</ButtonLink>
-              <TextLink to="/faq">Charging FAQs</TextLink>
-            </>
-          }
-        />
-      </Section>
-
-      <Section tone="white">
-        <Mosaic
-          reverse
-          title="Two cockpits. One character."
-          copy="Three screens, or the two-screen Formula E Freedom Edition."
-          images={[
-            {
-              src: "/be6-banner.jpg",
-              alt: "Two BE 6 SPORTEQs in a dark studio",
-              position: "68% 50%",
-            },
-            { src: "/be6-still-front.jpg", alt: "BE 6 front view on a hill highway" },
-            {
-              src: "/be6-charging.jpg",
-              alt: "BE 6 side profile plugged into a wall charger",
-              position: "60% 50%",
-            },
-            {
-              src: "/be6-still-packing.jpg",
-              alt: "Loading bags into the BE 6 boot",
-              position: "74% 50%",
-            },
-          ]}
-          actions={
-            <>
-              <ButtonLink to="/be-6-real-range">See the SPORTEQ</ButtonLink>
-              <TextLink to="/contact">Book a test drive</TextLink>
-            </>
-          }
-        />
-      </Section>
-
-      <Section>
-        <ColourPicker />
-      </Section>
-
       <CtaBand
-        image="/be6-still-highway-rear.jpg"
-        alt="BE 6 driving away on a hill road"
-        title="See how it drives"
-        copy="Pick a city and a date."
+        photo="rearRed"
+        alt="Rear of a red BE 6 SPORTEQ with its tail-light bar glowing"
+        title="Feel it on the road"
+        copy="Pick a city and a date for a test drive."
+        position="50% 60%"
       />
     </SiteFrame>
   );
