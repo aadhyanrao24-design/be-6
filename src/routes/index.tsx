@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 
 import {
+  PageMeta,
   BatteryCards,
   CtaBand,
   HighlightCarousel,
@@ -143,6 +144,7 @@ function HomePage() {
         title="Feel it on the road"
         position="50% 60%"
       />
+      <PageMeta />
     </SiteFrame>
   );
 }

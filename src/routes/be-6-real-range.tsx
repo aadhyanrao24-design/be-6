@@ -4,6 +4,7 @@ import { pageHead } from "@/lib/seo";
 import { FaqAssistant } from "@/components/faq-assistant";
 
 import {
+  PageMeta,
   batteries,
   BookButton,
   ButtonLink,
@@ -326,6 +327,7 @@ function RangePage() {
         alt="Rear of a red BE 6 SPORTEQ with its tail-light bar glowing"
         title="Feel the range for yourself"
       />
+      <PageMeta />
     </SiteFrame>
   );
 }

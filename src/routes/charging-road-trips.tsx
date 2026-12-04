@@ -4,6 +4,7 @@ import { pageHead } from "@/lib/seo";
 import { TripPlanner } from "@/components/trip-planner";
 
 import {
+  PageMeta,
   CtaBand,
   FeatureList,
   PageHero,
@@ -188,6 +189,7 @@ function ChargingPage() {
         alt="Red BE 6 SPORTEQ seen from above in a dark studio"
         title="Try a longer drive"
       />
+      <PageMeta />
     </SiteFrame>
   );
 }

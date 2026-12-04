@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
+  PageMeta,
   CtaBand,
   PageHeader,
   photoUrl,
@@ -131,6 +132,7 @@ function AboutPage() {
         alt="Graphite BE 6 SPORTEQ front three-quarter view in a studio"
         title="See the car for yourself"
       />
+      <PageMeta />
     </SiteFrame>
   );
 }

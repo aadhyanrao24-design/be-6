@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
 
 import {
+  PageMeta,
   CtaBand,
   PageHeader,
   photoUrl,
@@ -126,6 +127,7 @@ function FAQPage() {
         alt="Graphite BE 6 SPORTEQ from the rear"
         title="Still have a question?"
       />
+      <PageMeta />
     </SiteFrame>
   );
 }

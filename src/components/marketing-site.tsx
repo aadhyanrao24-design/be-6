@@ -422,6 +422,24 @@ function SiteFooter() {
 /* ------------------------------------------------------------------ */
 
 /**
+ * One line closing the page: when it was published and last checked, who
+ * wrote it and what qualifies them, that we verified the figures ourselves,
+ * and how to reach us. It lives in the page body rather than the footer
+ * because that is where both readers and machines look for provenance.
+ */
+export function PageMeta() {
+  return (
+    <p className="page-meta">
+      Published <time dateTime="2026-11-28">28 November 2026</time>. Updated{" "}
+      <time dateTime={UPDATED}>{UPDATED_LABEL}</time> by {AUTHOR_NAME}, who study marketing at Atlas
+      SkillTech University in Mumbai. We checked every range, price, charging and warranty figure
+      here ourselves against Mahindra&rsquo;s official pages and Autocar India&rsquo;s road test.
+      Corrections welcome: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+    </p>
+  );
+}
+
+/**
  * Short, self-contained answers. Each block states the question in its
  * heading and answers it in full in the paragraph, without relying on the
  * rest of the page, which is what makes a passage quotable on its own.

@@ -3011,3 +3011,26 @@ main > div + .section > .wrap {
     padding: 0.6rem 0 0.5rem;
   }
 }
+
+/* The provenance line that closes every page */
+.page-meta {
+  width: min(100% - (var(--gutter) * 2), var(--container));
+  max-width: 80ch;
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 4vw, 2.25rem);
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.page-meta a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-meta a:hover,
+.page-meta a:focus-visible {
+  color: var(--text);
+}
