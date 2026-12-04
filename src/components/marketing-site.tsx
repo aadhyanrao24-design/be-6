@@ -952,9 +952,6 @@ export function HomeHero() {
             />
           </picture>
           <div className="hero-shade" aria-hidden="true" />
-          <p className="hero-backword" aria-hidden="true">
-            SPORTEQ
-          </p>
           <div className="hero-content">
             <p className="kicker">Mahindra · Electric SUV coupé</p>
             <h1 className="hero-title">

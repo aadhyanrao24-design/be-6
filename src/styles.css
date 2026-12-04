@@ -612,24 +612,6 @@ sup {
     linear-gradient(to right, oklch(0.1 0 0 / 0.5), oklch(0 0 0 / 0) 55%);
 }
 
-.hero-backword {
-  position: absolute;
-  top: 6%;
-  left: 50%;
-  color: transparent;
-  font-family: var(--font-display);
-  font-size: clamp(5rem, 19vw, 17rem);
-  font-style: italic;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  -webkit-text-stroke: 1px oklch(1 0 0 / 0.22);
-  pointer-events: none;
-  user-select: none;
-}
-
 .hero-content {
   position: relative;
   display: grid;
@@ -640,7 +622,7 @@ sup {
 }
 
 .hero-title {
-  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-size: clamp(2rem, 4.4vw, 3.9rem);
   font-style: italic;
   font-weight: 800;
   line-height: 0.92;
@@ -1688,13 +1670,6 @@ main > div + .section > .wrap {
   }
 }
 
-.hero-backword {
-  top: 3%;
-  -webkit-text-stroke: 1px oklch(0.3 0.08 22 / 0.75);
-  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 80%);
-  mask-image: linear-gradient(to bottom, #000 35%, transparent 80%);
-}
-
 /* Buttons: Tango Red, white text */
 .btn-accent {
   color: oklch(0.98 0 0);
@@ -2119,11 +2094,6 @@ main > div + .section > .wrap {
     position: relative;
     padding-top: clamp(1.25rem, 5vw, 2rem);
     padding-bottom: 0;
-  }
-
-  .hero-backword {
-    top: 1%;
-    font-size: 15vw;
   }
 
   .hero-cue {
@@ -2660,13 +2630,6 @@ main > div + .section > .wrap {
 
   .section {
     padding-block: clamp(2rem, 6vw, 3rem);
-  }
-
-  /* The red outline word stands in for the white wordmark cropped out of
-     Mahindra's own file. */
-  .hero-backword {
-    top: 2%;
-    font-size: 17vw;
   }
 }
 
