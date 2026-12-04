@@ -5,7 +5,7 @@ import { askAssistant } from "@/lib/assistant.server";
 
 type Message = { role: "user" | "assistant"; content: string };
 
-const OPENERS = [
+const DEFAULT_OPENERS = [
   "What is the real range?",
   "How long does charging take?",
   "What does it cost per km?",
@@ -16,7 +16,15 @@ const OPENERS = [
  * Answers questions from the facts published on this site. It sits above the
  * written FAQ: ask it anything, or read the five set answers below.
  */
-export function FaqAssistant() {
+export function FaqAssistant({
+  openers = DEFAULT_OPENERS,
+  hint = "Ask anything about the BE 6. Answers come from the figures on this site.",
+  tilted = true,
+}: {
+  openers?: string[];
+  hint?: string;
+  tilted?: boolean;
+} = {}) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -59,14 +67,12 @@ export function FaqAssistant() {
   }
 
   return (
-    <div className="assistant" data-reveal>
+    <div className={tilted ? "assistant" : "assistant assistant--flat"} data-reveal>
       <div className="assistant-head">
         <span className="assistant-badge">
           <Sparkles aria-hidden="true" /> BE 6 assistant
         </span>
-        <p className="assistant-hint">
-          Ask anything about the BE 6. Answers come from the figures on this site.
-        </p>
+        <p className="assistant-hint">{hint}</p>
       </div>
 
       <div
@@ -100,7 +106,7 @@ export function FaqAssistant() {
 
       {messages.length === 0 ? (
         <div className="assistant-openers">
-          {OPENERS.map((question) => (
+          {openers.map((question) => (
             <button
               className="assistant-opener"
               key={question}

@@ -1551,7 +1551,7 @@ sup {
   background: var(--panel-2);
 }
 
-.demo-notice {
+.form-notice {
   margin-bottom: 1.5rem;
   padding: 0.75rem 1rem;
   border-radius: 0.75rem;
@@ -2982,5 +2982,36 @@ main > div + .section > .wrap {
 
   .footer-heading {
     font-size: 0.7rem;
+  }
+}
+
+/* Product page: the assistant beside the car */
+.assistant--flat {
+  transform: none;
+}
+
+.ask-panel {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .ask-panel {
+    grid-template-columns: 1fr 1.05fr;
+  }
+}
+
+.ask-visual img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-img);
+  object-fit: cover;
+}
+
+@media (max-width: 719px) {
+  .ask-visual img {
+    aspect-ratio: auto;
+    object-fit: contain;
   }
 }

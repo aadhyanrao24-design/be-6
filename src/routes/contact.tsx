@@ -123,7 +123,7 @@ function ContactPage() {
           </aside>
 
           <div className="form-panel">
-            <p className="demo-notice" role="note">
+            <p className="form-notice" role="note">
               This is a student project, not a Mahindra booking service. Nothing you type is stored,
               sent or shared, so please use made-up details.
             </p>
