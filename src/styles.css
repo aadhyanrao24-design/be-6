@@ -4013,3 +4013,32 @@ main > div + .section > .wrap {
     z-index: 330;
   }
 }
+
+
+/* Remove the hairline seam between the fixed brand row and page-section row. */
+@media (max-width: 719px) {
+  .site-header {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .site-header .header-top {
+    margin: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  .section-rail {
+    top: 3.9rem !important;
+    margin: -1px 0 0 !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+    transform: translateY(-1px);
+  }
+
+  .section-rail-mobile-menu,
+  .section-rail-mobile-menu > summary {
+    margin: 0 !important;
+    border-top: 0 !important;
+  }
+}
