@@ -342,6 +342,14 @@ export function SectionRail({ page }: { page: string }) {
   );
 }
 
+export const CHANNELS = [
+  { label: "Instagram", href: "https://www.instagram.com/mahindraelectricsuvs/" },
+  { label: "YouTube", href: "https://www.youtube.com/@mahindraelectricsuvs/" },
+  { label: "X", href: "https://x.com/mahindraesuvs" },
+  { label: "Facebook", href: "https://www.facebook.com/MahindraElectricOriginSUVs" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/mahindraelectricsuvs" },
+] as const;
+
 function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -360,6 +368,24 @@ function SiteFooter() {
               <li>
                 <Link to="/about">About this project</Link>
               </li>
+              <li>
+                <Link to="/sources">Press and sources</Link>
+              </li>
+            </ul>
+          </div>
+          <div className="footer-channels">
+            <p className="footer-channels-label">
+              Mahindra&rsquo;s official channels &mdash; they belong to Mahindra Electric Origin
+              SUVs, not to this student project
+            </p>
+            <ul className="channel-row">
+              {CHANNELS.map((channel) => (
+                <li key={channel.href}>
+                  <a href={channel.href} rel="nofollow noopener noreferrer" target="_blank">
+                    {channel.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
           <details className="footer-about">
@@ -431,13 +457,28 @@ function SiteFooter() {
  */
 export function PageMeta() {
   return (
-    <p className="page-meta">
-      Published <time dateTime="2026-11-28">28 November 2026</time>. Updated{" "}
-      <time dateTime={UPDATED}>{UPDATED_LABEL}</time> by {AUTHOR_NAME}, who study marketing at Atlas
-      SkillTech University in Mumbai. We checked every range, price, charging and warranty figure
-      here ourselves against Mahindra&rsquo;s official pages and Autocar India&rsquo;s road test.
-      Corrections welcome: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-    </p>
+    <div className="page-meta">
+      {/* One short line, always visible, carrying the byline, the dates, our
+          credentials, the first-hand checking and the sources. The longer
+          explanation folds away under it so a phone is not swamped. */}
+      <p className="page-meta-line">
+        By {AUTHOR_NAME}. Published <time dateTime="2026-11-28">28 November 2026</time>, updated{" "}
+        <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. We checked every figure on this page
+        ourselves against Mahindra&rsquo;s official pages and Autocar India&rsquo;s road test.
+      </p>
+      <details className="page-meta-more">
+        <summary>How we checked this page</summary>
+        <p>
+          We study marketing at Atlas SkillTech University in Mumbai and built this guide for the
+          Schbang &times; Atlas brief. Claimed range, prices, warranty terms and the Charge_iN
+          network come from Mahindra&rsquo;s official site; independently measured range comes from
+          Autocar India&rsquo;s road test; running costs come from the BESCOM tariff and the
+          November 2026 Bengaluru petrol price. Where a claimed figure and a tested figure differ,
+          we print both and name the test. See <Link to="/sources">our sources</Link>. Corrections
+          welcome: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+      </details>
+    </div>
   );
 }
 

@@ -2651,8 +2651,11 @@ main > div + .section > .wrap {
      sit inside it whole keeps every panel of the car visible while the
      picture carries the top of the page. The frame is the page colour, so
      the space above and below the car reads as part of the design. */
+  /* The phone gets the same photograph as the desktop, both cars and the
+     studio floor below them, trimmed only at the sides so it stands a
+     little taller on a narrow screen. */
   .hero-media {
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 1300 / 590;
     background: var(--bg);
     object-fit: cover;
   }
@@ -2783,11 +2786,11 @@ main > div + .section > .wrap {
 
 @media (max-width: 719px) {
   .btn {
-    min-height: 2.75rem;
-    gap: 0.5rem;
-    padding: 0 1.1rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
+    min-height: 2.5rem;
+    gap: 0.4rem;
+    padding: 0 0.9rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
   }
 
   .btn svg {
@@ -3004,4 +3007,186 @@ main > div + .section > .wrap {
 .page-meta a:hover,
 .page-meta a:focus-visible {
   color: var(--text);
+}
+
+/* Sources page */
+.source-list,
+.channel-list {
+  list-style: none;
+}
+
+.source-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.source-list a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.source-list a:hover,
+.source-list a:focus-visible,
+.channel-list a:hover,
+.channel-list a:focus-visible {
+  border-color: var(--accent);
+  background: oklch(0.5 0.19 25 / 0.08);
+}
+
+.source-list span {
+  display: grid;
+  flex: 1;
+  gap: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.source-list strong {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.source-list svg,
+.channel-list svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: none;
+  color: var(--text-muted);
+}
+
+.channel-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.channel-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+/* The provenance line folds away on a phone */
+.page-meta > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.page-meta > summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-meta > summary::after {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  content: "";
+  opacity: 0.6;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+
+.page-meta[open] > summary::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+
+.page-meta > p {
+  margin-top: 0.6rem;
+}
+
+@media (min-width: 720px) {
+  .page-meta > summary {
+    display: none;
+  }
+
+  .page-meta > p {
+    margin-top: 0;
+  }
+}
+
+/* Provenance: a short visible line, with the detail folded under it */
+.page-meta-line {
+  margin: 0;
+}
+
+.page-meta-more {
+  margin-top: 0.5rem;
+}
+
+.page-meta-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.page-meta-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-meta-more > summary::after {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  content: "";
+  opacity: 0.6;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.page-meta-more[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.page-meta-more > p {
+  margin-top: 0.55rem;
+}
+
+/* Mahindra's own channels, in the footer */
+.footer-channels {
+  margin-top: 1.5rem;
+}
+
+.footer-channels-label {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.channel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
 }

@@ -76,6 +76,10 @@ form stores nothing and sends nothing; whatever is typed stays in the browser.
   how each figure is checked against Mahindra's official page, the disclosure
   that this is not an official Mahindra site, and how to report a correction.
 
+- [Sources](https://sporteq.lovable.app/sources): every Mahindra page this guide
+  draws on, the Autocar India road test behind the tested figures, and Mahindra's
+  own official social channels.
+
 ## Optional
 
 - [Sitemap](https://sporteq.lovable.app/sitemap.xml): every page on this site.
