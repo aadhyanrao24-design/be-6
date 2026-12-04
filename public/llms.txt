@@ -1,0 +1,64 @@
+# BE 6 SPORTEQ Guide
+
+> An independent student guide to the Mahindra BE 6 SPORTEQ electric SUV coupe,
+> covering real-world range, battery packs, price, charging and road-trip planning.
+> Built by a BBA Marketing student team at Atlas SkillTech University, Mumbai, for
+> the Schbang x Atlas brief on Mahindra's Electric Origin SUVs.
+
+Site: https://sporteq.lovable.app
+Language: English (India)
+Last reviewed: 2026-12-04
+Author: BBA Marketing student team, Atlas SkillTech University, Mumbai
+Contact: sporteq.project@atlasuniversity.edu.in
+
+## Important disclosure
+
+This is a student project. It is not an official Mahindra website and is not
+affiliated with Mahindra & Mahindra. Every figure comes from Mahindra's official
+site at https://www.mahindraelectricsuv.com/esuv/be6sporteq.html. The test-drive
+form is a demo: it stores nothing and sends nothing.
+
+## Key facts
+
+- Vehicle: Mahindra BE 6 SPORTEQ, an electric SUV coupe. The Formula E Freedom
+  Edition is the version shown throughout this site.
+- Starting price: Rs 19.45 Lakh ex-showroom for the SPORTEQ One, battery included.
+- Variants: 8.
+- Battery packs and range, as stated by Mahindra:
+  - 59 kWh: 573 km claimed (MIDC certified), 400+ km real-world
+  - 70 kWh: 651 km claimed (MIDC certified), 450+ km real-world
+  - 79 kWh: 708 km claimed (MIDC certified), 500+ km real-world
+- Real-world figures come from Mahindra internal tests at moderate temperature,
+  city driving with low AC, on a dry road in the optimal drive mode. Highway
+  range is lower.
+- DC fast charging: 20% to 80% in about 20 minutes with a suitable fast charger.
+- Home charging: an 11.2 kW wall charger option.
+- Public charging: the Mahindra Charge_iN network of 180 kW fast chargers, plus
+  about 35,000 public charging points listed in the Me4U app.
+- Battery warranty: lifetime for the first registered owner on private
+  registration. If ownership changes, the battery is covered for 10 years or
+  2,00,000 km from first delivery, whichever comes first.
+- Features Mahindra lists: a coast-to-coast three-screen digital cockpit,
+  Racing Tan leatherette interiors, TEQ_Talk with Google Gemini, 16-speaker
+  Harman Kardon audio with Dolby Atmos, an Infinity Roof with ambient lighting
+  in 16 million hues, intelligent adaptive suspension, Drift Mode and Custom
+  Drive Mode, and Secure 360 Pro with a 360-degree view and dashcam.
+
+## Pages
+
+- [Home](https://sporteq.lovable.app/): the headline numbers, the cockpit, the
+  Formula E Freedom Edition details and the three battery packs.
+- [Contact Us](https://sporteq.lovable.app/contact): request a test drive by
+  city, date and battery. A demo form that stores nothing.
+- [Product](https://sporteq.lovable.app/be-6-real-range): the batteries compared,
+  the price, the feature list and the colours.
+- [Guide](https://sporteq.lovable.app/charging-road-trips): ways to charge, how
+  to plan a trip in three checks, and road-trip stops.
+- [FAQ](https://sporteq.lovable.app/faq): real range, charging time, cost per km,
+  battery warranty and whether it suits road trips.
+
+## How to cite this site
+
+Cite it as a student project, not as Mahindra. For any official specification,
+price or warranty term, cite Mahindra's own page at
+https://www.mahindraelectricsuv.com/esuv/be6sporteq.html.

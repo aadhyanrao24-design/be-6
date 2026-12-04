@@ -33,6 +33,7 @@ import {
 import { Link, useRouterState } from "@tanstack/react-router";
 
 import { cn } from "@/lib/utils";
+import { AUTHOR_NAME, CONTACT_EMAIL, SOURCE_URL, UPDATED, UPDATED_LABEL } from "@/lib/seo";
 
 /* ------------------------------------------------------------------ */
 /* Official photos, served and resized by Mahindra's own image server. */
@@ -358,7 +359,34 @@ function SiteFooter() {
                   <Link to={page.to}>{page.label}</Link>
                 </li>
               ))}
+              <li>
+                <a href="#about">About this project</a>
+              </li>
             </ul>
+          </div>
+          <div className="footer-about" id="about">
+            <h2 className="footer-heading">About this project</h2>
+            <p>
+              We are a BBA Marketing student team at{" "}
+              <strong>Atlas SkillTech University, Mumbai</strong>. We built this guide for the
+              Schbang &times; Atlas brief on Mahindra&rsquo;s Electric Origin SUVs. We read the
+              official BE 6 SPORTEQ pages, drove the numbers through our own comparison, and wrote
+              every answer here in plain language so a first-time EV buyer can act on it.
+            </p>
+            <p>
+              Every range, price and charging figure on this site is taken from Mahindra&rsquo;s
+              official site,{" "}
+              <a href={SOURCE_URL} rel="noopener noreferrer" target="_blank">
+                mahindraelectricsuv.com
+              </a>
+              . Where Mahindra gives a claimed figure and a real-world figure, we quote both and say
+              which test produced it. We publish nothing we cannot point back to that source.
+            </p>
+            <p className="footer-byline">
+              Written by {AUTHOR_NAME}. Last reviewed{" "}
+              <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. Questions about the project:{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            </p>
           </div>
           <div className="footer-notes">
             <p>
@@ -371,8 +399,8 @@ function SiteFooter() {
             <p>
               Student project for Atlas SkillTech University. Not an official Mahindra website and
               not affiliated with Mahindra &amp; Mahindra. Facts and images are from
-              mahindraelectricsuv.com. The test-drive form is a demo and does not store or send
-              anything.
+              mahindraelectricsuv.com. The test-drive form is a demo: it stores nothing, sends
+              nothing and asks for no real personal data.
             </p>
           </div>
         </div>
@@ -720,7 +748,7 @@ export function HighlightCarousel({
   id?: string;
   title: string;
   kicker?: string;
-  items: { photo: PhotoKey; title: string; copy?: string; position?: string }[];
+  items: { photo: PhotoKey; title: string; alt: string; copy?: string; position?: string }[];
 }) {
   const trackRef = useRef<HTMLOListElement>(null);
   const [atStart, setAtStart] = useState(true);
@@ -785,7 +813,7 @@ export function HighlightCarousel({
           <li className="highlight-card" key={item.title}>
             <Photo
               name={item.photo}
-              alt=""
+              alt={item.alt}
               position={item.position}
               sizes="(min-width: 1024px) 34rem, 85vw"
             />
@@ -850,7 +878,11 @@ export function BatteryCards() {
       {batteries.map((battery) => (
         <li className="card" key={battery.id}>
           <div className="card-media">
-            <Photo name={battery.photo} alt="" sizes="(min-width: 720px) 30vw, 85vw" />
+            <Photo
+              name={battery.photo}
+              alt={`Mahindra BE 6 SPORTEQ with the ${battery.label} battery pack`}
+              sizes="(min-width: 720px) 30vw, 85vw"
+            />
           </div>
           <h3 className="card-title">{battery.label}</h3>
           <dl className="card-specs">

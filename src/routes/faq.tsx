@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
 
-import { CtaBand, PageHeader, Section, SiteFrame } from "@/components/marketing-site";
+import { CtaBand, PageHeader, photoUrl, Section, SiteFrame } from "@/components/marketing-site";
+import { pageHead } from "@/lib/seo";
 import {
   Accordion,
   AccordionContent,
@@ -37,42 +38,29 @@ const faqs = [
   },
 ];
 
+const title = "BE 6 FAQ | Range, Charging & Warranty";
+const description =
+  "Clear answers on BE 6 SPORTEQ real range, charging time, cost per km, battery warranty and road trips.";
+
 export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: "BE 6 FAQ | Range, Charging & Warranty" },
-      {
-        name: "description",
-        content:
-          "Find clear answers about BE 6 real range, charging time, cost per km, battery warranty and road trips.",
-      },
-      { property: "og:title", content: "BE 6 FAQ | Range, Charging & Warranty" },
-      {
-        property: "og:description",
-        content:
-          "Find clear answers about BE 6 real range, charging time, cost per km, battery warranty and road trips.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
+  head: () =>
+    pageHead({
+      title,
+      description,
+      path: "/faq",
+      image: photoUrl("rearGraphite", 1200),
+      crumbs: [{ name: "FAQ", path: "/faq" }],
+      extraSchema: [
+        {
           "@type": "FAQPage",
           mainEntity: faqs.map((faq) => ({
             "@type": "Question",
             name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.answer,
-            },
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
           })),
-        }),
-      },
-    ],
-  }),
+        },
+      ],
+    }),
   component: FAQPage,
 });
 

@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { pageHead } from "@/lib/seo";
+
 import {
   BatteryCards,
   ButtonLink,
@@ -18,20 +20,39 @@ import {
 
 const title = "BE 6 SPORTEQ | Range, Charging & Test Drive";
 const description =
-  "Mahindra BE 6 SPORTEQ: 500+ km real-world range, 20–80% in about 20 minutes on DC fast charging, from ₹19.45 Lakh. Book a test drive.";
+  "Mahindra BE 6 SPORTEQ: 500+ km real-world range, 20-80% in about 20 minutes on DC fast charging, from Rs 19.45 Lakh. Book a test drive.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:image", content: photoUrl("frontRed", 1200) },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title,
+      description,
+      path: "/",
+      image: photoUrl("frontRed", 1200),
+      extraSchema: [
+        {
+          "@type": "ItemList",
+          name: "BE 6 SPORTEQ battery packs",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "59 kWh: 573 km claimed, 400+ km real-world",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "70 kWh: 651 km claimed, 450+ km real-world",
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: "79 kWh: 708 km claimed, 500+ km real-world",
+            },
+          ],
+        },
+      ],
+    }),
   component: HomePage,
 });
 
@@ -73,22 +94,27 @@ function HomePage() {
         items={[
           {
             photo: "decal",
+            alt: "Tricolour Freedom Edition decal on the side of the BE 6 SPORTEQ",
             title: "Freedom decal",
           },
           {
             photo: "wheel",
+            alt: "20-inch aerodynamic alloy wheel of the BE 6 SPORTEQ",
             title: "R20 alloy wheels",
           },
           {
             photo: "seats",
+            alt: "Formula E inspired seat with badging and illuminated detailing",
             title: "Formula E seats",
           },
           {
             photo: "drift",
+            alt: "BE 6 SPORTEQ drifting through dust with Drift Mode engaged",
             title: "Drift Mode",
           },
           {
             photo: "platform",
+            alt: "Cutaway of the INGLO platform showing the adaptive suspension",
             title: "Adaptive suspension",
           },
         ]}

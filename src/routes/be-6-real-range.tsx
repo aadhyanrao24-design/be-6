@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { pageHead } from "@/lib/seo";
+
 import {
   batteries,
   BookButton,
@@ -20,17 +22,44 @@ const description =
   "Compare BE 6 SPORTEQ range for the 59, 70 and 79 kWh batteries: MIDC claimed range up to 708 km and real-world range up to 500+ km.";
 
 export const Route = createFileRoute("/be-6-real-range")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:image", content: photoUrl("sideRed", 1200) },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title,
+      description,
+      path: "/be-6-real-range",
+      image: photoUrl("sideRed", 1200),
+      crumbs: [{ name: "Product", path: "/be-6-real-range" }],
+      extraSchema: [
+        {
+          "@type": "Product",
+          name: "Mahindra BE 6 SPORTEQ",
+          description,
+          brand: { "@type": "Brand", name: "Mahindra" },
+          category: "Electric SUV coupe",
+          offers: {
+            "@type": "Offer",
+            price: "1945000",
+            priceCurrency: "INR",
+            availability: "https://schema.org/PreOrder",
+            url: "https://sporteq.lovable.app/be-6-real-range",
+            description: "Starting ex-showroom price for the SPORTEQ One, battery included.",
+          },
+          additionalProperty: [
+            {
+              "@type": "PropertyValue",
+              name: "Real-world range (79 kWh)",
+              value: "500+ km, Mahindra internal city tests",
+            },
+            {
+              "@type": "PropertyValue",
+              name: "DC fast charging",
+              value: "20-80% in about 20 minutes",
+            },
+            { "@type": "PropertyValue", name: "Variants", value: "8" },
+          ],
+        },
+      ],
+    }),
   component: RangePage,
 });
 

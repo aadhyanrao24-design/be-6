@@ -2,7 +2,8 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PageHeader, Photo, Section, SiteFrame } from "@/components/marketing-site";
+import { PageHeader, Photo, photoUrl, Section, SiteFrame } from "@/components/marketing-site";
+import { CONTACT_EMAIL, pageHead, PUBLISHER_NAME } from "@/lib/seo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -13,25 +14,32 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+const title = "Contact Us | Book a BE 6 SPORTEQ Test Drive";
+const description =
+  "Request a BE 6 SPORTEQ test drive: pick a city, a date and a battery. A demo form for a student project, so nothing is stored or sent.";
+
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us | Book a BE 6 SPORTEQ Test Drive" },
-      {
-        name: "description",
-        content:
-          "Choose your city, date and BE 6 battery size interest in this demo test-drive booking form.",
-      },
-      { property: "og:title", content: "Contact Us | Book a BE 6 SPORTEQ Test Drive" },
-      {
-        property: "og:description",
-        content:
-          "Choose your city, date and BE 6 battery size interest in this demo test-drive booking form.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title,
+      description,
+      path: "/contact",
+      image: photoUrl("frontGraphite", 1200),
+      crumbs: [{ name: "Contact Us", path: "/contact" }],
+      extraSchema: [
+        {
+          "@type": "ContactPage",
+          name: title,
+          description,
+          mainEntity: {
+            "@type": "Organization",
+            name: PUBLISHER_NAME,
+            email: CONTACT_EMAIL,
+            url: "https://sporteq.lovable.app/contact",
+          },
+        },
+      ],
+    }),
   component: ContactPage,
 });
 

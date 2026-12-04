@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { pageHead } from "@/lib/seo";
+
 import {
   CtaBand,
   FeatureList,
@@ -33,17 +35,42 @@ const steps = [
 ];
 
 export const Route = createFileRoute("/charging-road-trips")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:image", content: photoUrl("charging", 1200) },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title,
+      description,
+      path: "/charging-road-trips",
+      image: photoUrl("charging", 1200),
+      crumbs: [{ name: "Guide", path: "/charging-road-trips" }],
+      extraSchema: [
+        {
+          "@type": "HowTo",
+          name: "How to plan a BE 6 SPORTEQ road trip",
+          description:
+            "Three checks before a long drive in the Mahindra BE 6 SPORTEQ electric SUV coupe.",
+          step: [
+            {
+              "@type": "HowToStep",
+              position: 1,
+              name: "Map your route",
+              text: "Set your route before you leave so you know the distance and the terrain.",
+            },
+            {
+              "@type": "HowToStep",
+              position: 2,
+              name: "Mark charging stops",
+              text: "Find Charge_iN and public chargers along the way in the Me4U app.",
+            },
+            {
+              "@type": "HowToStep",
+              position: 3,
+              name: "Keep a range margin",
+              text: "Speed, heat and AC use all cut range, so leave room beyond the claimed figure.",
+            },
+          ],
+        },
+      ],
+    }),
   component: ChargingPage,
 });
 
@@ -108,18 +135,22 @@ function ChargingPage() {
         items={[
           {
             photo: "topDownRed",
+            alt: "Red BE 6 SPORTEQ seen from directly above in a dark studio",
             title: "Set off with a full charge",
           },
           {
             photo: "frontRed",
+            alt: "Red BE 6 SPORTEQ Formula E Freedom Edition, front three-quarter view",
             title: "Stop at a fast charger",
           },
           {
             photo: "drift",
+            alt: "BE 6 SPORTEQ kicking up dust in Drift Mode",
             title: "Pick your drive mode",
           },
           {
             photo: "rearRed",
+            alt: "Rear of a red BE 6 SPORTEQ with its tail-light bar glowing",
             title: "Keep a margin",
           },
         ]}

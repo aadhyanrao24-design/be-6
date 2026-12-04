@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# AI assistants: see /llms.txt for a structured guide to this site.
+Sitemap: https://sporteq.lovable.app/sitemap.xml
