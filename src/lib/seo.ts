@@ -56,22 +56,27 @@ const website = {
   about: { "@id": `${SITE_URL}/#vehicle` },
 };
 
+/** The manufacturer is a separate entity from the student publisher. */
+const mahindra = {
+  "@type": "Organization",
+  "@id": "https://www.mahindra.com/#organization",
+  name: "Mahindra & Mahindra Ltd.",
+  url: "https://www.mahindra.com/",
+  sameAs: [
+    "https://www.instagram.com/mahindraelectricsuvs/",
+    "https://www.youtube.com/@mahindraelectricsuvs/",
+    "https://x.com/mahindraesuvs",
+    "https://www.facebook.com/MahindraElectricOriginSUVs",
+    "https://www.linkedin.com/company/mahindraelectricsuvs",
+  ],
+};
+
 /** The vehicle every page describes. Referenced by @id from the other schemas. */
 const vehicle = {
   "@type": "Car",
   "@id": `${SITE_URL}/#vehicle`,
   name: "Mahindra BE 6 SPORTEQ",
-  brand: {
-    "@type": "Brand",
-    name: "Mahindra",
-    sameAs: [
-      "https://www.instagram.com/mahindraelectricsuvs/",
-      "https://www.youtube.com/@mahindraelectricsuvs/",
-      "https://x.com/mahindraesuvs",
-      "https://www.facebook.com/MahindraElectricOriginSUVs",
-      "https://www.linkedin.com/company/mahindraelectricsuvs",
-    ],
-  },
+  brand: { "@id": "https://www.mahindra.com/#organization" },
   model: "BE 6 SPORTEQ",
   bodyType: "SUV coupé",
   fuelType: "Electric",
@@ -108,6 +113,7 @@ export function pageHead({
 
   const graph: Record<string, unknown>[] = [
     organization,
+    mahindra,
     website,
     vehicle,
     {
