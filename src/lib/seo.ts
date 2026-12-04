@@ -11,7 +11,6 @@ export const SITE_URL = "https://sporteq.lovable.app";
 export const SITE_NAME = "BE 6 SPORTEQ Guide";
 export const PUBLISHER_NAME = "Atlas SkillTech University student project";
 export const AUTHOR_NAME = "BBA Marketing student team, Atlas SkillTech University";
-export const CONTACT_EMAIL = "sporteq.project@atlasuniversity.edu.in";
 export const SOURCE_URL = "https://www.mahindraelectricsuv.com/esuv/be6sporteq.html";
 
 /** Last review date, shown on the page and in structured data. */
@@ -31,7 +30,6 @@ const organization = {
     name: "Atlas SkillTech University",
     address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
   },
-  email: CONTACT_EMAIL,
   logo: {
     "@type": "ImageObject",
     url: `${SITE_URL}/be6-sporteq-wordmark.png`,
