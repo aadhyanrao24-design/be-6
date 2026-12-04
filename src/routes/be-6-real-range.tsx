@@ -5,6 +5,7 @@ import { FaqAssistant } from "@/components/faq-assistant";
 
 import {
   PageMeta,
+  ReadMoreText,
   batteries,
   BookButton,
   ButtonLink,
@@ -117,11 +118,7 @@ function RangePage() {
             </article>
           ))}
         </div>
-        <p className="fine-print">
-          † Claimed range on the MIDC test cycle. * Autocar India road test of the 79 kWh car: 449
-          km combined, 439 km in the city and 459 km on the highway. Only the 79 kWh pack has a
-          published independent test, so we quote none for the other two.
-        </p>
+        <p className="fine-print"><ReadMoreText text="† Claimed range on the MIDC test cycle. * Autocar India road test of the 79 kWh car: 449 km combined, 439 km in the city and 459 km on the highway. Only the 79 kWh pack has a published independent test, so we quote none for the other two." /></p>
       </Section>
 
       <Section id="running-cost" bare>
@@ -147,12 +144,7 @@ function RangePage() {
             <p className="cost-note">At 15 km a litre and the November 2026 Bengaluru price.</p>
           </div>
         </div>
-        <p className="cost-saving">
-          Charge mostly at home and the BE 6 works out at roughly ₹2 a kilometre once the odd fast
-          charge is counted in, which is about ₹5,400 less than petrol over 1,000 km. The battery
-          itself is covered for life for the first private owner, so the running cost is not traded
-          against a battery bill later.
-        </p>
+        <p className="cost-saving"><ReadMoreText text="Charge mostly at home and the BE 6 works out at roughly ₹2 a kilometre once the odd fast charge is counted in, which is about ₹5,400 less than petrol over 1,000 km. The battery itself is covered for life for the first private owner, subject to the warranty terms." /></p>
         <p className="fine-print">
           ‡ Worked out for Bengaluru in November 2026 at 5.68 km per kWh, a 10% home-charging loss,
           and petrol at ₹110.93 a litre. Your own cost depends on your tariff and how you drive.
