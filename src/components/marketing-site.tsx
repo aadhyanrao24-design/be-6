@@ -177,11 +177,8 @@ const pages: Page[] = [
     icon: CircleHelp,
     hint: "All questions",
     sections: [
-      { label: "Real range", hint: "Per battery", hash: "faq-0", icon: Gauge },
-      { label: "Charging time", hint: "DC fast charging", hash: "faq-1", icon: Zap },
-      { label: "Cost per km", hint: "Running cost", hash: "faq-2", icon: IndianRupee },
-      { label: "Warranty", hint: "Battery cover", hash: "faq-3", icon: Wrench },
-      { label: "Road trips", hint: "Long drives", hash: "faq-4", icon: MapPin },
+      { label: "Ask the assistant", hint: "Ask a question", hash: "assistant", icon: MessageSquareText },
+      { label: "Browse FAQs", hint: "All answers", hash: "answers", icon: CircleHelp },
     ],
   },
 ];
