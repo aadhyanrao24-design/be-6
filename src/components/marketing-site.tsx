@@ -243,8 +243,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
           <img className="brand-emblem" src={mahindraEmblem.url} alt="" aria-hidden="true" />
           <Wordmark />
         </Link>
-      </div>
-      <button className="mobile-menu-toggle" type="button" aria-label={mobileOpen ? "Close site menu" : "Open site menu"} aria-expanded={mobileOpen} aria-controls="site-main-navigation" onClick={() => setMobileOpen((open) => !open)}>
+        <button className="mobile-menu-toggle" type="button" aria-label={mobileOpen ? "Close site menu" : "Open site menu"} aria-expanded={mobileOpen} aria-controls="site-main-navigation" onClick={() => setMobileOpen((open) => !open)}>
         {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
       {mobileOpen ? <button className="mobile-menu-backdrop" aria-label="Close site menu" onClick={() => setMobileOpen(false)} /> : null}
@@ -298,6 +297,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
           );
         })}
       </nav>
+      </div>
     </header>
   );
 }
