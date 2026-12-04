@@ -3190,3 +3190,28 @@ main > div + .section > .wrap {
   list-style: none;
   font-size: 0.78rem;
 }
+
+
+/* Inline, low-noise disclosures: the first two sentences stay visible. */
+.read-more {
+  display: inline;
+  margin-left: 0.2rem;
+}
+.read-more summary {
+  display: inline;
+  color: var(--accent, #a3161c);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.read-more summary::-webkit-details-marker {
+  display: none;
+}
+.read-more[open] summary {
+  margin-right: 0.3rem;
+}
+.read-more > span {
+  display: inline;
+}
