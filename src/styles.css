@@ -3320,3 +3320,56 @@ main > div + .section > .wrap {
     transform: none;
   }
 }
+
+/* Home: range-anxiety film */
+.anxiety .panel {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, var(--ruby), transparent 60%), var(--panel);
+}
+
+.anxiety-head {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+.anxiety-head .h2 {
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.anxiety-mark {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 2rem var(--accent);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.anxiety-video {
+  width: 100%;
+  max-width: 64rem;
+  height: auto;
+  aspect-ratio: 848 / 478;
+  margin-inline: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-img);
+  background: #000;
+  object-fit: contain;
+}
+
+.anxiety-note {
+  margin-top: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}

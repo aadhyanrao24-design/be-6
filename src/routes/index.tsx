@@ -60,6 +60,35 @@ function HomePage() {
     <SiteFrame>
       <HomeHero />
 
+      <Section id="range-anxiety" className="anxiety">
+        <div className="anxiety-head">
+          <span className="anxiety-mark" aria-hidden="true">
+            ?
+          </span>
+          <p className="kicker">Mumbai → Goa road trip</p>
+          <h2 className="h2">Range Anxiety? Let’s Put It to the Test.</h2>
+          <p className="lede">
+            Worried about running out of charge on your road trip? See how far you can really go.
+          </p>
+        </div>
+        <video
+          className="anxiety-video"
+          controls
+          playsInline
+          preload="metadata"
+          width={848}
+          height={478}
+          poster="/mumbai-goa-poster.jpg"
+          aria-label="Mumbai to Goa road trip film"
+        >
+          <source src="/mumbai-goa-roadtrip.mp4" type="video/mp4" />
+          Your browser does not support embedded video.
+        </video>
+        <p className="anxiety-note">
+          Illustrative film. Check chargers along your route before a long trip.
+        </p>
+      </Section>
+
       <div id="numbers">
         <StatStrip
           label="BE 6 SPORTEQ in numbers"
