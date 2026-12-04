@@ -105,7 +105,7 @@ function RangePage() {
             </div>
             <div>
               <dt>Home charger</dt>
-              <dd>7.2 kW or 11.2 kW options</dd>
+              <dd>11.2 kW option</dd>
             </div>
           </dl>
         </div>

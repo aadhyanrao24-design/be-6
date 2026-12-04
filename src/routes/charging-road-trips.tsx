@@ -14,7 +14,7 @@ import {
 
 const title = "BE 6 Charging Time & Road Trips | SPORTEQ";
 const description =
-  "BE 6 SPORTEQ charging: 20–80% in about 20 minutes on a DC fast charger, 7.2 or 11.2 kW home chargers, and a simple way to plan an EV road trip.";
+  "BE 6 SPORTEQ charging: 20–80% in about 20 minutes on a DC fast charger, an 11.2 kW home charger option, and a simple way to plan an EV road trip.";
 
 const chargingOptions = [
   {
@@ -23,7 +23,7 @@ const chargingOptions = [
   },
   {
     name: "Charge_iN network",
-    copy: "Mahindra's own network had 50 stations with 180 kW chargers as of September 2026.",
+    copy: "Mahindra's own network had 50 stations and 200 charging points, all 180 kW, as of September 2026.",
   },
   {
     name: "Public chargers in Me4U",
@@ -31,7 +31,7 @@ const chargingOptions = [
   },
   {
     name: "Home charging",
-    copy: "Choose a 7.2 kW or 11.2 kW wall charger for overnight top-ups.",
+    copy: "Add the 11.2 kW wall charger for overnight top-ups.",
   },
 ];
 
@@ -81,7 +81,7 @@ function ChargingPage() {
         stats={[
           { label: "20–80% on DC fast charging", value: "20 min", mark: "**" },
           { label: "Range added in 20 minutes", value: "300 km", mark: "**" },
-          { label: "Home charger options, kW", value: "7.2 / 11.2" },
+          { label: "Home charger option", value: "11.2 kW" },
           { label: "Public points in Me4U", value: "35,000" },
         ]}
       />

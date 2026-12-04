@@ -27,7 +27,7 @@ const faqs = [
   {
     question: "What is the battery warranty?",
     answer:
-      "Mahindra offers a lifetime battery warranty to the first registered private owner. Terms and conditions apply.",
+      "Mahindra offers a lifetime battery warranty to the first registered owner on private registration. If ownership changes, the battery is covered for 10 years or 2,00,000 km from first delivery, whichever is earlier.",
   },
   {
     question: "Is it the best electric SUV for road trips?",

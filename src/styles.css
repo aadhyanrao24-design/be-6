@@ -83,23 +83,23 @@
 :root {
   color-scheme: light;
   --radius: 0.75rem;
-  --background: oklch(0.973 0.002 210);
+  --background: oklch(0.955 0.008 85);
   --foreground: oklch(0.2 0.022 258);
-  --card: oklch(1 0 0);
+  --card: oklch(0.982 0.007 85);
   --card-foreground: oklch(0.2 0.022 258);
-  --popover: oklch(1 0 0);
+  --popover: oklch(0.982 0.007 85);
   --popover-foreground: oklch(0.2 0.022 258);
   --primary: oklch(0.2 0.022 258);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.94 0.003 210);
+  --secondary: oklch(0.935 0.009 85);
   --secondary-foreground: oklch(0.2 0.022 258);
-  --muted: oklch(0.94 0.003 210);
+  --muted: oklch(0.935 0.009 85);
   --muted-foreground: oklch(0.48 0.012 250);
-  --accent: oklch(0.94 0.003 210);
+  --accent: oklch(0.935 0.009 85);
   --accent-foreground: oklch(0.2 0.022 258);
   --destructive: oklch(0.58 0.21 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.88 0.004 230);
+  --border: oklch(0.87 0.01 85);
   --input: oklch(0.82 0.006 230);
   --ring: oklch(0.45 0.02 258);
   --chart-1: oklch(0.49 0.205 25);
@@ -180,8 +180,8 @@ body {
   --bar-h: 4.25rem;
   --section-y: clamp(3.5rem, 7vw, 6rem);
   --ink: oklch(0.2 0.022 258);
-  --white: oklch(1 0 0);
-  --grey: oklch(0.973 0.002 210);
+  --white: oklch(0.982 0.007 85);
+  --grey: oklch(0.955 0.008 85);
   --line: oklch(0.2 0.022 258 / 0.12);
   --line-strong: oklch(0.2 0.022 258 / 0.26);
   --text-muted: oklch(0.47 0.012 250);
@@ -313,7 +313,7 @@ sup {
 }
 
 .btn-light:hover {
-  background: oklch(0.92 0.003 210);
+  background: oklch(0.93 0.009 85);
 }
 
 .btn-ghost {
@@ -654,7 +654,7 @@ sup {
   gap: 0.5rem;
   padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
-  background: oklch(1 0 0 / 0.96);
+  background: oklch(0.982 0.007 85 / 0.96);
   backdrop-filter: blur(12px);
 }
 
