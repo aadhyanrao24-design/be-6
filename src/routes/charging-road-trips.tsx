@@ -94,6 +94,23 @@ function ChargingPage() {
 
       <SectionRail page="/charging-road-trips" />
 
+      <Section id="trip-planner" bare>
+        <TripPlanner />
+      </Section>
+
+      <Section id="trip-plan">
+        <SectionHead
+          kicker="Before you go"
+          title="Plan your trip"
+          action={<TextLink to="/faq">Charging FAQs</TextLink>}
+        />
+        <dl className="compare-rows">
+          <div className="compare-row"><dt>01 · Map your route</dt><dd>Check total distance, terrain and expected conditions.</dd></div>
+          <div className="compare-row"><dt>02 · Mark charging stops</dt><dd>Confirm live availability and connector compatibility.</dd></div>
+          <div className="compare-row"><dt>03 · Keep a range margin</dt><dd>Leave a buffer for speed, weather, traffic and detours.</dd></div>
+        </dl>
+      </Section>
+
       <StatStrip
         label="BE 6 charging in numbers"
         stats={[
@@ -122,22 +139,8 @@ function ChargingPage() {
         </div>
       </Section>
 
-      <Section id="trip-plan">
-        <SectionHead
-          kicker="Before you go"
-          title="Plan your trip"
-          action={<TextLink to="/faq">Charging FAQs</TextLink>}
-        />
-        <dl className="compare-rows">
-          <div className="compare-row"><dt>01 · Map your route</dt><dd>Check total distance, terrain and expected conditions.</dd></div>
-          <div className="compare-row"><dt>02 · Mark charging stops</dt><dd>Confirm live availability and connector compatibility.</dd></div>
-          <div className="compare-row"><dt>03 · Keep a range margin</dt><dd>Leave a buffer for speed, weather, traffic and detours.</dd></div>
-        </dl>
-      </Section>
 
-      <Section id="trip-planner" bare>
-        <TripPlanner />
-      </Section>
+
 
       <HighlightCarousel
         id="road-trip"
