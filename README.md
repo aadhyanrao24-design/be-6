@@ -47,9 +47,8 @@ See the [Sources page](https://sporteq.lovable.app/sources) for the references u
 - **Brief:** Schbang × Atlas
 - **First published:** 28 November 2026
 - **Last reviewed on the website:** 4 December 2026
-- **Project contact:** sporteq.project@atlasuniversity.edu.in
 
-For corrections or questions about the student project, use the project contact above. For official product information, contact Mahindra or an authorised dealer.
+For corrections, identify the relevant page and passage and include the original supporting source. Use the project team's established Atlas SkillTech University communication channel; this repository does not publish a dedicated project inbox. For official product information, contact Mahindra or an authorised dealer.
 
 ## Run locally
 
