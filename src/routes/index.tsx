@@ -35,6 +35,14 @@ function HomePage() {
   return (
     <SiteFrame>
       <section className="home-hero">
+        <img
+          className="home-hero-image"
+          src="/be6-banner.jpg"
+          width={1920}
+          height={960}
+          alt="A red and a graphite grey Mahindra BE 6 SPORTEQ electric SUV in a dark studio"
+          fetchPriority="high"
+        />
         <div className="home-hero-copy">
           <p className="eyebrow">Mahindra · Electric SUV</p>
           <h1 className="display-title">BE 6 SPORTEQ: Go Further on Every Road Trip</h1>
@@ -49,16 +57,6 @@ function HomePage() {
             </a>
           </div>
           <p className="hero-signature">Rise. Go further.</p>
-        </div>
-        <div className="home-hero-art">
-          <img
-            className="hero-photo"
-            src="/be6-hero.png"
-            width={1376}
-            height={768}
-            alt="Red Mahindra BE 6 SPORTEQ electric SUV beside a bar chart comparing a 459 km tested highway range for the BE 6 against 378 km for the Creta Electric and 358 km for the Curvv EV"
-            fetchPriority="high"
-          />
         </div>
       </section>
 

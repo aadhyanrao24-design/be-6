@@ -372,39 +372,60 @@ body {
   line-height: 1.75;
 }
 
+/* Home banner: the photo fills the hero and the copy sits on its dark left side. */
 .home-hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  width: min(100% - 2.5rem, 76rem);
-  margin-inline: auto;
-  padding-block: clamp(2rem, 5vw, 4rem);
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  min-height: clamp(34rem, 50vw, 52rem);
+  overflow: hidden;
   align-items: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.home-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+}
+
+/* Dark scrim keeps the copy readable and fades into the car on the right. */
+.home-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      to right,
+      var(--background) 0%,
+      var(--background) 42%,
+      color-mix(in oklab, var(--background) 70%, transparent) 50%,
+      color-mix(in oklab, var(--background) 25%, transparent) 60%,
+      transparent 72%
+    ),
+    linear-gradient(to top, var(--background) 0%, transparent 16%);
+  content: "";
+  pointer-events: none;
 }
 
 .home-hero-copy {
-  min-width: 0;
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
 .home-hero-copy .display-title {
-  max-width: 12ch;
-  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 4.6vw, 3.6rem);
 }
 
 .home-hero-copy .lead-copy {
-  max-width: 30rem;
-}
-
-.home-hero-art {
-  min-width: 0;
-}
-
-.hero-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  max-width: 28rem;
 }
 
 .show-more {
@@ -1071,8 +1092,36 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* Tablet and phone: photo on top fading into the page, copy underneath. */
   .home-hero {
-    grid-template-columns: 1fr;
+    display: block;
+    min-height: 0;
+  }
+
+  .home-hero::before {
+    display: none;
+  }
+
+  .home-hero-image {
+    position: relative;
+    z-index: auto;
+    height: auto;
+    aspect-ratio: 8 / 7;
+    max-height: 34rem;
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 74%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 28%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 74%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 28%);
+    mask-composite: intersect;
+  }
+
+  .home-hero-copy {
+    position: relative;
+    margin-top: -0.5rem;
+    padding-block: 0 2.5rem;
   }
 
   .home-hero-copy .display-title {
@@ -1095,17 +1144,12 @@ body {
   .page-intro,
   .page-bar-inner,
   .help-inner,
-  .home-hero {
+  .home-hero-copy {
     width: min(100% - 2rem, 76rem);
   }
 
   .header-inner {
     min-height: 4.25rem;
-  }
-
-  .home-hero {
-    padding-block: 1.5rem 2rem;
-    gap: 1.5rem;
   }
 
   .home-hero-copy .display-title {
