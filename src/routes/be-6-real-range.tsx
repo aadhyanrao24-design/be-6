@@ -1,27 +1,29 @@
-import { ArrowRight } from "lucide-react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  ActionLink,
-  ImagePlaceholder,
-  PageIntro,
-  PageSection,
+  batteries,
+  BookButton,
+  CtaBand,
+  FeatureList,
+  PageHero,
+  Section,
+  SectionHead,
   SiteFrame,
+  TextLink,
 } from "@/components/marketing-site";
+
+const title = "BE 6 SPORTEQ Range | 59, 70 & 79 kWh Compared";
+const description =
+  "Compare BE 6 SPORTEQ range for the 59, 70 and 79 kWh batteries: MIDC claimed range up to 708 km and real-world range up to 500+ km.";
 
 export const Route = createFileRoute("/be-6-real-range")({
   head: () => ({
     meta: [
-      { title: "BE 6 Real Range | 59, 70 & 79 kWh" },
-      {
-        name: "description",
-        content: "Compare BE 6 real range figures for 59, 70 and 79 kWh battery sizes, with Mahindra's city-test conditions explained.",
-      },
-      { property: "og:title", content: "BE 6 Real Range | 59, 70 & 79 kWh" },
-      {
-        property: "og:description",
-        content: "Compare BE 6 real range figures for 59, 70 and 79 kWh battery sizes, with Mahindra's city-test conditions explained.",
-      },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:image", content: "/be6-still-highway.jpg" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -29,70 +31,101 @@ export const Route = createFileRoute("/be-6-real-range")({
   component: RangePage,
 });
 
-const ranges = [
-  { battery: "59 kWh", range: "400+ km" },
-  { battery: "70 kWh", range: "450+ km" },
-  { battery: "79 kWh", range: "500+ km" },
-];
-
 function RangePage() {
   return (
-    <SiteFrame>
-      <PageIntro
-        eyebrow="Know the journey"
-        title="BE 6 Real-World Range"
-        description="Three battery sizes, three stated city-test range figures. The right comparison starts with the conditions behind them."
+    <SiteFrame overlayHeader>
+      <PageHero
+        image="/be6-still-highway.jpg"
+        alt="BE 6 driving on an open highway through green hills"
+        title="BE 6 SPORTEQ range"
+        copy="Three battery packs, two ways to read range: the certified claim, and what Mahindra measured in city driving."
+        position="60% 50%"
       />
 
-      <PageSection className="pt-0">
-        <div className="range-cards" aria-label="BE 6 battery sizes and stated real-world range">
-          {ranges.map((item, index) => (
+      <Section>
+        <SectionHead
+          title="Compare the batteries"
+          copy="Claimed range comes from the MIDC test cycle. Real-world range comes from Mahindra's own city tests."
+        />
+        <div className="compare">
+          {batteries.map((battery) => (
             <article
-              className={`range-card${index === 2 ? " range-card--featured" : ""}`}
-              key={item.battery}
+              key={battery.id}
+              className={`compare-col${battery.id === "79" ? " compare-col--top" : ""}`}
             >
-              <p className="range-card-kicker">{item.battery} battery size</p>
-              <p className="range-card-value">{item.range}</p>
-              <p className="range-card-unit">Stated real-world range*</p>
+              <h3 className="compare-battery">{battery.label} battery</h3>
+              <dl className="compare-rows">
+                <div className="compare-row">
+                  <dt>Claimed, MIDC</dt>
+                  <dd>
+                    {battery.midc} km<sup>†</sup>
+                  </dd>
+                </div>
+                <div className="compare-row">
+                  <dt>Real-world</dt>
+                  <dd>
+                    {battery.realWorld} km<sup>*</sup>
+                  </dd>
+                </div>
+              </dl>
             </article>
           ))}
         </div>
-        <p className="range-note">
-          *These figures are from Mahindra internal tests in city driving, moderate temperature,
-          low AC, dry road and optimal drive mode. Highway range can differ. kWh means battery
-          size; your range varies with speed, weather and AC use.
+        <p className="note-box">
+          Real-world figures come from Mahindra internal tests at moderate temperature, city driving
+          with low AC, on a dry road in the optimal drive mode. Expect less at highway speeds, in
+          heat, or with the AC working hard.
         </p>
-      </PageSection>
+      </Section>
 
-      <PageSection className="pt-0">
-        <div className="feature-banner">
-          <ImagePlaceholder
-            label="BE 6 SPORTEQ range banner photo"
-            caption="Image placeholder · Add a BE 6 photo with clear vehicle visibility"
-          />
-          <div className="banner-copy">
-            <p className="eyebrow">Made for more miles</p>
-            <h2 className="section-title">From ₹19.45 Lakh*</h2>
-            <p className="banner-subtitle">Lifetime Battery Warranty**</p>
-            <ActionLink />
-            <p className="banner-footnote">
-              *Ex-showroom. **First registered private owner, terms apply.
+      <Section tone="raised">
+        <div className="price-panel">
+          <div className="split-text">
+            <h2 className="h2">Price</h2>
+            <p className="price-value">₹19.45 Lakh</p>
+            <p className="body-lg">
+              Starting ex-showroom price for the SPORTEQ One, with the battery included.
             </p>
+            <div className="button-row">
+              <BookButton />
+            </div>
           </div>
+          <dl className="price-list">
+            <div>
+              <dt>Variants</dt>
+              <dd>One, Two, Three, Three+, Four, FE, FE Four, Launch Edition</dd>
+            </div>
+            <div>
+              <dt>Battery packs</dt>
+              <dd>59, 70 and 79 kWh, depending on variant</dd>
+            </div>
+            <div>
+              <dt>Battery-as-a-Service</dt>
+              <dd>Offered through finance partners</dd>
+            </div>
+            <div>
+              <dt>Home charger</dt>
+              <dd>7.2 kW or 11.2 kW options</dd>
+            </div>
+          </dl>
         </div>
-      </PageSection>
+      </Section>
 
-      <PageSection className="pt-0">
-        <div className="section-heading-row">
-          <div>
-            <p className="eyebrow">Keep exploring</p>
-            <h2 className="section-title">Range is one part of the route</h2>
-          </div>
-          <Link className="text-link" to="/charging-road-trips">
-            Charging & road trips <ArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-      </PageSection>
+      <Section>
+        <SectionHead
+          title="What you get"
+          copy="The highlights Mahindra lists for the SPORTEQ."
+          action={<TextLink to="/charging-road-trips">Charging &amp; road trips</TextLink>}
+        />
+        <FeatureList />
+      </Section>
+
+      <CtaBand
+        image="/be6-still-highway-rear.jpg"
+        alt="Rear view of a BE 6 on a hill road"
+        title="Feel the range for yourself"
+        copy="Take the BE 6 SPORTEQ out on roads you know."
+      />
     </SiteFrame>
   );
 }

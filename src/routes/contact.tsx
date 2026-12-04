@@ -2,8 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PageIntro, PageSection, SiteFrame } from "@/components/marketing-site";
-import { Button } from "@/components/ui/button";
+import { PageHeader, Section, SiteFrame } from "@/components/marketing-site";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -20,12 +19,14 @@ export const Route = createFileRoute("/contact")({
       { title: "Book a BE 6 Test Drive | Mahindra SPORTEQ" },
       {
         name: "description",
-        content: "Choose your city, date and BE 6 battery size interest in this demo test-drive booking form.",
+        content:
+          "Choose your city, date and BE 6 battery size interest in this demo test-drive booking form.",
       },
       { property: "og:title", content: "Book a BE 6 Test Drive | Mahindra SPORTEQ" },
       {
         property: "og:description",
-        content: "Choose your city, date and BE 6 battery size interest in this demo test-drive booking form.",
+        content:
+          "Choose your city, date and BE 6 battery size interest in this demo test-drive booking form.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -52,83 +53,122 @@ function ContactPage() {
 
   return (
     <SiteFrame>
-      <PageIntro
-        eyebrow="Your next drive starts here"
-        title="Book Your BE 6 Test Drive"
-        description="Choose a city, tell us when you would prefer to drive, and explore the BE 6 SPORTEQ for yourself."
+      <PageHeader
+        title="Book a test drive"
+        copy="Choose a city, a date and the battery you are curious about."
       />
 
-      <PageSection className="pt-0">
-        <div className="contact-layout">
+      <Section className="contact-section">
+        <div className="contact">
           <aside className="contact-aside">
-            <p className="eyebrow">Take the wheel</p>
-            <h2 className="section-title">Feel the road. Find your range.</h2>
-            <p className="lead-copy">
-              A test drive is a chance to see how the BE 6 fits your everyday drives and the road
-              trips you have in mind.
-            </p>
+            <img
+              src="/be6-still-packing.jpg"
+              alt="Two people loading bags into the boot of a red BE 6"
+              width={1600}
+              height={780}
+              loading="lazy"
+            />
+            <ul className="contact-points">
+              <li>
+                <strong>Drive your own roads</strong>
+                See how the BE 6 handles your commute and the routes you take on weekends.
+              </li>
+              <li>
+                <strong>Ask about charging</strong>
+                Home charger options and fast charging on the highway.
+              </li>
+              <li>
+                <strong>Compare batteries</strong>
+                59, 70 or 79 kWh, depending on the variant.
+              </li>
+            </ul>
           </aside>
 
           <div className="form-panel">
             <p className="demo-notice" role="note">
-              Demo form. Do not enter real personal details.
+              Demo form for a student project. Please do not enter real personal details.
             </p>
             <form onSubmit={handleSubmit}>
               <div className="form-grid">
                 <div className="form-field form-field--wide">
-                  <Label className="form-label" htmlFor="name">Name</Label>
-                  <Input className="form-control" id="name" name="name" autoComplete="name" placeholder="Your name" required />
+                  <Label className="form-label" htmlFor="name">
+                    Name
+                  </Label>
+                  <Input
+                    className="form-control"
+                    id="name"
+                    name="name"
+                    autoComplete="off"
+                    placeholder="Test name"
+                    required
+                  />
                 </div>
 
                 <div className="form-field">
-                  <Label className="form-label" htmlFor="city">City</Label>
+                  <Label className="form-label" htmlFor="city">
+                    City
+                  </Label>
                   <Select name="city" required value={city} onValueChange={setCity}>
                     <SelectTrigger className="form-control" id="city" aria-label="City">
                       <SelectValue placeholder="Choose a city" />
                     </SelectTrigger>
                     <SelectContent>
                       {cities.map((cityName) => (
-                        <SelectItem value={cityName} key={cityName}>{cityName}</SelectItem>
+                        <SelectItem value={cityName} key={cityName}>
+                          {cityName}
+                        </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="form-field">
-                  <Label className="form-label" htmlFor="preferred-date">Preferred date</Label>
-                  <Input className="form-control" id="preferred-date" name="preferred-date" type="date" required />
+                  <Label className="form-label" htmlFor="preferred-date">
+                    Preferred date
+                  </Label>
+                  <Input
+                    className="form-control"
+                    id="preferred-date"
+                    name="preferred-date"
+                    type="date"
+                    required
+                  />
                 </div>
 
                 <div className="form-field form-field--wide">
-                  <Label className="form-label" htmlFor="variant">Variant interest</Label>
+                  <Label className="form-label" htmlFor="variant">
+                    Battery
+                  </Label>
                   <Select name="variant" required value={variant} onValueChange={setVariant}>
-                    <SelectTrigger className="form-control" id="variant" aria-label="Variant interest">
-                      <SelectValue placeholder="Choose a battery size" />
+                    <SelectTrigger className="form-control" id="variant" aria-label="Battery">
+                      <SelectValue placeholder="Choose a battery" />
                     </SelectTrigger>
                     <SelectContent>
                       {variants.map((variantName) => (
-                        <SelectItem value={variantName} key={variantName}>{variantName}</SelectItem>
+                        <SelectItem value={variantName} key={variantName}>
+                          {variantName}
+                        </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="form-field form-field--wide">
-                  <Button className="cta-button w-full" type="submit">
-                    Book Test Drive <ArrowUpRight aria-hidden="true" />
-                  </Button>
+                  <button className="btn btn-primary form-submit" type="submit">
+                    Book test drive <ArrowUpRight aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </form>
             {submitted ? (
               <p className="form-success" role="status">
                 <CheckCircle2 aria-hidden="true" />
-                Your demo request is complete. No details were stored or sent.
+                Demo request complete. Nothing was stored or sent.
               </p>
             ) : null}
           </div>
         </div>
-      </PageSection>
+      </Section>
     </SiteFrame>
   );
 }

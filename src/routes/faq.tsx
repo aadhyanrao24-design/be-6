@@ -1,7 +1,6 @@
-import { ArrowRight } from "lucide-react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
-import { ActionLink, PageIntro, PageSection, SiteFrame } from "@/components/marketing-site";
+import { CtaBand, PageHeader, Section, SiteFrame } from "@/components/marketing-site";
 import {
   Accordion,
   AccordionContent,
@@ -43,12 +42,14 @@ export const Route = createFileRoute("/faq")({
       { title: "BE 6 FAQ | Range, Charging & Warranty" },
       {
         name: "description",
-        content: "Find clear answers about BE 6 real range, charging time, cost per km, battery warranty and road trips.",
+        content:
+          "Find clear answers about BE 6 real range, charging time, cost per km, battery warranty and road trips.",
       },
       { property: "og:title", content: "BE 6 FAQ | Range, Charging & Warranty" },
       {
         property: "og:description",
-        content: "Find clear answers about BE 6 real range, charging time, cost per km, battery warranty and road trips.",
+        content:
+          "Find clear answers about BE 6 real range, charging time, cost per km, battery warranty and road trips.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -77,13 +78,12 @@ export const Route = createFileRoute("/faq")({
 function FAQPage() {
   return (
     <SiteFrame>
-      <PageIntro
-        eyebrow="Clear answers, confident plans"
-        title="Your BE 6 Questions, Answered"
-        description="The details you need to think about range, charging and your next road trip."
+      <PageHeader
+        title="BE 6 questions, answered"
+        copy="Short answers on range, charging, running cost and the battery warranty."
       />
 
-      <PageSection className="pt-0">
+      <Section className="faq-section">
         <Accordion className="faq-list" type="single" collapsible defaultValue="faq-0">
           {faqs.map((faq, index) => (
             <AccordionItem className="faq-item" value={`faq-${index}`} key={faq.question}>
@@ -92,13 +92,14 @@ function FAQPage() {
             </AccordionItem>
           ))}
         </Accordion>
-        <div className="mt-8 flex flex-wrap items-center gap-5">
-          <ActionLink />
-          <Link className="text-link" to="/be-6-real-range">
-            Explore BE 6 real range <ArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-      </PageSection>
+      </Section>
+
+      <CtaBand
+        image="/be6-still-highway.jpg"
+        alt="BE 6 on an open highway"
+        title="Still have a question?"
+        copy="Ask it on a test drive."
+      />
     </SiteFrame>
   );
 }

@@ -1,316 +1,672 @@
-import { useState, type ReactNode } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-  ChevronRight,
-  Image as ImageIcon,
-  Menu,
-  X,
-} from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, Pause, Play, X } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+/* ------------------------------------------------------------------ */
+/* Facts used across pages. Source: mahindraelectricsuv.com           */
+/* ------------------------------------------------------------------ */
+
+export const batteries = [
+  { id: "59", label: "59 kWh", midc: 573, realWorld: "400+" },
+  { id: "70", label: "70 kWh", midc: 651, realWorld: "450+" },
+  { id: "79", label: "79 kWh", midc: 708, realWorld: "500+" },
+] as const;
+
+export const features = [
+  {
+    name: "Coast-to-coast Digital Cockpit",
+    copy: "Three connected displays run across the dashboard.",
+  },
+  {
+    name: "Racing Tan Interiors",
+    copy: "Leatherette upholstery with a Light Beige headliner.",
+  },
+  {
+    name: "TEQ_Talk with Google Gemini",
+    copy: "Ask for things in plain language, like the nearest café.",
+  },
+  {
+    name: "Harman Kardon Audio",
+    copy: "1400 watts through 16 speakers, with Dolby Atmos.",
+  },
+  {
+    name: "Infinity Roof & LightMeUp",
+    copy: "Ambient lighting in 16 million hues.",
+  },
+  {
+    name: "Intelligent Adaptive Suspension",
+    copy: "Adjusts to the road for ride comfort and control.",
+  },
+  {
+    name: "Drift Mode & Custom Drive Mode",
+    copy: "Set your own power, steering and suspension feel.",
+  },
+  {
+    name: "Secure 360 Pro",
+    copy: "360° monitoring, live location tracking and a dashcam.",
+  },
+] as const;
+
 const navigation = [
-  { label: "Home", to: "/" },
   { label: "BE 6 SPORTEQ", to: "/be-6-real-range" },
   { label: "Charging & Trips", to: "/charging-road-trips" },
-  { label: "FAQs", to: "/faq" },
+  { label: "FAQ", to: "/faq" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
-export function SiteFrame({ children }: { children: ReactNode }) {
+/* ------------------------------------------------------------------ */
+/* Frame                                                               */
+/* ------------------------------------------------------------------ */
+
+export function SiteFrame({
+  children,
+  overlayHeader = false,
+}: {
+  children: ReactNode;
+  /** Header sits transparent over a full-bleed image until the page scrolls. */
+  overlayHeader?: boolean;
+}) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   return (
-    <div className="site-frame">
-      <SiteHeader pathname={pathname} />
-      <PageBar pathname={pathname} />
+    <div className={cn("site", !overlayHeader && "site--solid-header")}>
+      <SiteHeader pathname={pathname} overlay={overlayHeader} />
       <main>{children}</main>
-      <HelpStrip />
       <SiteFooter />
-      <div className="mobile-booking-bar">
-        <ActionLink />
-      </div>
+      <MobileActionBar pathname={pathname} />
     </div>
   );
 }
 
-function PageBar({ pathname }: { pathname: string }) {
-  const current = navigation.find((item) => item.to === pathname);
-  const onSubPage = current !== undefined && pathname !== "/";
-
-  return (
-    <div className="page-bar">
-      <div className="page-bar-inner">
-        <nav aria-label="Breadcrumb">
-          <ol className="breadcrumb">
-            <li>
-              {onSubPage ? (
-                <Link to="/">Home</Link>
-              ) : (
-                <span aria-current="page">Home</span>
-              )}
-            </li>
-            {onSubPage ? (
-              <li>
-                <ChevronRight aria-hidden="true" />
-                <span aria-current="page">{current.label}</span>
-              </li>
-            ) : null}
-          </ol>
-        </nav>
-        <Button className="page-bar-cta cta-button" asChild>
-          <Link to="/contact">
-            Book Now <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-function HelpStrip() {
-  return (
-    <section className="help-strip" aria-label="Need help?">
-      <div className="help-inner">
-        <div>
-          <p className="help-title">Need help?</p>
-          <p className="help-copy">
-            Find quick answers on range and charging, or book a demo test drive.
-          </p>
-        </div>
-        <div className="help-links">
-          <Link className="text-link" to="/faq">
-            Read the FAQ <ArrowRight aria-hidden="true" />
-          </Link>
-          <Link className="text-link" to="/contact">
-            Book a test drive <ArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function ShowMore({ id, children }: { id: string; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="show-more">
-      <div id={id} className="show-more-body" hidden={!open}>
-        {children}
-      </div>
-      <button
-        type="button"
-        className="show-more-toggle"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? "Show less" : "Show more"}
-        <ChevronDown aria-hidden="true" data-open={open} />
-      </button>
-    </div>
-  );
-}
-
-function SiteHeader({ pathname }: { pathname: string }) {
+function SiteHeader({ pathname, overlay }: { pathname: string; overlay: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const solid = !overlay || scrolled || menuOpen;
 
   return (
-    <header className="site-header">
-      <div className="header-inner">
-        <Link className="brand-mark" to="/" aria-label="BE 6 SPORTEQ home">
-          <img src="/be6-sporteq-logo.png" width={492} height={146} alt="" />
-        </Link>
-        <nav className="desktop-navigation" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <Link
-              key={item.to}
-              className="navigation-link"
-              to={item.to}
-              aria-current={pathname === item.to ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <Button
-          className="menu-toggle"
-          variant="ghost"
-          size="icon"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-site-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </Button>
-      </div>
+    <>
+      <header className={cn("site-header", solid && "site-header--solid")}>
+        <div className="wrap header-bar">
+          <Link className="brand" to="/" aria-label="BE 6 SPORTEQ home">
+            <img src="/be6-sporteq-wordmark.png" width={335} height={63} alt="" />
+          </Link>
+
+          <nav className="nav-desktop" aria-label="Main navigation">
+            {navigation.map((item) => (
+              <Link
+                key={item.to}
+                className="nav-link"
+                to={item.to}
+                aria-current={pathname === item.to ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <Link className="btn btn-outline header-cta" to="/contact">
+            Book a test drive
+          </Link>
+
+          <button
+            type="button"
+            className="menu-button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+        </div>
+      </header>
       {menuOpen ? (
-        <nav id="mobile-site-navigation" className="mobile-navigation" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <Link
-              key={item.to}
-              className="navigation-link"
-              to={item.to}
-              aria-current={pathname === item.to ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
+        <nav id="mobile-menu" className="nav-mobile" aria-label="Main navigation">
+          <div className="wrap">
+            <Link className="nav-mobile-link" to="/" onClick={() => setMenuOpen(false)}>
+              Home
             </Link>
-          ))}
-          <Button className="mobile-navigation-cta cta-button" asChild>
-            <Link to="/contact" onClick={() => setMenuOpen(false)}>
-              Book Test Drive <ArrowUpRight aria-hidden="true" />
-            </Link>
-          </Button>
+            {navigation.map((item) => (
+              <Link
+                key={item.to}
+                className="nav-mobile-link"
+                to={item.to}
+                aria-current={pathname === item.to ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </nav>
       ) : null}
-    </header>
+    </>
+  );
+}
+
+function MobileActionBar({ pathname }: { pathname: string }) {
+  return (
+    <nav className="action-bar" aria-label="Quick actions">
+      <Link
+        className="action-bar-link"
+        to="/be-6-real-range"
+        aria-current={pathname === "/be-6-real-range" ? "page" : undefined}
+      >
+        Range
+      </Link>
+      <Link
+        className="action-bar-link"
+        to="/charging-road-trips"
+        aria-current={pathname === "/charging-road-trips" ? "page" : undefined}
+      >
+        Charging
+      </Link>
+      <Link className="action-bar-link action-bar-link--primary" to="/contact">
+        Book test drive
+      </Link>
+    </nav>
   );
 }
 
 function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="footer-inner">
-        <div className="footer-columns">
-          <div className="footer-column">
-            <p className="footer-heading">BE 6 SPORTEQ</p>
-            <p className="footer-note">
-              A student project exploring range, charging and road trips for the BE 6.
-            </p>
-          </div>
-          <div className="footer-column">
-            <p className="footer-heading">Explore</p>
-            <ul className="footer-links">
-              <li>
-                <Link to="/">Home</Link>
-              </li>
-              <li>
-                <Link to="/be-6-real-range">BE 6 SPORTEQ</Link>
-              </li>
-              <li>
-                <Link to="/charging-road-trips">Charging &amp; Trips</Link>
-              </li>
-            </ul>
-          </div>
-          <div className="footer-column">
-            <p className="footer-heading">Support</p>
-            <ul className="footer-links">
-              <li>
-                <Link to="/faq">FAQs</Link>
-              </li>
-              <li>
-                <Link to="/contact">Contact</Link>
-              </li>
-              <li>
-                <Link to="/contact">Book Test Drive</Link>
-              </li>
-            </ul>
-          </div>
-          <div className="footer-column">
-            <p className="footer-heading">Disclosures</p>
-            <p className="footer-disclosures">
-              *500+ km applies to 79 kWh, Mahindra internal city-driving tests.
-              <br />
-              **20–80% charging time requires a suitable DC fast charger.
-            </p>
-          </div>
+      <div className="wrap">
+        <div className="footer-top">
+          <Link className="brand brand--footer" to="/" aria-label="BE 6 SPORTEQ home">
+            <img src="/be6-sporteq-wordmark.png" width={335} height={63} alt="" />
+          </Link>
+          <ul className="footer-links">
+            <li>
+              <Link to="/be-6-real-range">BE 6 SPORTEQ</Link>
+            </li>
+            <li>
+              <Link to="/charging-road-trips">Charging &amp; Trips</Link>
+            </li>
+            <li>
+              <Link to="/faq">FAQ</Link>
+            </li>
+            <li>
+              <Link to="/contact">Book a test drive</Link>
+            </li>
+          </ul>
         </div>
-        <div className="footer-legal">
-          <p className="footer-note">Student project. Not an official Mahindra website.</p>
-          <p className="footer-note">Demo content only. No details are stored or sent.</p>
+
+        <div className="footer-notes">
+          <p>
+            † Claimed range, MIDC certified. * Real-world range from Mahindra internal tests:
+            moderate temperature, city drive with low AC, dry road and optimal drive mode. Highway
+            range may differ. ** DC fast charging needs a suitable fast charger; times vary with
+            battery, charger and conditions. Prices are ex-showroom. Colours on screen are
+            indicative.
+          </p>
+          <p>
+            Student project for Atlas SkillTech University. Not an official Mahindra website and not
+            affiliated with Mahindra &amp; Mahindra. Facts are taken from mahindraelectricsuv.com.
+            The test-drive form is a demo and does not store or send anything.
+          </p>
         </div>
       </div>
     </footer>
   );
 }
 
-export function ActionLink({ className }: { className?: string }) {
-  return (
-    <Button className={cn("cta-button", className)} asChild>
-      <Link to="/contact">
-        Book Test Drive <ArrowUpRight aria-hidden="true" />
-      </Link>
-    </Button>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* Building blocks                                                     */
+/* ------------------------------------------------------------------ */
 
-export function ImagePlaceholder({
-  label,
-  caption,
+export function BookButton({
   className,
+  label = "Book a test drive",
 }: {
-  label: string;
-  caption: string;
   className?: string;
+  label?: string;
 }) {
   return (
-    <div className={cn("media-placeholder", className)} role="img" aria-label={`${label} image placeholder`}>
-      <div>
-        <ImageIcon className="media-placeholder-icon" aria-hidden="true" />
-        <p className="media-placeholder-label">Image placeholder</p>
-        <p className="media-placeholder-caption">{caption}</p>
-      </div>
-    </div>
+    <Link className={cn("btn btn-primary", className)} to="/contact">
+      {label} <ArrowUpRight aria-hidden="true" />
+    </Link>
   );
 }
 
-export function PageSection({
+export function TextLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <Link className="text-link" to={to}>
+      {children} <ArrowRight aria-hidden="true" />
+    </Link>
+  );
+}
+
+export function Section({
   children,
   id,
   className,
+  tone = "default",
 }: {
   children: ReactNode;
   id?: string;
   className?: string;
+  tone?: "default" | "raised" | "light";
 }) {
   return (
-    <section id={id} className={cn("page-section", className)}>
-      <div className="section-inner">{children}</div>
+    <section id={id} className={cn("section", tone !== "default" && `section--${tone}`, className)}>
+      <div className="wrap">{children}</div>
     </section>
   );
 }
 
-export function SectionHeading({
-  eyebrow,
+export function SectionHead({
   title,
-  description,
+  copy,
+  action,
+  as: Heading = "h2",
 }: {
-  eyebrow: string;
   title: string;
-  description?: string;
+  copy?: string;
+  action?: ReactNode;
+  as?: "h2" | "h3";
 }) {
   return (
-    <div className="section-heading-row">
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="section-title">{title}</h2>
+    <div className="section-head">
+      <div className="section-head-text">
+        <Heading className="h2">{title}</Heading>
+        {copy ? <p className="body-lg">{copy}</p> : null}
       </div>
-      {description ? <p className="lead-copy">{description}</p> : null}
+      {action ? <div className="section-head-action">{action}</div> : null}
     </div>
   );
 }
 
-export function PageIntro({
-  eyebrow,
+/** Full-bleed image header for inner pages. The site header floats over it. */
+export function PageHero({
+  image,
+  alt,
   title,
-  description,
+  copy,
+  position = "center",
 }: {
-  eyebrow: string;
+  image: string;
+  alt: string;
   title: string;
-  description: string;
+  copy: string;
+  position?: string;
 }) {
   return (
-    <div className="page-intro">
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 className="display-title">{title}</h1>
-      <p className="lead-copy">{description}</p>
+    <section className="page-hero">
+      <img
+        className="page-hero-media"
+        src={image}
+        alt={alt}
+        width={1600}
+        height={900}
+        fetchPriority="high"
+        style={{ objectPosition: position }}
+      />
+      <div className="page-hero-shade" aria-hidden="true" />
+      <div className="wrap page-hero-content">
+        <h1 className="h1">{title}</h1>
+        <p className="body-lg">{copy}</p>
+      </div>
+    </section>
+  );
+}
+
+/** Plain header for pages without a photo. */
+export function PageHeader({ title, copy }: { title: string; copy: string }) {
+  return (
+    <section className="page-header">
+      <div className="wrap">
+        <h1 className="h1">{title}</h1>
+        <p className="body-lg">{copy}</p>
+      </div>
+    </section>
+  );
+}
+
+export function StatStrip({
+  stats,
+  label,
+}: {
+  stats: { value: string; mark?: string; label: string }[];
+  label: string;
+}) {
+  return (
+    <section className="stat-strip" aria-label={label}>
+      <div className="wrap">
+        <dl className="stat-grid">
+          {stats.map((stat) => (
+            <div className="stat" key={stat.label}>
+              <dt className="stat-label">{stat.label}</dt>
+              <dd className="stat-value">
+                {stat.value}
+                {stat.mark ? <sup>{stat.mark}</sup> : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+export function FeatureList({
+  items = features,
+}: {
+  items?: readonly { name: string; copy: string }[];
+}) {
+  return (
+    <ul className="feature-list">
+      {items.map((item) => (
+        <li className="feature-item" key={item.name}>
+          <h3 className="feature-name">{item.name}</h3>
+          <p className="feature-copy">{item.copy}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function CtaBand({
+  image,
+  alt,
+  title,
+  copy,
+}: {
+  image: string;
+  alt: string;
+  title: string;
+  copy: string;
+}) {
+  return (
+    <section className="cta-band">
+      <img
+        className="cta-band-media"
+        src={image}
+        alt={alt}
+        width={1600}
+        height={900}
+        loading="lazy"
+      />
+      <div className="cta-band-shade" aria-hidden="true" />
+      <div className="wrap cta-band-content">
+        <h2 className="h2">{title}</h2>
+        <p className="body-lg">{copy}</p>
+        <div className="button-row">
+          <BookButton />
+          <TextLink to="/faq">Read the FAQ</TextLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Home-page pieces                                                    */
+/* ------------------------------------------------------------------ */
+
+export function HeroVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+  const [src, setSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setPlaying(false);
+      return;
+    }
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    setSrc(small ? "/be6-hero-loop-mobile.mp4" : "/be6-hero-loop.mp4");
+  }, []);
+
+  function toggle() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play();
+      setPlaying(true);
+    } else {
+      video.pause();
+      setPlaying(false);
+    }
+  }
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        className="hero-media"
+        src={src ?? undefined}
+        poster="/be6-still-road.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+      />
+      {src ? (
+        <button
+          type="button"
+          className="hero-toggle"
+          onClick={toggle}
+          aria-label={playing ? "Pause background video" : "Play background video"}
+        >
+          {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+        </button>
+      ) : null}
+    </>
+  );
+}
+
+const tripStops = [
+  {
+    image: "/be6-still-packing.jpg",
+    title: "Load up",
+    copy: "Bags in, and the weekend starts at the kerb.",
+  },
+  {
+    image: "/be6-still-road.jpg",
+    title: "Take the long way",
+    copy: "Ghat roads, highway stretches, whatever the route throws at you.",
+  },
+  {
+    image: "/be6-still-charging-stop.jpg",
+    title: "Plug in",
+    copy: "Up to 300 km of range in about 20 minutes on a DC fast charger.**",
+  },
+  {
+    image: "/be6-still-cafe.jpg",
+    title: "Grab a coffee",
+    copy: "The stop is about as long as a cup of chai.",
+  },
+  {
+    image: "/be6-still-highway.jpg",
+    title: "Keep going",
+    copy: "Back on the road with the next stretch planned.",
+  },
+];
+
+export function RoadTripCarousel() {
+  const trackRef = useRef<HTMLOListElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const update = () => {
+      setAtStart(track.scrollLeft < 8);
+      setAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 8);
+    };
+    update();
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      track.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  function scrollByCard(direction: 1 | -1) {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector("li");
+    const step = card ? card.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
+    track.scrollBy({ left: step * direction, behavior: "smooth" });
+  }
+
+  return (
+    <section className="section trip">
+      <div className="wrap">
+        <SectionHead
+          title="One road trip, five stops"
+          copy="Range and charging matter most once you leave the city. Here is how a day out looks."
+          action={
+            <div className="carousel-controls">
+              <button
+                type="button"
+                className="icon-button"
+                onClick={() => scrollByCard(-1)}
+                disabled={atStart}
+                aria-label="Previous stop"
+              >
+                <ArrowLeft aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="icon-button"
+                onClick={() => scrollByCard(1)}
+                disabled={atEnd}
+                aria-label="Next stop"
+              >
+                <ArrowRight aria-hidden="true" />
+              </button>
+            </div>
+          }
+        />
+      </div>
+      <ol className="trip-track" ref={trackRef} aria-label="Road-trip stops">
+        {tripStops.map((stop, index) => (
+          <li className="trip-card" key={stop.title}>
+            <img src={stop.image} alt="" width={1600} height={900} loading="lazy" />
+            <div className="trip-card-text">
+              <span className="trip-card-index">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="trip-card-title">{stop.title}</h3>
+              <p className="trip-card-copy">{stop.copy}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+export function BatteryPicker() {
+  const [selected, setSelected] = useState<(typeof batteries)[number]["id"]>("79");
+  const battery = batteries.find((item) => item.id === selected) ?? batteries[2];
+  const maxRange = 708;
+
+  return (
+    <div className="picker">
+      <div className="segmented" role="radiogroup" aria-label="Battery pack">
+        {batteries.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="radio"
+            aria-checked={item.id === selected}
+            className="segment"
+            onClick={() => setSelected(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="picker-readout" aria-live="polite">
+        <div className="picker-figure">
+          <p className="picker-label">Claimed range, MIDC</p>
+          <p className="picker-value">
+            {battery.midc} km<sup>†</sup>
+          </p>
+          <div className="range-bar" aria-hidden="true">
+            <span style={{ width: `${(battery.midc / maxRange) * 100}%` }} />
+          </div>
+        </div>
+        <div className="picker-figure">
+          <p className="picker-label">Real-world range</p>
+          <p className="picker-value">
+            {battery.realWorld} km<sup>*</sup>
+          </p>
+          <div className="range-bar range-bar--muted" aria-hidden="true">
+            <span style={{ width: `${(parseInt(battery.realWorld, 10) / maxRange) * 100}%` }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const colours: { name: string; hex: string }[] = [
+  { name: "Tango Red", hex: "#a3161c" },
+  { name: "Ruby Velvet", hex: "#5e1222" },
+  { name: "Firestorm Orange", hex: "#c9501d" },
+  { name: "Desert Myst", hex: "#a99880" },
+  { name: "Deep Forest", hex: "#2e3a31" },
+  { name: "Everest White", hex: "#e9e7e2" },
+  { name: "Stealth Black", hex: "#141518" },
+];
+
+export function ColourPicker() {
+  const [selected, setSelected] = useState(colours[0] ?? { name: "Tango Red", hex: "#a3161c" });
+
+  return (
+    <div className="colours">
+      <div className="colour-preview" style={{ background: selected.hex }} aria-hidden="true">
+        <span className="colour-preview-sheen" />
+      </div>
+      <div className="colour-side">
+        <p className="picker-label">Selected</p>
+        <p className="colour-name" aria-live="polite">
+          {selected.name}
+        </p>
+        <div className="swatches" role="radiogroup" aria-label="Exterior colour">
+          {colours.map((colour) => (
+            <button
+              key={colour.name}
+              type="button"
+              role="radio"
+              aria-checked={colour.name === selected.name}
+              aria-label={colour.name}
+              title={colour.name}
+              className="swatch"
+              style={{ background: colour.hex }}
+              onClick={() => setSelected(colour)}
+            />
+          ))}
+        </div>
+        <p className="fine-print">
+          Colour choice depends on the variant. Shades on screen are indicative.
+        </p>
+      </div>
     </div>
   );
 }
