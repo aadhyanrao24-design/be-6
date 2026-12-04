@@ -1734,7 +1734,7 @@ main > div + .section > .wrap {
 .page-hero-shade {
   background:
     linear-gradient(to top, var(--bg) 0%, oklch(0.15 0.002 30 / 0.55) 28%, oklch(0 0 0 / 0) 60%),
-    radial-gradient(ellipse at 15% 100%, oklch(0.32 0.11 10 / 0.45), oklch(0 0 0 / 0) 55%);
+    radial-gradient(ellipse at 15% 100%, oklch(0.2 0.06 10 / 0.35), oklch(0 0 0 / 0) 50%);
 }
 
 .cta-section {
@@ -1757,7 +1757,7 @@ main > div + .section > .wrap {
 
 .hero-backword {
   top: 3%;
-  -webkit-text-stroke: 1px oklch(1 0 0 / 0.16);
+  -webkit-text-stroke: 1px oklch(0.3 0.08 22 / 0.75);
   -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 80%);
   mask-image: linear-gradient(to bottom, #000 35%, transparent 80%);
 }
