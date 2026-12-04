@@ -34,7 +34,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 
 import mahindraEmblem from "@/assets/mahindra-emblem.png.asset.json";
 import { cn } from "@/lib/utils";
-import { AUTHOR_NAME, CONTACT_EMAIL, SOURCE_URL, UPDATED, UPDATED_LABEL } from "@/lib/seo";
+import { AUTHOR_NAME, SOURCE_URL, UPDATED, UPDATED_LABEL } from "@/lib/seo";
 
 /* ------------------------------------------------------------------ */
 /* Official photos, served and resized by Mahindra's own image server. */
@@ -418,8 +418,7 @@ function SiteFooter() {
               </p>
               <p className="footer-byline">
                 Researched and written by {AUTHOR_NAME}. Last reviewed{" "}
-                <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. Questions about the project:{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                <time dateTime={UPDATED}>{UPDATED_LABEL}</time>.
               </p>
             </div>
           </details>
@@ -465,34 +464,12 @@ export function PageMeta() {
           credentials, the first-hand checking and the sources. The longer
           explanation folds away under it so a phone is not swamped. */}
       <p className="page-meta-line">
-        The BBA Marketing student team at Atlas SkillTech University, Mumbai, prepared this
-        independent Mahindra BE 6 SPORTEQ buyer guide for the Schbang × Atlas brief. By{" "}
-        {AUTHOR_NAME}. Published <time dateTime="2026-11-28">28 November 2026</time> and reviewed{" "}
-        <time dateTime={UPDATED}>{UPDATED_LABEL}</time>, it compares three battery packs: 59 kWh
-        with 557 km claimed MIDC range, 70 kWh with 651 km and 79 kWh with 683 km. Autocar India
-        recorded about 449 km in its 79 kWh road test (439 km city; 459 km highway), so the guide
-        labels the 683 km figure as a manufacturer claim and 449 km as a test result. It also
-        calculates Bengaluru energy costs using stated assumptions: about ₹1.6/km at home, ₹3.9/km
-        on public DC charging and ₹7.4/km for the petrol comparison. These are estimates, not
-        guaranteed costs. The guide explains the battery warranty for first and later owners and
-        links readers to the original sources. It is a student project, not a Mahindra publication;
-        confirm live charger status, vehicle specifications and warranty eligibility with the
-        relevant official source before making a purchase or journey.
+        Independent BE 6 SPORTEQ buyer guide by the BBA Marketing student team at Atlas SkillTech University for the Schbang × Atlas brief. Published <time dateTime="2026-11-28">28 November 2026</time>; reviewed <time dateTime={UPDATED}>{UPDATED_LABEL}</time>. Manufacturer claims, Autocar India road-test results and estimated running costs are labelled separately and linked to their sources. This is a student project, not a Mahindra publication. Verify current specifications, prices, charger availability and warranty eligibility with official sources.
       </p>
       <details className="page-meta-more">
         <summary>How we checked this page</summary>
         <p>
-          We are a BBA Marketing student team at Atlas SkillTech University, Mumbai, and prepared
-          this guide for the Schbang &times; Atlas brief. Mahindra&rsquo;s official BE 6 SPORTEQ
-          material is the source for battery capacities, claimed MIDC ranges, prices, warranty
-          statements and Charge_iN charging information. Autocar India&rsquo;s independent road
-          test is the source for the 79 kWh car&rsquo;s reported 449 km combined result, including
-          439 km in city driving and 459 km on the highway. The Bengaluru running-cost examples
-          use the stated BESCOM electricity rate assumptions and November 2026 petrol price; they
-          are estimates, not guaranteed bills. We label claimed figures, test results and our own
-          calculations separately. See <Link to="/sources">the source list</Link> for the material
-          behind each topic. Corrections welcome:{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          This guide was prepared by a BBA Marketing student team at Atlas SkillTech University for the Schbang × Atlas brief. Mahindra is the source for specifications, claimed MIDC ranges, prices and warranty statements. Autocar India supplies the cited 79 kWh road-test result. Running costs are estimates based on stated assumptions. See <Link to="/sources">the source list</Link> for references. Corrections should identify the page and passage and include a supporting source.
         </p>
       </details>
     </div>
