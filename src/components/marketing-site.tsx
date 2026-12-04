@@ -34,9 +34,7 @@ export const photos = {
 export type PhotoKey = keyof typeof photos;
 
 export function photoUrl(key: PhotoKey, width = 1600) {
-  const path = photos[key];
-  const format = path.endsWith(".png") ? "&sfrm=jpg" : "";
-  return `${IMAGE_BASE}${path}?sw=${width}&q=80${format}`;
+  return `${IMAGE_BASE}${photos[key]}?sw=${width}&q=80`;
 }
 
 export function Photo({
