@@ -3907,3 +3907,109 @@ main > div + .section > .wrap {
     display: contents;
   }
 }
+
+
+/* Final mobile header behaviour: the brand and hamburger form one compact,
+   continuously pinned header. The page-section disclosure is the next row
+   in that same pinned stack, never a detached floating control. */
+@media (max-width: 719px) {
+  .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 300 !important;
+    display: block;
+    height: 3.9rem;
+    overflow: visible;
+    background: #0d0b0b !important;
+    border-bottom: 0;
+  }
+
+  .site-header .header-top {
+    position: relative !important;
+    display: flex;
+    height: 3.9rem !important;
+    min-height: 3.9rem;
+    align-items: center;
+    padding: 0 4.1rem 0 1rem !important;
+    background: #0d0b0b !important;
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: none;
+  }
+
+  .site-header .header-top .brand {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    justify-content: center;
+  }
+
+  .site-header .header-top .brand-emblem {
+    left: 0;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .site-header .header-top .wordmark {
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+  }
+
+  .site-header .mobile-menu-toggle {
+    position: absolute !important;
+    top: 50% !important;
+    right: 0.85rem !important;
+    z-index: 320 !important;
+    width: 2.45rem;
+    height: 2.45rem;
+    translate: 0 -50%;
+    border-radius: 0.55rem;
+    background: #171414;
+  }
+
+  .site-header .mobile-menu-backdrop {
+    position: fixed;
+    inset: 3.9rem 0 0;
+    z-index: 280;
+  }
+
+  .site-header .header-nav {
+    top: 4.35rem;
+    z-index: 310;
+  }
+
+  .section-rail {
+    position: sticky !important;
+    top: 3.9rem !important;
+    z-index: 290 !important;
+    display: block;
+    width: 100%;
+    margin: 0;
+    overflow: visible !important;
+    background: #0d0b0b !important;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+  }
+
+  .section-rail-mobile-menu {
+    display: block;
+    width: 100%;
+    margin: 0;
+    background: #0d0b0b;
+  }
+
+  .section-rail-mobile-menu > summary {
+    min-height: 2.35rem !important;
+    height: 2.35rem;
+    padding: 0.45rem 1rem !important;
+    background: #0d0b0b;
+    font-size: 0.62rem;
+  }
+
+  .section-rail-mobile-menu > ul {
+    top: 100%;
+    right: 0.75rem;
+    left: 0.75rem;
+    z-index: 330;
+  }
+}
