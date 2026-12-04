@@ -42,7 +42,7 @@ function RangePage() {
         position="60% 50%"
       />
 
-      <Section tone="white">
+      <Section id="compare" tone="white">
         <SectionHead
           title="Compare the batteries"
           copy="Claimed range comes from the MIDC test cycle. Real-world range comes from Mahindra's own city tests."
@@ -78,7 +78,7 @@ function RangePage() {
         </p>
       </Section>
 
-      <Section>
+      <Section id="price">
         <div className="price-panel">
           <div className="split-text">
             <h2 className="h2">Price</h2>
@@ -111,7 +111,7 @@ function RangePage() {
         </div>
       </Section>
 
-      <Section tone="white">
+      <Section id="features" tone="white">
         <SectionHead
           title="What you get"
           copy="The highlights Mahindra lists for the SPORTEQ."

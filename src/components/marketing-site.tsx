@@ -37,15 +37,34 @@ export const features = [
   { name: "Secure 360 Pro", copy: "360° monitoring, live location tracking and a dashcam." },
 ] as const;
 
-/** The five pages. All five sit in one row under the logo, in a header that
- * stays at the top of the screen on every device. */
-const pages = [
+type SubLink = { label: string; hash: string };
+type Page = { label: string; to: string; sections?: SubLink[] };
+
+/** The five pages, always visible in one row under the logo. Product and Guide
+ * also open a short dropdown of shortcuts to sections on that page. */
+const pages: Page[] = [
   { label: "Home", to: "/" },
   { label: "Contact Us", to: "/contact" },
-  { label: "Product", to: "/be-6-real-range" },
-  { label: "Guide", to: "/charging-road-trips" },
+  {
+    label: "Product",
+    to: "/be-6-real-range",
+    sections: [
+      { label: "Compare batteries", hash: "compare" },
+      { label: "Price and variants", hash: "price" },
+      { label: "What you get", hash: "features" },
+    ],
+  },
+  {
+    label: "Guide",
+    to: "/charging-road-trips",
+    sections: [
+      { label: "Ways to charge", hash: "ways-to-charge" },
+      { label: "Plan your trip", hash: "trip-plan" },
+      { label: "Road-trip stops", hash: "road-trip" },
+    ],
+  },
   { label: "FAQ", to: "/faq" },
-] as const;
+];
 
 /* ------------------------------------------------------------------ */
 /* Frame                                                               */
@@ -72,6 +91,26 @@ function Wordmark() {
 }
 
 function SiteHeader({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: Event) => {
+      if (event instanceof KeyboardEvent && event.key !== "Escape") return;
+      if (event instanceof MouseEvent && navRef.current?.contains(event.target as Node)) return;
+      setOpen(null);
+    };
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [open]);
+
+  useEffect(() => setOpen(null), [pathname]);
+
   return (
     <header className="site-header">
       <div className="header-top">
@@ -79,17 +118,56 @@ function SiteHeader({ pathname }: { pathname: string }) {
           <Wordmark />
         </Link>
       </div>
-      <nav className="header-nav" aria-label="Main navigation">
-        {pages.map((page) => (
-          <Link
-            key={page.to}
-            className="nav-link"
-            to={page.to}
-            aria-current={pathname === page.to ? "page" : undefined}
-          >
-            {page.label}
-          </Link>
-        ))}
+      <nav className="header-nav" aria-label="Main navigation" ref={navRef}>
+        {pages.map((page) => {
+          const current = pathname === page.to ? "page" : undefined;
+          if (!page.sections) {
+            return (
+              <Link key={page.to} className="nav-link" to={page.to} aria-current={current}>
+                {page.label}
+              </Link>
+            );
+          }
+          const isOpen = open === page.to;
+          const menuId = `menu-${page.label.toLowerCase()}`;
+          return (
+            <div key={page.to} className="nav-item" data-open={isOpen}>
+              <Link
+                className="nav-link nav-link--parent"
+                to={page.to}
+                aria-current={current}
+                aria-haspopup="true"
+                aria-expanded={isOpen}
+                aria-controls={menuId}
+                onClick={(event) => {
+                  // On touch screens the first tap opens the list; the list has an
+                  // Overview link for the page itself.
+                  if (window.matchMedia("(hover: none)").matches && !isOpen) {
+                    event.preventDefault();
+                    setOpen(page.to);
+                  }
+                }}
+              >
+                {page.label}
+                <ChevronDown className="nav-caret" aria-hidden="true" />
+              </Link>
+              <ul id={menuId} className="nav-menu">
+                <li>
+                  <Link to={page.to} onClick={() => setOpen(null)}>
+                    Overview
+                  </Link>
+                </li>
+                {page.sections.map((section) => (
+                  <li key={section.hash}>
+                    <Link to={page.to} hash={section.hash} onClick={() => setOpen(null)}>
+                      {section.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </nav>
     </header>
   );
@@ -530,7 +608,7 @@ export function RoadTripCarousel() {
   }
 
   return (
-    <section className="section section--white trip">
+    <section id="road-trip" className="section section--white trip">
       <div className="wrap">
         <SectionHead
           title="One road trip, five stops"

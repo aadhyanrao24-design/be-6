@@ -86,7 +86,7 @@ function ChargingPage() {
         ]}
       />
 
-      <Section tone="white">
+      <Section id="ways-to-charge" tone="white">
         <div className="split">
           <div className="split-media">
             <img
