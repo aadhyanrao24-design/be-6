@@ -104,10 +104,10 @@ function ChargingPage() {
           title="Plan your trip"
           action={<TextLink to="/faq">Charging FAQs</TextLink>}
         />
-        <dl className="compare-rows">
-          <div className="compare-row"><dt>01 · Map your route</dt><dd>Check total distance, terrain and expected conditions.</dd></div>
-          <div className="compare-row"><dt>02 · Mark charging stops</dt><dd>Confirm live availability and connector compatibility.</dd></div>
-          <div className="compare-row"><dt>03 · Keep a range margin</dt><dd>Leave a buffer for speed, weather, traffic and detours.</dd></div>
+        <dl className="compare-rows trip-checks">
+          <div className="compare-row"><dt><span className="trip-check-number">01</span><span>Map your route</span></dt><dd>Check total distance, terrain and expected conditions.</dd></div>
+          <div className="compare-row"><dt><span className="trip-check-number">02</span><span>Mark charging stops</span></dt><dd>Confirm live availability and connector compatibility.</dd></div>
+          <div className="compare-row"><dt><span className="trip-check-number">03</span><span>Keep a range margin</span></dt><dd>Leave a buffer for speed, weather, traffic and detours.</dd></div>
         </dl>
       </Section>
 
