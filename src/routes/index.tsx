@@ -99,23 +99,6 @@ function HomePage() {
         <ActionLink />
       </PageSection>
 
-      <section className="stats-strip" aria-label="BE 6 SPORTEQ key figures">
-        <div className="section-inner stats-grid">
-          <div className="stat-item">
-            <p className="stat-value">500+ km*</p>
-            <p className="stat-label">Real-world range on the 79 kWh version</p>
-          </div>
-          <div className="stat-item">
-            <p className="stat-value">20–80%</p>
-            <p className="stat-label">In about 20 minutes on DC fast charging**</p>
-          </div>
-          <div className="stat-item">
-            <p className="stat-value">₹19.45 Lakh</p>
-            <p className="stat-label">Starting price, ex-showroom</p>
-          </div>
-        </div>
-      </section>
-
       <PageSection>
         <SectionHeading eyebrow="BE 6 SPORTEQ" title="Range &amp; Fast Charging" />
         <img
@@ -138,18 +121,6 @@ function HomePage() {
             <div className="spec-box">
               <p className="spec-value">₹19.45 Lakh</p>
               <p className="spec-label">Starting price, ex-showroom</p>
-            </div>
-            <div className="spec-box">
-              <p className="spec-value">{"\n"}</p>
-              <p className="spec-label">{"\n"}</p>
-            </div>
-            <div className="spec-box">
-              <p className="spec-value">{"\n"}</p>
-              <p className="spec-label">{"\n"}</p>
-            </div>
-            <div className="spec-box">
-              <p className="spec-value">{"\n"}</p>
-              <p className="spec-label">{"\n"}</p>
             </div>
         </div>
         <p className="footnote mt-5">
