@@ -3589,3 +3589,40 @@ main > div + .section > .wrap {
     margin-top: 0.75rem;
   }
 }
+
+
+/* Give every mobile section and navigation rail a clear breathing margin. */
+@media (max-width: 599px) {
+  :root {
+    --gutter: clamp(1.25rem, 5.5vw, 1.55rem);
+    --panel-pad: 1rem;
+  }
+
+  .section > .wrap,
+  .site-footer > .wrap,
+  .page-meta {
+    width: calc(100% - (var(--gutter) * 2));
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  .section-rail ul {
+    width: 100%;
+    padding-inline: var(--gutter);
+    margin-inline: 0;
+    box-sizing: border-box;
+  }
+
+  .section-rail {
+    overflow: hidden;
+  }
+
+  .site-header .header-top,
+  .site-header .header-nav {
+    padding-inline: var(--gutter);
+  }
+
+  .section .panel {
+    border-radius: 1.1rem;
+  }
+}
