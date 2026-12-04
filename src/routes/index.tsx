@@ -6,6 +6,7 @@ import {
   ImagePlaceholder,
   PageSection,
   SectionHeading,
+  ShowMore,
   SiteFrame,
 } from "@/components/marketing-site";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,13 @@ function HomePage() {
   return (
     <SiteFrame>
       <section className="home-hero">
+        <div className="home-hero-art">
+          <ImagePlaceholder
+            className="hero-photo-placeholder"
+            label="BE 6 SPORTEQ hero photo"
+            caption="Image placeholder · Replace with a wide BE 6 road-trip photo"
+          />
+        </div>
         <div className="home-hero-copy">
           <p className="eyebrow">Mahindra · Electric SUV</p>
           <h1 className="display-title">BE 6 SPORTEQ: Go Further on Every Road Trip</h1>
@@ -49,14 +57,21 @@ function HomePage() {
           </div>
           <p className="hero-signature">Rise. Go further.</p>
         </div>
-        <div className="home-hero-art">
-          <ImagePlaceholder
-            className="hero-photo-placeholder"
-            label="BE 6 SPORTEQ hero photo"
-            caption="Image placeholder · Replace with a wide BE 6 road-trip photo"
-          />
-        </div>
       </section>
+
+      <div className="section-inner">
+        <ShowMore id="hero-more">
+          <p>
+            The BE 6 SPORTEQ is shown here with a stated 500+ km real-world range on the 79 kWh
+            version*, DC fast charging from 20–80% in about 20 minutes**, and a starting price of
+            ₹19.45 Lakh, ex-showroom.
+          </p>
+          <p>
+            Range figures come from Mahindra&apos;s internal city-driving tests, so highway range
+            may differ. Use the range and charging pages to plan your own journey.
+          </p>
+        </ShowMore>
+      </div>
 
       <PageSection id="take-the-road-trip" className="pt-10">
         <SectionHeading

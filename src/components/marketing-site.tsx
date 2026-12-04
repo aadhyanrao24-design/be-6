@@ -1,5 +1,13 @@
 import { useState, type ReactNode } from "react";
-import { ArrowUpRight, Image as ImageIcon, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  ChevronRight,
+  Image as ImageIcon,
+  Menu,
+  X,
+} from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
@@ -19,11 +27,92 @@ export function SiteFrame({ children }: { children: ReactNode }) {
   return (
     <div className="site-frame">
       <SiteHeader pathname={pathname} />
+      <PageBar pathname={pathname} />
       <main>{children}</main>
+      <HelpStrip />
       <SiteFooter />
       <div className="mobile-booking-bar">
         <ActionLink />
       </div>
+    </div>
+  );
+}
+
+function PageBar({ pathname }: { pathname: string }) {
+  const current = navigation.find((item) => item.to === pathname);
+  const onSubPage = current !== undefined && pathname !== "/";
+
+  return (
+    <div className="page-bar">
+      <div className="page-bar-inner">
+        <nav aria-label="Breadcrumb">
+          <ol className="breadcrumb">
+            <li>
+              {onSubPage ? (
+                <Link to="/">Home</Link>
+              ) : (
+                <span aria-current="page">Home</span>
+              )}
+            </li>
+            {onSubPage ? (
+              <li>
+                <ChevronRight aria-hidden="true" />
+                <span aria-current="page">{current.label}</span>
+              </li>
+            ) : null}
+          </ol>
+        </nav>
+        <Button className="page-bar-cta cta-button" asChild>
+          <Link to="/contact">
+            Book Now <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function HelpStrip() {
+  return (
+    <section className="help-strip" aria-label="Need help?">
+      <div className="help-inner">
+        <div>
+          <p className="help-title">Need help?</p>
+          <p className="help-copy">
+            Find quick answers on range and charging, or book a demo test drive.
+          </p>
+        </div>
+        <div className="help-links">
+          <Link className="text-link" to="/faq">
+            Read the FAQ <ArrowRight aria-hidden="true" />
+          </Link>
+          <Link className="text-link" to="/contact">
+            Book a test drive <ArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ShowMore({ id, children }: { id: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="show-more">
+      <div id={id} className="show-more-body" hidden={!open}>
+        {children}
+      </div>
+      <button
+        type="button"
+        className="show-more-toggle"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? "Show less" : "Show more"}
+        <ChevronDown aria-hidden="true" data-open={open} />
+      </button>
     </div>
   );
 }
@@ -53,11 +142,6 @@ function SiteHeader({ pathname }: { pathname: string }) {
             </Link>
           ))}
         </nav>
-        <Button className="header-cta" asChild>
-          <Link to="/contact">
-            Book Test Drive <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </Button>
         <Button
           className="menu-toggle"
           variant="ghost"
@@ -98,12 +182,54 @@ function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        <p className="footer-note">Student project. Not an official Mahindra website.</p>
-        <p className="footer-disclosures">
-          *500+ km applies to 79 kWh, Mahindra internal city-driving tests.
-          <br />
-          **20–80% charging time requires a suitable DC fast charger.
-        </p>
+        <div className="footer-columns">
+          <div className="footer-column">
+            <p className="footer-heading">BE 6 SPORTEQ</p>
+            <p className="footer-note">
+              A student project exploring range, charging and road trips for the BE 6.
+            </p>
+          </div>
+          <div className="footer-column">
+            <p className="footer-heading">Explore</p>
+            <ul className="footer-links">
+              <li>
+                <Link to="/">Home</Link>
+              </li>
+              <li>
+                <Link to="/be-6-real-range">Real Range</Link>
+              </li>
+              <li>
+                <Link to="/charging-road-trips">Charging &amp; Trips</Link>
+              </li>
+            </ul>
+          </div>
+          <div className="footer-column">
+            <p className="footer-heading">Support</p>
+            <ul className="footer-links">
+              <li>
+                <Link to="/faq">FAQ</Link>
+              </li>
+              <li>
+                <Link to="/contact">Contact</Link>
+              </li>
+              <li>
+                <Link to="/contact">Book Test Drive</Link>
+              </li>
+            </ul>
+          </div>
+          <div className="footer-column">
+            <p className="footer-heading">Disclosures</p>
+            <p className="footer-disclosures">
+              *500+ km applies to 79 kWh, Mahindra internal city-driving tests.
+              <br />
+              **20–80% charging time requires a suitable DC fast charger.
+            </p>
+          </div>
+        </div>
+        <div className="footer-legal">
+          <p className="footer-note">Student project. Not an official Mahindra website.</p>
+          <p className="footer-note">Demo content only. No details are stored or sent.</p>
+        </div>
       </div>
     </footer>
   );
