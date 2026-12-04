@@ -3692,16 +3692,16 @@ main > div + .section > .wrap {
 
 @media (max-width: 719px) {
   .site-header {
-    position: relative;
-    z-index: 120;
+    position: sticky;
+    top: calc(-1 * var(--header-nav-h));
+    z-index: 220;
     border-bottom: 0;
     background: transparent;
     backdrop-filter: none;
   }
 
   .site-header .header-top {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 220;
     height: 4.35rem;
     padding-inline: 1rem;
@@ -3727,8 +3727,8 @@ main > div + .section > .wrap {
   }
 
   .mobile-menu-toggle {
-    position: absolute;
-    z-index: 240;
+    position: fixed;
+    z-index: 260;
     top: 0.75rem;
     right: 0.85rem;
     display: grid;
