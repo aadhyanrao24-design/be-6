@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
 
-import { CtaBand, PageHeader, photoUrl, Section, SiteFrame } from "@/components/marketing-site";
+import {
+  CtaBand,
+  PageHeader,
+  photoUrl,
+  Section,
+  SiteFrame,
+  TrustLine,
+} from "@/components/marketing-site";
 import { pageHead } from "@/lib/seo";
 import {
   Accordion,
@@ -10,31 +17,36 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
+/**
+ * The five AEO answers from the team's workbook, 48 to 58 words each, written
+ * in plain language for Google's answer box and voice search. They are quoted
+ * here word for word and are also published as FAQPage structured data.
+ */
 const faqs = [
   {
-    question: "What is the real-world range?",
+    question: "What is the real-world range of the Mahindra BE 6?",
     answer:
-      "Mahindra states 400+ km for 59 kWh, 450+ km for 70 kWh and 500+ km for 79 kWh, based on internal city-driving tests. Your range varies with speed, weather and AC use.",
+      "The BE 6 with the 79 kWh battery (the size of its 'fuel tank' of electricity) is rated at 683 km on the official MIDC test. In Autocar India's real-world test, it went about 449 km on one charge: 439 km in city traffic and 459 km on the highway. That's Bengaluru to Coorg with plenty to spare.",
   },
   {
-    question: "How long does charging take?",
+    question: "How long does the BE 6 take to charge?",
     answer:
-      "DC fast charging takes the battery from 20% to 80% in about 20 minutes, subject to a suitable charger and conditions.",
+      "At a fast (DC) charger that is powerful enough for its battery, every BE 6 goes from 20% to 80% in about 20 minutes, roughly a coffee break. At home, an 11.2 kW wall charger fills it from 10% to 100% in 6 to 8 hours, so you can simply charge overnight.",
   },
   {
-    question: "What does it cost per km?",
+    question: "What does the BE 6 cost per km to run?",
     answer:
-      "It depends on your electricity tariff and driving. Divide the cost of a full charge by the kilometres you get from it.",
+      "Charging at home in Bengaluru costs about ₹1.6 per km, at roughly ₹8 per unit of electricity (one unit is one kWh). Public fast chargers work out to about ₹3.9 per km. For comparison, a petrol hatchback doing 15 km per litre costs about ₹7.4 per km at today's Bengaluru petrol price.",
   },
   {
-    question: "What is the battery warranty?",
+    question: "What is the BE 6 battery warranty?",
     answer:
-      "Mahindra offers a lifetime battery warranty to the first registered owner on private registration. If ownership changes, the battery is covered for 10 years or 2,00,000 km from first delivery, whichever is earlier.",
+      "The first private owner of a BE 6 gets a lifetime warranty on its high-voltage battery, the main battery that powers the car (terms apply). If the car is sold, the battery stays covered for 10 years or 2,00,000 km from the original delivery date, whichever comes first.",
   },
   {
-    question: "Is it the best electric SUV for road trips?",
+    question: "Can I take the BE 6 on a highway road trip?",
     answer:
-      "It depends on your route and budget. The BE 6 SPORTEQ offers fast charging and 500+ km real-world range on the 79 kWh version in Mahindra's internal city tests.",
+      "Yes. The BE 6 went about 459 km on the highway in real-world testing, and a fast charger adds 20% to 80% in about 20 minutes. Mahindra's Charge_iN network has 50 highway fast-charging stations, including Hoskote on the Bengaluru–Chennai highway, and the Me4U app finds about 35,000 public charging points.",
   },
 ];
 
@@ -74,6 +86,8 @@ function FAQPage() {
   return (
     <SiteFrame>
       <PageHeader title="BE 6 questions, answered" copy="Range, charging, cost and warranty." />
+
+      <TrustLine />
 
       <Section className="faq-section">
         <Accordion

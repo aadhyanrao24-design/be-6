@@ -1,8 +1,15 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PageHeader, Photo, photoUrl, Section, SiteFrame } from "@/components/marketing-site";
+import {
+  PageHeader,
+  Photo,
+  photoUrl,
+  Section,
+  SiteFrame,
+  TrustLine,
+} from "@/components/marketing-site";
 import { CONTACT_EMAIL, pageHead, PUBLISHER_NAME } from "@/lib/seo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,7 +31,7 @@ export const Route = createFileRoute("/contact")({
       title,
       description,
       path: "/contact",
-      image: photoUrl("frontGraphite", 1200),
+      image: photoUrl("lineup", 1200),
       crumbs: [{ name: "Contact Us", path: "/contact" }],
       extraSchema: [
         {
@@ -46,10 +53,54 @@ export const Route = createFileRoute("/contact")({
 const cities = ["Bengaluru", "Mumbai", "Delhi NCR", "Pune", "Hyderabad", "Chennai"];
 const variants = ["59 kWh", "70 kWh", "79 kWh", "Not sure yet"];
 
+/** yyyy-mm-dd in the visitor's own timezone, not UTC. */
+function isoDate(date: Date) {
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+}
+
 function ContactPage() {
+  const dateRef = useRef<HTMLInputElement>(null);
+  const [dateError, setDateError] = useState("");
   const [city, setCity] = useState("");
   const [variant, setVariant] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  /**
+   * A test drive can only be booked from today up to a year ahead. The bounds
+   * are set after mount rather than rendered, because they depend on today's
+   * date and the server and the browser can be on different days.
+   *
+   * A date input accepts any year the visitor types, including a five-digit
+   * one such as 20000, so min and max are what stop it: the field goes
+   * invalid and the browser blocks the booking. checkDate explains why.
+   */
+  useEffect(() => {
+    const input = dateRef.current;
+    if (!input) return;
+    const today = new Date();
+    const latest = new Date(today);
+    latest.setFullYear(latest.getFullYear() + 1);
+    input.min = isoDate(today);
+    input.max = isoDate(latest);
+  }, []);
+
+  function checkDate(input: HTMLInputElement) {
+    const year = Number(input.value.slice(0, input.value.indexOf("-")));
+    if (input.value && (year < 1000 || year > 9999)) {
+      setDateError("Enter a four-digit year.");
+      input.setCustomValidity("Enter a four-digit year.");
+      return;
+    }
+    if (input.validity.rangeUnderflow) {
+      setDateError("Pick a date from today onwards.");
+    } else if (input.validity.rangeOverflow) {
+      setDateError("Pick a date within the next year.");
+    } else {
+      setDateError("");
+    }
+    input.setCustomValidity("");
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -66,12 +117,14 @@ function ContactPage() {
         copy="Book a demo test drive. Choose a city, a date and the battery you are curious about."
       />
 
+      <TrustLine />
+
       <Section className="contact-section">
         <div className="contact">
           <aside className="contact-aside">
             <Photo
-              name="frontGraphite"
-              alt="Graphite BE 6 SPORTEQ front three-quarter view"
+              name="lineup"
+              alt="Stealth Black and Firestorm Red BE 6 SPORTEQ side by side, seen from above"
               sizes="(min-width: 960px) 40vw, 90vw"
             />
             <ul className="contact-points">
@@ -133,12 +186,18 @@ function ContactPage() {
                     Preferred date
                   </Label>
                   <Input
+                    aria-describedby="preferred-date-hint"
                     className="form-control"
                     id="preferred-date"
                     name="preferred-date"
-                    type="date"
+                    onChange={(event) => checkDate(event.currentTarget)}
+                    ref={dateRef}
                     required
+                    type="date"
                   />
+                  <p className="form-hint" id="preferred-date-hint">
+                    {dateError || "Any date from today up to a year ahead."}
+                  </p>
                 </div>
 
                 <div className="form-field form-field--wide">

@@ -69,6 +69,7 @@ export const photos = {
   driveModes: "dw42628614/BE6_SPORTEQ/KEY_HIGHLIGHTS/Custom_Drive_mode_wide.jpg",
   steering: "dwaf28e99b/BE6_SPORTEQ/KEY_HIGHLIGHTS/ReviveMode_Wide.jpg",
   feCockpit: "dw2eb92025/BE6_SPORTEQ/BE6FE/FE_Cockpit_view_Wide.jpg",
+  lineup: "dwf3bde4fd/BE6_SPORTEQ/BANNERS/BE_6_LATEST_BANNER_Desktop.jpg",
 } as const;
 
 export type PhotoKey = keyof typeof photos;
@@ -113,10 +114,15 @@ export function Photo({
 /* Facts used across pages. Source: mahindraelectricsuv.com           */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Battery packs. Claimed range is the MIDC figure. Only the 79 kWh pack has a
+ * published independent road test, so the other two carry no tested figure
+ * rather than an invented one.
+ */
 export const batteries = [
-  { id: "59", label: "59 kWh", midc: 573, realWorld: "400+", photo: "frontGraphite" as PhotoKey },
-  { id: "70", label: "70 kWh", midc: 651, realWorld: "450+", photo: "rearGraphite" as PhotoKey },
-  { id: "79", label: "79 kWh", midc: 708, realWorld: "500+", photo: "frontRed" as PhotoKey },
+  { id: "59", label: "59 kWh", midc: 557, realWorld: "", photo: "frontGraphite" as PhotoKey },
+  { id: "70", label: "70 kWh", midc: 651, realWorld: "", photo: "rearGraphite" as PhotoKey },
+  { id: "79", label: "79 kWh", midc: 683, realWorld: "449", photo: "frontRed" as PhotoKey },
 ];
 
 export const features: readonly { name: string; copy: string; icon: LucideIcon }[] = [
@@ -360,11 +366,11 @@ function SiteFooter() {
                 </li>
               ))}
               <li>
-                <a href="#about">About this project</a>
+                <Link to="/about">About this project</Link>
               </li>
             </ul>
           </div>
-          <div className="footer-about" id="about">
+          <div className="footer-about">
             <h2 className="footer-heading">About this project</h2>
             <p>
               We are a BBA Marketing student team at{" "}
@@ -390,22 +396,86 @@ function SiteFooter() {
           </div>
           <div className="footer-notes">
             <p>
-              † Claimed range, MIDC certified. * Real-world range from Mahindra internal tests:
-              moderate temperature, city drive with low AC, dry road and optimal drive mode. Highway
-              range may differ. ** DC fast charging needs a suitable fast charger; times vary with
-              battery, charger and conditions. Prices are ex-showroom. Colours on screen are
-              indicative.
+              † Claimed range on the MIDC test cycle. * Autocar India road test of the 79 kWh car:
+              449 km combined, 439 km city, 459 km highway. Only the 79 kWh pack has a published
+              independent test. ** 20–80% on a DC charger rated for that battery; times vary with
+              battery, charger and conditions. ‡ Running cost worked out for Bengaluru in November
+              2026 at about ₹8 a unit, 5.68 km per kWh and a 10% charging loss; public fast
+              charging at ₹22 a unit comes to about ₹3.9 per km. Prices are ex-showroom. Colours on
+              screen are indicative.
             </p>
             <p>
               Student project for Atlas SkillTech University. Not an official Mahindra website and
               not affiliated with Mahindra &amp; Mahindra. Facts and images are from
-              mahindraelectricsuv.com. The test-drive form is a demo: it stores nothing, sends
+              mahindraelectricsuv.com, Mahindra press releases and Autocar India road tests, each
+              listed on the about page. The test-drive form is a demo: it stores nothing, sends
               nothing and asks for no real personal data.
             </p>
           </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Trust line and citable answers                                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Who wrote this page, when it was last checked and where the numbers came
+ * from. It sits inside <main> on purpose: tools that judge expertise and
+ * trust read the main content and throw away the header and footer as
+ * boilerplate, so a byline that lives only in the footer is not counted.
+ */
+export function TrustLine() {
+  return (
+    <div className="trust-line" data-reveal>
+      <p className="trust-byline">
+        Researched and written by <span className="trust-author">{AUTHOR_NAME}</span>. Last reviewed{" "}
+        <time dateTime={UPDATED}>{UPDATED_LABEL}</time>.
+      </p>
+      <p className="trust-sources">
+        Prices, claimed range and warranty terms come from Mahindra&rsquo;s official BE 6 SPORTEQ
+        page at{" "}
+        <a href={SOURCE_URL} rel="noopener noreferrer" target="_blank">
+          mahindraelectricsuv.com
+        </a>{" "}
+        and its press releases, checked on 28 November 2026. According to Autocar India&rsquo;s
+        road test, the 79 kWh car covers about 449 km on a charge, and we quote that tested figure
+        next to the claimed one rather than instead of it.{" "}
+        <Link to="/about">About this project and how we check the facts</Link>.
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Short, self-contained answers. Each block states the question in its
+ * heading and answers it in full in the paragraph, without relying on the
+ * rest of the page, which is what makes a passage quotable on its own.
+ */
+export function QuickAnswers({
+  title = "Straight answers",
+  kicker = "The questions buyers ask",
+  items,
+}: {
+  title?: string;
+  kicker?: string;
+  items: { question: string; answer: string }[];
+}) {
+  return (
+    <Section id="answers" bare>
+      <SectionHead kicker={kicker} title={title} />
+      <div className="answer-grid">
+        {items.map((item) => (
+          <article className="answer-block" key={item.question} data-reveal>
+            <h3 className="answer-question">{item.question}</h3>
+            <p className="answer-copy">{item.answer}</p>
+          </article>
+        ))}
+      </div>
+    </Section>
   );
 }
 
@@ -855,7 +925,9 @@ export function HomeHero() {
               BE 6 SPORTEQ
               <span className="sr-only"> electric SUV: range, charging and road trips</span>
             </h1>
-            <p className="hero-sub">Up to 500+ km real-world range.* From ₹19.45 Lakh.</p>
+            <p className="hero-sub">
+              683 km claimed, 449 km road tested.* From ₹19.45 Lakh.
+            </p>
             <div className="button-row">
               <BookButton />
               <ButtonLink to="/be-6-real-range" tone="ghost">
@@ -893,9 +965,15 @@ export function BatteryCards() {
               </dd>
             </div>
             <div>
-              <dt>Real-world</dt>
+              <dt>Road tested</dt>
               <dd>
-                {battery.realWorld} km<sup>*</sup>
+                {battery.realWorld ? (
+                  <>
+                    {battery.realWorld} km<sup>*</sup>
+                  </>
+                ) : (
+                  <span className="card-untested">Not independently tested</span>
+                )}
               </dd>
             </div>
           </dl>

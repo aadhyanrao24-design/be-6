@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 
 import {
+  TrustLine,
   batteries,
   BookButton,
   ColourPicker,
@@ -19,7 +20,7 @@ import {
 
 const title = "BE 6 SPORTEQ Range | 59, 70 & 79 kWh Compared";
 const description =
-  "Compare BE 6 SPORTEQ range for the 59, 70 and 79 kWh batteries: MIDC claimed range up to 708 km and real-world range up to 500+ km.";
+  "Compare BE 6 (BE 6 SPORTEQ) range for the 59, 70 and 79 kWh batteries: up to 683 km claimed on MIDC and about 449 km in Autocar India road testing.";
 
 export const Route = createFileRoute("/be-6-real-range")({
   head: () =>
@@ -39,6 +40,8 @@ export const Route = createFileRoute("/be-6-real-range")({
           offers: {
             "@type": "Offer",
             price: "1945000",
+            highPrice: "2695000",
+            lowPrice: "1945000",
             priceCurrency: "INR",
             availability: "https://schema.org/PreOrder",
             url: "https://sporteq.lovable.app/be-6-real-range",
@@ -47,8 +50,8 @@ export const Route = createFileRoute("/be-6-real-range")({
           additionalProperty: [
             {
               "@type": "PropertyValue",
-              name: "Real-world range (79 kWh)",
-              value: "500+ km, Mahindra internal city tests",
+              name: "Road-tested range (79 kWh)",
+              value: "About 449 km combined in Autocar India road testing",
             },
             {
               "@type": "PropertyValue",
@@ -74,6 +77,8 @@ function RangePage() {
         position="50% 60%"
       />
 
+      <TrustLine />
+
       <Section id="compare" tone="white">
         <SectionHead kicker="Batteries" title="Compare the range" />
         <div className="compare">
@@ -91,16 +96,61 @@ function RangePage() {
                   </dd>
                 </div>
                 <div className="compare-row">
-                  <dt>Real-world</dt>
+                  <dt>Road tested</dt>
                   <dd>
-                    {battery.realWorld} km<sup>*</sup>
+                    {battery.realWorld ? (
+                      <>
+                        {battery.realWorld} km<sup>*</sup>
+                      </>
+                    ) : (
+                      <span className="card-untested">No independent test published</span>
+                    )}
                   </dd>
                 </div>
               </dl>
             </article>
           ))}
         </div>
-        <p className="fine-print">* Mahindra city tests. Expect less on the highway.</p>
+        <p className="fine-print">
+          † Claimed range on the MIDC test cycle. * Autocar India road test of the 79 kWh car: 449
+          km combined, 439 km in the city and 459 km on the highway. Only the 79 kWh pack has a
+          published independent test, so we quote none for the other two.
+        </p>
+      </Section>
+
+      <Section id="running-cost" bare>
+        <SectionHead
+          kicker="Running cost"
+          title="About ₹1.6 a kilometre"
+          copy="Charged at home in Bengaluru, against about ₹7.4 for a petrol hatchback."
+        />
+        <div className="cost-grid">
+          <div className="cost-item">
+            <p className="cost-value">₹1.6</p>
+            <p className="cost-label">per km, charging at home</p>
+            <p className="cost-note">At about ₹8 a unit on the BESCOM domestic tariff.</p>
+          </div>
+          <div className="cost-item">
+            <p className="cost-value">₹3.9</p>
+            <p className="cost-label">per km, public fast charging</p>
+            <p className="cost-note">At about ₹22 a unit, the usual public DC price.</p>
+          </div>
+          <div className="cost-item cost-item--compare">
+            <p className="cost-value">₹7.4</p>
+            <p className="cost-label">per km, petrol hatchback</p>
+            <p className="cost-note">At 15 km a litre and the November 2026 Bengaluru price.</p>
+          </div>
+        </div>
+        <p className="cost-saving">
+          Charge mostly at home and the BE 6 works out at roughly ₹2 a kilometre once the odd fast
+          charge is counted in, which is about ₹5,400 less than petrol over 1,000 km. The battery
+          itself is covered for life for the first private owner, so the running cost is not traded
+          against a battery bill later.
+        </p>
+        <p className="fine-print">
+          ‡ Worked out for Bengaluru in November 2026 at 5.68 km per kWh, a 10% home-charging loss,
+          and petrol at ₹110.93 a litre. Your own cost depends on your tariff and how you drive.
+        </p>
       </Section>
 
       <Section id="price">
@@ -121,6 +171,21 @@ function RangePage() {
             <div>
               <dt>Battery packs</dt>
               <dd>59, 70 and 79 kWh, depending on variant</dd>
+            </div>
+            <div>
+              <dt>Full range</dt>
+              <dd>₹19.45 Lakh to ₹26.95 Lakh ex-showroom</dd>
+            </div>
+            <div>
+              <dt>Battery rental (BaaS)</dt>
+              <dd>From ₹11.45 Lakh, plus a per-km battery fee: buy the car, rent the battery</dd>
+            </div>
+            <div>
+              <dt>Battery warranty</dt>
+              <dd>
+                Lifetime for the first registered private owner, terms applying. 10 years or
+                2,00,000 km from first delivery if the car is sold.
+              </dd>
             </div>
             <div>
               <dt>Battery-as-a-Service</dt>

@@ -10,17 +10,19 @@ import {
   HighlightCarousel,
   HomeHero,
   PhotoGallery,
+  QuickAnswers,
   photoUrl,
   Section,
   SectionHead,
   SiteFrame,
   StatStrip,
   TextLink,
+  TrustLine,
 } from "@/components/marketing-site";
 
 const title = "BE 6 SPORTEQ | Range, Charging & Test Drive";
 const description =
-  "Mahindra BE 6 SPORTEQ: 500+ km real-world range, 20-80% in about 20 minutes on DC fast charging, from Rs 19.45 Lakh. Book a test drive.";
+  "Mahindra BE 6 (BE 6 SPORTEQ): 683 km claimed range, about 449 km road tested, 20-80% in roughly 20 minutes, about Rs 1.6 per km. From Rs 19.45 Lakh.";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -37,17 +39,17 @@ export const Route = createFileRoute("/")({
             {
               "@type": "ListItem",
               position: 1,
-              name: "59 kWh: 573 km claimed, 400+ km real-world",
+              name: "59 kWh: 557 km claimed (MIDC)",
             },
             {
               "@type": "ListItem",
               position: 2,
-              name: "70 kWh: 651 km claimed, 450+ km real-world",
+              name: "70 kWh: 651 km claimed (MIDC)",
             },
             {
               "@type": "ListItem",
               position: 3,
-              name: "79 kWh: 708 km claimed, 500+ km real-world",
+              name: "79 kWh: 683 km claimed (MIDC), about 449 km in Autocar India road test",
             },
           ],
         },
@@ -61,14 +63,16 @@ function HomePage() {
     <SiteFrame>
       <HomeHero />
 
+      <TrustLine />
+
       <div id="numbers">
         <StatStrip
           label="BE 6 SPORTEQ in numbers"
           stats={[
-            { label: "Real-world range, 79 kWh", value: "500+ km", mark: "*" },
+            { label: "Claimed range, 79 kWh", value: "683 km", mark: "†" },
+            { label: "Road tested, 79 kWh", value: "449 km", mark: "*" },
             { label: "20–80% on DC fast charging", value: "20 min", mark: "**" },
-            { label: "Starting price, ex-showroom", value: "₹19.45 Lakh" },
-            { label: "Variants", value: "8" },
+            { label: "Charging at home, per km", value: "₹1.6", mark: "‡" },
           ]}
         />
       </div>
@@ -144,6 +148,31 @@ function HomePage() {
             file: "home-4.jpg",
             label: "Top-down view of the Infinity Roof",
             fallback: "roofGraphite",
+          },
+        ]}
+      />
+
+      <QuickAnswers
+        items={[
+          {
+            question: "How far does the BE 6 really go on one charge?",
+            answer:
+              "The 79 kWh BE 6 SPORTEQ is rated at 683 km on the official MIDC test. In Autocar India's road test it covered about 449 km on a charge: 439 km in city traffic and 459 km on the highway. That is Bengaluru to Coorg with room to spare.",
+          },
+          {
+            question: "How long does charging take?",
+            answer:
+              "On a DC fast charger powerful enough for its battery, every BE 6 goes from 20% to 80% in about 20 minutes, roughly a coffee break. At home, an 11.2 kW wall charger fills it from 10% to 100% in 6 to 8 hours, so you charge overnight.",
+          },
+          {
+            question: "What does it cost per kilometre?",
+            answer:
+              "Charging at home in Bengaluru works out at about ₹1.6 per km, at roughly ₹8 a unit of electricity. Public fast chargers come to about ₹3.9 per km. A petrol hatchback doing 15 km a litre costs about ₹7.4 per km at today's Bengaluru price.",
+          },
+          {
+            question: "What does the battery warranty cover?",
+            answer:
+              "The first private owner gets a lifetime warranty on the high-voltage battery, the main battery that drives the car, with terms applying. If the car is sold, the battery stays covered for 10 years or 2,00,000 km from the original delivery date, whichever comes first.",
           },
         ]}
       />

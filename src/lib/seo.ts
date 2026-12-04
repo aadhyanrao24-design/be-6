@@ -31,6 +31,12 @@ const organization = {
     address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
   },
   email: CONTACT_EMAIL,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/be6-sporteq-wordmark.png`,
+    caption: "BE 6 SPORTEQ",
+  },
+  foundingDate: "2026-11",
   knowsAbout: [
     "Mahindra BE 6 SPORTEQ",
     "Electric SUV range",
@@ -113,7 +119,9 @@ export function pageHead({
       isPartOf: { "@id": `${SITE_URL}/#website` },
       breadcrumb: { "@id": `${url}#breadcrumb` },
       about: { "@id": `${SITE_URL}/#vehicle` },
-      primaryImageOfPage: image,
+      primaryImageOfPage: { "@type": "ImageObject", url: image, caption: title },
+      image,
+      isAccessibleForFree: true,
       dateModified: UPDATED,
       datePublished: "2026-11-28",
       author: {
@@ -136,6 +144,13 @@ export function pageHead({
       { title },
       { name: "description", content: description },
       { name: "author", content: AUTHOR_NAME },
+      {
+        name: "robots",
+        content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      },
+      { name: "theme-color", content: "#1a1413" },
+      { name: "publisher", content: PUBLISHER_NAME },
+      { name: "date", content: UPDATED },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:image", content: image },

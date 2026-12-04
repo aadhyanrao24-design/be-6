@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 
 import {
+  TrustLine,
   CtaBand,
   FeatureList,
   PageHero,
@@ -23,7 +24,11 @@ const description =
   "BE 6 SPORTEQ charging: 20–80% in about 20 minutes on a DC fast charger, an 11.2 kW home charger option, and a simple way to plan an EV road trip.";
 
 const chargingOptions = [
-  { name: "Charge_iN network", copy: "180 kW Mahindra fast chargers.", icon: icons.Zap },
+  {
+    name: "Charge_iN network",
+    copy: "50 Mahindra stations with 180 kW chargers on highway corridors, open to every EV brand. The first two are Hoskote on NH75 out of Bengaluru and Murthal on NH44 out of Delhi, and Mahindra is aiming for 250 stations by December 2027.",
+    icon: icons.Zap,
+  },
   { name: "Me4U app", copy: "About 35,000 public points.", icon: icons.MapPin },
   { name: "Home charging", copy: "11.2 kW wall charger option.", icon: icons.House },
 ];
@@ -92,8 +97,11 @@ function ChargingPage() {
           { label: "Range added in 20 minutes", value: "300 km", mark: "**" },
           { label: "Home charger option", value: "11.2 kW" },
           { label: "Public points in Me4U", value: "35,000" },
+          { label: "Charge_iN highway stations", value: "50" },
         ]}
       />
+
+      <TrustLine />
 
       <Section id="ways-to-charge" tone="white">
         <div className="split">

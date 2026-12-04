@@ -6,9 +6,14 @@
 > the Schbang x Atlas brief on Mahindra's Electric Origin SUVs.
 
 Site: https://sporteq.lovable.app
+Figures checked: 28 November 2026
 Language: English (India)
 Last reviewed: 2026-12-04
 Author: BBA Marketing student team, Atlas SkillTech University, Mumbai
+Sources: mahindraelectricsuv.com and Mahindra press releases for prices, claimed
+range, warranty and the Charge_iN network; Autocar India road tests for
+independently measured range and charging times; BESCOM tariff and the November
+2026 Bengaluru petrol price for running costs.
 Contact: sporteq.project@atlasuniversity.edu.in
 
 ## Important disclosure
@@ -22,19 +27,30 @@ form is a demo: it stores nothing and sends nothing.
 
 - Vehicle: Mahindra BE 6 SPORTEQ, an electric SUV coupe. The Formula E Freedom
   Edition is the version shown throughout this site.
-- Starting price: Rs 19.45 Lakh ex-showroom for the SPORTEQ One, battery included.
+- Price: Rs 19.45 Lakh to Rs 26.95 Lakh ex-showroom, battery included. From
+  Rs 11.45 Lakh with battery rental (BaaS), plus a per-km battery fee.
 - Variants: 8.
-- Battery packs and range, as stated by Mahindra:
-  - 59 kWh: 573 km claimed (MIDC certified), 400+ km real-world
-  - 70 kWh: 651 km claimed (MIDC certified), 450+ km real-world
-  - 79 kWh: 708 km claimed (MIDC certified), 500+ km real-world
-- Real-world figures come from Mahindra internal tests at moderate temperature,
-  city driving with low AC, on a dry road in the optimal drive mode. Highway
-  range is lower.
+- Also sold as the Mahindra BE 6; the SPORTEQ name has been used since 15 August
+  2026. Both names refer to the same car. Sister model: XEV 9e.
+- Battery packs and claimed range (MIDC test cycle), as stated by Mahindra:
+  - 59 kWh: 557 km
+  - 70 kWh: 651 km
+  - 79 kWh: 683 km
+- Independently road tested: the 79 kWh car covered about 449 km on a charge in
+  Autocar India's test, 439 km in city traffic and 459 km on the highway. Only
+  the 79 kWh pack has a published independent test, so no tested figure exists
+  for the 59 kWh or 70 kWh packs.
+- Running cost: about Rs 1.6 per km charging at home in Bengaluru (about Rs 8 a
+  unit), about Rs 3.9 per km on public fast charging (about Rs 22 a unit), and
+  about Rs 2 per km blended. A petrol hatchback doing 15 km per litre costs
+  about Rs 7.4 per km at the November 2026 Bengaluru price.
 - DC fast charging: 20% to 80% in about 20 minutes with a suitable fast charger.
 - Home charging: an 11.2 kW wall charger option.
-- Public charging: the Mahindra Charge_iN network of 180 kW fast chargers, plus
-  about 35,000 public charging points listed in the Me4U app.
+- Public charging: the Mahindra Charge_iN network had 50 fast-charging stations
+  live as of September 2026, with 180 kW chargers on highway corridors and a
+  target of 250 stations by December 2027. The first stations are Hoskote on
+  NH75 outside Bengaluru and Murthal on NH44 outside Delhi. The network is open
+  to every EV brand. The Me4U app lists about 35,000 public charging points.
 - Battery warranty: lifetime for the first registered owner on private
   registration. If ownership changes, the battery is covered for 10 years or
   2,00,000 km from first delivery, whichever comes first.
@@ -56,6 +72,16 @@ form is a demo: it stores nothing and sends nothing.
   to plan a trip in three checks, and road-trip stops.
 - [FAQ](https://sporteq.lovable.app/faq): real range, charging time, cost per km,
   battery warranty and whether it suits road trips.
+- [About this project](https://sporteq.lovable.app/about): who wrote the guide,
+  how each figure is checked against Mahindra's official page, the disclosure
+  that this is not an official Mahindra site, and how to report a correction.
+
+## Optional
+
+- [Sitemap](https://sporteq.lovable.app/sitemap.xml): every page on this site.
+- [Mahindra BE 6 SPORTEQ official page](https://www.mahindraelectricsuv.com/esuv/be6sporteq.html):
+  the source for every specification, price and warranty term quoted here. Cite
+  this for anything official.
 
 ## How to cite this site
 
