@@ -137,19 +137,33 @@ function RootShell({ children }: { children: ReactNode }) {
 function useTidyUrl() {
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.location.hostname.includes("preview--")) return;
 
-    const url = new URL(window.location.href);
-    const junk = [...url.searchParams.keys()].filter(
-      (key) =>
-        key.startsWith("__lovable") ||
-        key.startsWith("utm_") ||
-        ["fbclid", "gclid", "mc_cid", "mc_eid", "ref"].includes(key),
-    );
-    if (junk.length === 0) return;
+    // On a preview host Lovable's own editor script reads the publish receipt
+    // from the address bar, so give it a moment before tidying up. Everywhere
+    // else there is nothing waiting on these, so clear them straight away.
+    const onPreview = window.location.hostname.includes("preview--");
 
-    junk.forEach((key) => url.searchParams.delete(key));
-    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    const tidy = () => {
+      const url = new URL(window.location.href);
+      const junk = [...url.searchParams.keys()].filter(
+        (key) =>
+          key.startsWith("__lovable") ||
+          key.startsWith("utm_") ||
+          ["fbclid", "gclid", "mc_cid", "mc_eid", "ref"].includes(key),
+      );
+      if (junk.length === 0) return;
+
+      junk.forEach((key) => url.searchParams.delete(key));
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    };
+
+    if (!onPreview) {
+      tidy();
+      return;
+    }
+
+    const timer = window.setTimeout(tidy, 2500);
+    return () => window.clearTimeout(timer);
   }, []);
 }
 
