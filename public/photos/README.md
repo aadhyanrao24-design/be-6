@@ -1,7 +1,8 @@
 # Photo spaces
 
-Drop photos here with these exact names and they replace the dashed
-"Photo space" boxes on the site. JPG, about 1600 px wide, works best.
+Each photo space on the site shows an official Mahindra photo for now.
+Drop a photo here with one of these exact names and it replaces that one.
+JPG, about 1600 px wide, works best.
 
 | File | Where it shows |
 |---|---|

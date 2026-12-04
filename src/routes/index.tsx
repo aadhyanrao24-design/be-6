@@ -99,10 +99,26 @@ function HomePage() {
         kicker="Gallery"
         title="Up close"
         slots={[
-          { file: "home-1.jpg", label: "Main gallery photo" },
-          { file: "home-2.jpg", label: "Detail photo" },
-          { file: "home-3.jpg", label: "Detail photo" },
-          { file: "home-4.jpg", label: "Wide photo" },
+          {
+            file: "home-1.jpg",
+            label: "Black BE 6 SPORTEQ from above, rear view",
+            fallback: "topRearGraphite",
+          },
+          {
+            file: "home-2.jpg",
+            label: "Front wheel and headlamp detail",
+            fallback: "wheelGraphite",
+          },
+          {
+            file: "home-3.jpg",
+            label: "BE steering wheel and driver display",
+            fallback: "steering",
+          },
+          {
+            file: "home-4.jpg",
+            label: "Top-down view of the Infinity Roof",
+            fallback: "roofGraphite",
+          },
         ]}
       />
 

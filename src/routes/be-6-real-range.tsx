@@ -123,9 +123,17 @@ function RangePage() {
         kicker="Gallery"
         title="In the details"
         slots={[
-          { file: "product-1.jpg", label: "Exterior photo" },
-          { file: "product-2.jpg", label: "Interior photo" },
-          { file: "product-3.jpg", label: "Detail photo" },
+          {
+            file: "product-1.jpg",
+            label: "Graphite BE 6 SPORTEQ, front three-quarter",
+            fallback: "frontGraphiteSide",
+          },
+          { file: "product-2.jpg", label: "Dual-screen race-ready cockpit", fallback: "feCockpit" },
+          {
+            file: "product-3.jpg",
+            label: "Roof spoiler and rear side detail",
+            fallback: "sideDetailGraphite",
+          },
         ]}
       />
 

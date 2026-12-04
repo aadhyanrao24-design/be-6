@@ -59,6 +59,15 @@ export const photos = {
   seats: "dwe7ad0cf8/BE6_SPORTEQ/BE6FE/FE_EliteView_Wide.jpg",
   drift: "dw60f0be03/BE6_SPORTEQ/KEY_HIGHLIGHTS/BE6_Sporteq_Drift.jpg",
   platform: "dw453f775a/BE6_SPORTEQ/KEY_HIGHLIGHTS/Suspension_wide.jpg",
+  topRearGraphite: "dw84505e30/BE6_SPORTEQ/GALLERY/LS_CineCameraActor43_112_0000.png",
+  frontGraphiteSide: "dw7178e3a2/BE6_SPORTEQ/GALLERY/LS_CineCameraActor3_397_0000.png",
+  sideDetailGraphite: "dw8ef04811/BE6_SPORTEQ/GALLERY/LS_CineCameraActor11_357_0000.png",
+  wheelGraphite: "dw76045f3f/BE6_SPORTEQ/GALLERY/LS_CineCameraActor29_687_0000.png",
+  roofGraphite: "dw52369e00/BE6_SPORTEQ/GALLERY/LS_CineCameraActor18_190_0000.png",
+  maia: "dwf5c209fc/BE6_SPORTEQ/KEY_HIGHLIGHTS/Hey_MAIA_Wide.jpg",
+  driveModes: "dw42628614/BE6_SPORTEQ/KEY_HIGHLIGHTS/Custom_Drive_mode_wide.jpg",
+  steering: "dwaf28e99b/BE6_SPORTEQ/KEY_HIGHLIGHTS/ReviveMode_Wide.jpg",
+  feCockpit: "dw2eb92025/BE6_SPORTEQ/BE6FE/FE_Cockpit_view_Wide.jpg",
 } as const;
 
 export type PhotoKey = keyof typeof photos;
@@ -910,45 +919,56 @@ export function ColourPicker() {
 }
 
 /**
- * A space for a photo the team will add later. Put the file in public/photos/
- * with the name shown (for example public/photos/home-1.jpg) and it appears
- * here. Until then a dashed placeholder marks the space.
+ * A photo space. A file in public/photos/ with the name given (for example
+ * public/photos/home-1.jpg) is shown first. Without one, the official photo
+ * named in `fallback` is shown; without that, a dashed placeholder.
  */
 export function PhotoSlot({
   file,
   label,
+  fallback,
   className,
 }: {
   file: string;
   label: string;
+  fallback?: PhotoKey | undefined;
   className?: string;
 }) {
   const ref = useRef<HTMLImageElement>(null);
-  const [ready, setReady] = useState(false);
+  const [state, setState] = useState<"trying" | "local" | "fallback" | "empty">("trying");
+
+  const fail = () => setState(fallback ? "fallback" : "empty");
 
   useEffect(() => {
     const img = ref.current;
-    if (img?.complete && img.naturalWidth > 0) setReady(true);
+    if (!img?.complete) return;
+    if (img.naturalWidth > 0) setState("local");
+    else fail();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
-    <figure className={cn("photo-slot", className)} data-ready={ready}>
-      <img
-        ref={ref}
-        src={`/photos/${file}`}
-        alt={label}
-        loading="lazy"
-        decoding="async"
-        onLoad={(event) => setReady(event.currentTarget.naturalWidth > 0)}
-        onError={() => setReady(false)}
-      />
-      {ready ? null : (
+    <figure className={cn("photo-slot", className)} data-state={state}>
+      {state === "fallback" && fallback ? (
+        <Photo name={fallback} alt={label} sizes="(min-width: 900px) 50vw, 100vw" />
+      ) : (
+        <img
+          ref={ref}
+          src={`/photos/${file}`}
+          alt={label}
+          loading="lazy"
+          decoding="async"
+          onLoad={(event) => (event.currentTarget.naturalWidth > 0 ? setState("local") : fail())}
+          onError={fail}
+        />
+      )}
+      {state === "empty" || (state === "trying" && !fallback) ? (
         <figcaption className="photo-slot-empty">
           <ImagePlus aria-hidden="true" />
           <span className="photo-slot-label">{label}</span>
           <span className="photo-slot-file">photos/{file}</span>
         </figcaption>
-      )}
+      ) : null}
     </figure>
   );
 }
@@ -963,14 +983,20 @@ export function PhotoGallery({
   id?: string;
   kicker?: string;
   title: string;
-  slots: { file: string; label: string }[];
+  slots: { file: string; label: string; fallback?: PhotoKey }[];
 }) {
   return (
     <Section id={id} bare>
       <SectionHead kicker={kicker} title={title} />
       <div className={`gallery gallery--${slots.length}`}>
         {slots.map((slot) => (
-          <PhotoSlot key={slot.file} file={slot.file} label={slot.label} className="gallery-item" />
+          <PhotoSlot
+            key={slot.file}
+            file={slot.file}
+            label={slot.label}
+            fallback={slot.fallback}
+            className="gallery-item"
+          />
         ))}
       </div>
     </Section>

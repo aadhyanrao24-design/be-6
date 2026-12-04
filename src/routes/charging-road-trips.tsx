@@ -128,10 +128,14 @@ function ChargingPage() {
       <PhotoGallery
         id="photos"
         kicker="Gallery"
-        title="On the road"
+        title="Tech for the trip"
         slots={[
-          { file: "guide-1.jpg", label: "Charging photo" },
-          { file: "guide-2.jpg", label: "Road-trip photo" },
+          {
+            file: "guide-1.jpg",
+            label: "Custom Drive Mode on the centre screen",
+            fallback: "driveModes",
+          },
+          { file: "guide-2.jpg", label: "TEQ_Talk with Google Gemini on screen", fallback: "maia" },
         ]}
       />
 

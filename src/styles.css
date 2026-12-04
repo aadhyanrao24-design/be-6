@@ -2011,10 +2011,6 @@ main > div + .section > .wrap {
   object-fit: cover;
 }
 
-.photo-slot[data-ready="false"] img {
-  visibility: hidden;
-}
-
 .photo-slot-empty {
   position: absolute;
   inset: 0;
@@ -2114,4 +2110,19 @@ main > div + .section > .wrap {
 .nav-link,
 .footer-links a {
   min-width: 2.75rem;
+}
+
+.photo-slot img {
+  position: absolute;
+  inset: 0;
+}
+
+.photo-slot[data-state="trying"] img,
+.photo-slot[data-state="empty"] img {
+  visibility: hidden;
+}
+
+.photo-slot[data-state="fallback"] img,
+.photo-slot[data-state="local"] img {
+  visibility: visible;
 }
