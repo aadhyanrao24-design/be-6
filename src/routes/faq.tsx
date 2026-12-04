@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { createFileRoute, useRouterState } from "@tanstack/react-router";
 
 import { CtaBand, PageHeader, Section, SiteFrame } from "@/components/marketing-site";
 import {
@@ -76,17 +77,31 @@ export const Route = createFileRoute("/faq")({
 });
 
 function FAQPage() {
+  const hash = useRouterState({ select: (state) => state.location.hash });
+  const [openItem, setOpenItem] = useState("faq-0");
+  useEffect(() => {
+    if (/^faq-\d$/.test(hash)) setOpenItem(hash);
+  }, [hash]);
+
   return (
     <SiteFrame>
-      <PageHeader
-        title="BE 6 questions, answered"
-        copy="Short answers on range, charging, running cost and the battery warranty."
-      />
+      <PageHeader title="BE 6 questions, answered" copy="Range, charging, cost and warranty." />
 
       <Section className="faq-section">
-        <Accordion className="faq-list" type="single" collapsible defaultValue="faq-0">
+        <Accordion
+          className="faq-list"
+          type="single"
+          collapsible
+          value={openItem}
+          onValueChange={setOpenItem}
+        >
           {faqs.map((faq, index) => (
-            <AccordionItem className="faq-item" value={`faq-${index}`} key={faq.question}>
+            <AccordionItem
+              id={`faq-${index}`}
+              className="faq-item"
+              value={`faq-${index}`}
+              key={faq.question}
+            >
               <AccordionTrigger className="faq-trigger">{faq.question}</AccordionTrigger>
               <AccordionContent className="faq-answer">{faq.answer}</AccordionContent>
             </AccordionItem>
@@ -98,7 +113,6 @@ function FAQPage() {
         photo="rearGraphite"
         alt="Graphite BE 6 SPORTEQ from the rear"
         title="Still have a question?"
-        copy="Ask it on a test drive."
       />
     </SiteFrame>
   );

@@ -4,7 +4,9 @@ import {
   CtaBand,
   FeatureList,
   PageHero,
+  PhotoGallery,
   HighlightCarousel,
+  icons,
   Photo,
   photoUrl,
   Section,
@@ -19,37 +21,15 @@ const description =
   "BE 6 SPORTEQ charging: 20–80% in about 20 minutes on a DC fast charger, an 11.2 kW home charger option, and a simple way to plan an EV road trip.";
 
 const chargingOptions = [
-  {
-    name: "DC fast charging",
-    copy: "20% to 80% in about 20 minutes on a suitable fast charger, adding up to 300 km of range.",
-  },
-  {
-    name: "Charge_iN network",
-    copy: "Mahindra's own network had 50 stations and 200 charging points, all 180 kW, as of September 2026.",
-  },
-  {
-    name: "Public chargers in Me4U",
-    copy: "Find about 35,000 public charging points through the Me4U app.",
-  },
-  {
-    name: "Home charging",
-    copy: "Add the 11.2 kW wall charger for overnight top-ups.",
-  },
+  { name: "Charge_iN network", copy: "180 kW Mahindra fast chargers.", icon: icons.Zap },
+  { name: "Me4U app", copy: "About 35,000 public points.", icon: icons.MapPin },
+  { name: "Home charging", copy: "11.2 kW wall charger option.", icon: icons.House },
 ];
 
 const steps = [
-  {
-    title: "Map your route",
-    copy: "Set the destination and note the long stretches between towns.",
-  },
-  {
-    title: "Mark your stops",
-    copy: "Find fast chargers on the way in Me4U and plan a break at each one.",
-  },
-  {
-    title: "Allow for conditions",
-    copy: "Speed, heat and AC use all cut range, so keep a margin.",
-  },
+  { title: "Map your route", icon: icons.RouteIcon },
+  { title: "Mark charging stops", icon: icons.MapPin },
+  { title: "Keep a range margin", icon: icons.Thermometer },
 ];
 
 export const Route = createFileRoute("/charging-road-trips")({
@@ -74,7 +54,7 @@ function ChargingPage() {
         photo="charging"
         alt="Grey BE 6 SPORTEQ plugged into a charger in a dark studio"
         title="Charging guide"
-        copy="How to charge the BE 6 SPORTEQ at home and on the highway, and how to plan a road trip."
+        copy="At home or on the highway."
         position="55% 50%"
       />
 
@@ -99,9 +79,6 @@ function ChargingPage() {
           </div>
           <div className="split-text">
             <h2 className="h2">Ways to charge</h2>
-            <p className="lede">
-              At home overnight, or on the highway in the time it takes to eat.
-            </p>
             <FeatureList items={chargingOptions} />
           </div>
         </div>
@@ -109,16 +86,16 @@ function ChargingPage() {
 
       <Section id="trip-plan">
         <SectionHead
+          kicker="Before you go"
           title="Plan your trip"
-          copy="Three checks before a long drive."
           action={<TextLink to="/faq">Charging FAQs</TextLink>}
         />
         <ol className="steps">
-          {steps.map((step, index) => (
-            <li className="step" key={step.title}>
+          {steps.map(({ title, icon: Icon }, index) => (
+            <li className="step" key={title}>
               <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
+              <Icon className="step-icon" aria-hidden="true" />
+              <h3>{title}</h3>
             </li>
           ))}
         </ol>
@@ -132,23 +109,29 @@ function ChargingPage() {
           {
             photo: "topDownRed",
             title: "Set off with a full charge",
-            copy: "Charge overnight at home before a long day out.",
           },
           {
             photo: "frontRed",
             title: "Stop at a fast charger",
-            copy: "Up to 300 km of range in about 20 minutes.**",
           },
           {
             photo: "drift",
             title: "Pick your drive mode",
-            copy: "Custom Drive Mode sets power, steering and suspension.",
           },
           {
             photo: "rearRed",
             title: "Keep a margin",
-            copy: "Speed, heat and AC use all cut range.",
           },
+        ]}
+      />
+
+      <PhotoGallery
+        id="photos"
+        kicker="Gallery"
+        title="On the road"
+        slots={[
+          { file: "guide-1.jpg", label: "Charging photo" },
+          { file: "guide-2.jpg", label: "Road-trip photo" },
         ]}
       />
 
@@ -156,7 +139,6 @@ function ChargingPage() {
         photo="topRed"
         alt="Red BE 6 SPORTEQ seen from above in a dark studio"
         title="Try a longer drive"
-        copy="Book a test drive and ask about charging at your dealer."
       />
     </SiteFrame>
   );

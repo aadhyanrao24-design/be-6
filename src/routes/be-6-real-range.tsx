@@ -7,6 +7,7 @@ import {
   CtaBand,
   FeatureList,
   PageHero,
+  PhotoGallery,
   photoUrl,
   Section,
   SectionHead,
@@ -40,15 +41,12 @@ function RangePage() {
         photo="sideRed"
         alt="Red BE 6 SPORTEQ side view in a dark studio"
         title="BE 6 SPORTEQ"
-        copy="Three battery packs, eight variants, from ₹19.45 Lakh. Here is the range, the price and what you get."
+        copy="Three batteries. Eight variants. From ₹19.45 Lakh."
         position="50% 60%"
       />
 
       <Section id="compare" tone="white">
-        <SectionHead
-          title="Compare the batteries"
-          copy="Claimed range comes from the MIDC test cycle. Real-world range comes from Mahindra's own city tests."
-        />
+        <SectionHead kicker="Batteries" title="Compare the range" />
         <div className="compare">
           {batteries.map((battery) => (
             <article
@@ -73,11 +71,7 @@ function RangePage() {
             </article>
           ))}
         </div>
-        <p className="note-box">
-          Real-world figures come from Mahindra internal tests at moderate temperature, city driving
-          with low AC, on a dry road in the optimal drive mode. Expect less at highway speeds, in
-          heat, or with the AC working hard.
-        </p>
+        <p className="fine-print">* Mahindra city tests. Expect less on the highway.</p>
       </Section>
 
       <Section id="price">
@@ -85,9 +79,7 @@ function RangePage() {
           <div className="split-text">
             <h2 className="h2">Price</h2>
             <p className="price-value">₹19.45 Lakh</p>
-            <p className="lede">
-              Starting ex-showroom price for the SPORTEQ One, with the battery included.
-            </p>
+            <p className="lede">Ex-showroom, battery included.</p>
             <div className="button-row">
               <BookButton />
             </div>
@@ -115,8 +107,8 @@ function RangePage() {
 
       <Section id="features" tone="white">
         <SectionHead
+          kicker="Features"
           title="What you get"
-          copy="The highlights Mahindra lists for the SPORTEQ."
           action={<TextLink to="/charging-road-trips">Charging &amp; road trips</TextLink>}
         />
         <FeatureList />
@@ -126,11 +118,21 @@ function RangePage() {
         <ColourPicker />
       </Section>
 
+      <PhotoGallery
+        id="photos"
+        kicker="Gallery"
+        title="In the details"
+        slots={[
+          { file: "product-1.jpg", label: "Exterior photo" },
+          { file: "product-2.jpg", label: "Interior photo" },
+          { file: "product-3.jpg", label: "Detail photo" },
+        ]}
+      />
+
       <CtaBand
         photo="rearRed"
         alt="Rear of a red BE 6 SPORTEQ with its tail-light bar glowing"
         title="Feel the range for yourself"
-        copy="Take the BE 6 SPORTEQ out on roads you know."
       />
     </SiteFrame>
   );

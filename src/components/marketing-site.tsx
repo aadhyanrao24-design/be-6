@@ -1,5 +1,35 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
+import {
+  Armchair,
+  ArrowLeft,
+  ArrowRight,
+  BatteryCharging,
+  BookOpen,
+  Car,
+  ChevronDown,
+  ChevronRight,
+  CircleHelp,
+  Gauge,
+  House,
+  ImagePlus,
+  IndianRupee,
+  Lightbulb,
+  MapPin,
+  MessageSquareText,
+  MonitorSmartphone,
+  Mountain,
+  Palette,
+  PlugZap,
+  Route as RouteIcon,
+  ShieldCheck,
+  Sparkles,
+  Speaker,
+  Thermometer,
+  Waves,
+  Wrench,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 
 import { cn } from "@/lib/utils";
@@ -79,33 +109,21 @@ export const batteries = [
   { id: "79", label: "79 kWh", midc: 708, realWorld: "500+", photo: "frontRed" as PhotoKey },
 ];
 
-export const features = [
-  {
-    name: "Coast-to-coast Digital Cockpit",
-    copy: "Three connected displays run across the dashboard.",
-  },
-  { name: "Racing Tan Interiors", copy: "Leatherette upholstery with a Light Beige headliner." },
-  {
-    name: "TEQ_Talk with Google Gemini",
-    copy: "Ask for things in plain language, like the nearest café.",
-  },
-  { name: "Harman Kardon Audio", copy: "1400 watts through 16 speakers, with Dolby Atmos." },
-  { name: "Infinity Roof & LightMeUp", copy: "Ambient lighting in 16 million hues." },
-  {
-    name: "Intelligent Adaptive Suspension",
-    copy: "Adjusts to the road for ride comfort and control.",
-  },
-  {
-    name: "Drift Mode & Custom Drive Mode",
-    copy: "Set your own power, steering and suspension feel.",
-  },
-  { name: "Secure 360 Pro", copy: "360° monitoring, live location tracking and a dashcam." },
-] as const;
+export const features: readonly { name: string; copy: string; icon: LucideIcon }[] = [
+  { name: "Coast-to-coast cockpit", copy: "Three connected screens.", icon: MonitorSmartphone },
+  { name: "Racing Tan interiors", copy: "Leatherette, beige headliner.", icon: Armchair },
+  { name: "TEQ_Talk with Gemini", copy: "Ask in plain language.", icon: MessageSquareText },
+  { name: "Harman Kardon audio", copy: "16 speakers, Dolby Atmos.", icon: Speaker },
+  { name: "Infinity Roof", copy: "16 million ambient hues.", icon: Lightbulb },
+  { name: "Adaptive suspension", copy: "Reads the road for you.", icon: Waves },
+  { name: "Drift & Custom modes", copy: "Your power, your steering.", icon: Gauge },
+  { name: "Secure 360 Pro", copy: "360° view and a dashcam.", icon: ShieldCheck },
+];
 
 /** The five pages, always visible in one row under the logo. Product and Guide
  * also open a short dropdown of shortcuts to sections on that page. */
-type SubLink = { label: string; hash: string };
-type Page = { label: string; to: string; sections?: SubLink[] };
+type SubLink = { label: string; hint: string; hash: string; icon: LucideIcon };
+type Page = { label: string; to: string; icon?: LucideIcon; hint?: string; sections?: SubLink[] };
 
 const pages: Page[] = [
   { label: "Home", to: "/" },
@@ -113,22 +131,39 @@ const pages: Page[] = [
   {
     label: "Product",
     to: "/be-6-real-range",
+    icon: Car,
+    hint: "The whole car",
     sections: [
-      { label: "Compare batteries", hash: "compare" },
-      { label: "Price and variants", hash: "price" },
-      { label: "What you get", hash: "features" },
+      { label: "Batteries", hint: "Range by pack", hash: "compare", icon: BatteryCharging },
+      { label: "Price", hint: "From ₹19.45 Lakh", hash: "price", icon: IndianRupee },
+      { label: "Features", hint: "What you get", hash: "features", icon: Sparkles },
+      { label: "Colours", hint: "Pick a shade", hash: "colours", icon: Palette },
     ],
   },
   {
     label: "Guide",
     to: "/charging-road-trips",
+    icon: BookOpen,
+    hint: "Charging made easy",
     sections: [
-      { label: "Ways to charge", hash: "ways-to-charge" },
-      { label: "Plan your trip", hash: "trip-plan" },
-      { label: "Road-trip stops", hash: "road-trip" },
+      { label: "Ways to charge", hint: "Home and highway", hash: "ways-to-charge", icon: PlugZap },
+      { label: "Plan a trip", hint: "Three checks", hash: "trip-plan", icon: RouteIcon },
+      { label: "Road-trip stops", hint: "On the way", hash: "road-trip", icon: Mountain },
     ],
   },
-  { label: "FAQ", to: "/faq" },
+  {
+    label: "FAQ",
+    to: "/faq",
+    icon: CircleHelp,
+    hint: "All questions",
+    sections: [
+      { label: "Real range", hint: "Per battery", hash: "faq-0", icon: Gauge },
+      { label: "Charging time", hint: "DC fast charging", hash: "faq-1", icon: Zap },
+      { label: "Cost per km", hint: "Running cost", hash: "faq-2", icon: IndianRupee },
+      { label: "Warranty", hint: "Battery cover", hash: "faq-3", icon: Wrench },
+      { label: "Road trips", hint: "Long drives", hash: "faq-4", icon: MapPin },
+    ],
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -241,15 +276,24 @@ function SiteHeader({ pathname }: { pathname: string }) {
               </Link>
               <ul id={menuId} className="nav-menu">
                 <li>
-                  <Link to={page.to} onClick={() => setOpen(null)}>
-                    Overview
-                  </Link>
+                  <MenuLink
+                    to={page.to}
+                    icon={page.icon ?? Car}
+                    label={`All of ${page.label}`}
+                    hint={page.hint ?? ""}
+                    onPick={() => setOpen(null)}
+                  />
                 </li>
                 {page.sections.map((section) => (
                   <li key={section.hash}>
-                    <Link to={page.to} hash={section.hash} onClick={() => setOpen(null)}>
-                      {section.label}
-                    </Link>
+                    <MenuLink
+                      to={page.to}
+                      hash={section.hash}
+                      icon={section.icon}
+                      label={section.label}
+                      hint={section.hint}
+                      onPick={() => setOpen(null)}
+                    />
                   </li>
                 ))}
               </ul>
@@ -261,11 +305,40 @@ function SiteHeader({ pathname }: { pathname: string }) {
   );
 }
 
+function MenuLink({
+  to,
+  hash,
+  icon: Icon,
+  label,
+  hint,
+  onPick,
+}: {
+  to: string;
+  hash?: string;
+  icon: LucideIcon;
+  label: string;
+  hint: string;
+  onPick: () => void;
+}) {
+  return (
+    <Link className="menu-link" to={to} {...(hash ? { hash } : {})} onClick={onPick}>
+      <span className="menu-icon" aria-hidden="true">
+        <Icon />
+      </span>
+      <span className="menu-text">
+        <span className="menu-label">{label}</span>
+        <span className="menu-hint">{hint}</span>
+      </span>
+      <ChevronRight className="menu-arrow" aria-hidden="true" />
+    </Link>
+  );
+}
+
 function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <div className="panel footer-panel">
+        <div className="footer-panel">
           <div className="footer-top">
             <Link className="brand" to="/" aria-label="BE 6 SPORTEQ home">
               <Wordmark />
@@ -360,7 +433,7 @@ export function Section({
   bare = false,
 }: {
   children: ReactNode;
-  id?: string;
+  id?: string | undefined;
   className?: string;
   /** Content sits straight on the page background, with no panel. */
   bare?: boolean;
@@ -505,7 +578,7 @@ export function StatStrip({
   return (
     <section className="section stat-section" aria-label={label}>
       <div className="wrap">
-        <dl className="panel stat-grid" data-reveal>
+        <dl className="stat-grid" data-reveal>
           {stats.map((stat) => (
             <div className="stat" key={stat.label}>
               <dt className="stat-label">{stat.label}</dt>
@@ -524,14 +597,19 @@ export function StatStrip({
 export function FeatureList({
   items = features,
 }: {
-  items?: readonly { name: string; copy: string }[];
+  items?: readonly { name: string; copy: string; icon: LucideIcon }[];
 }) {
   return (
     <ul className="feature-list">
-      {items.map((item) => (
-        <li className="feature-item" key={item.name}>
-          <h3 className="feature-name">{item.name}</h3>
-          <p className="feature-copy">{item.copy}</p>
+      {items.map(({ name, copy, icon: Icon }) => (
+        <li className="feature-item" key={name}>
+          <span className="feature-icon" aria-hidden="true">
+            <Icon />
+          </span>
+          <div>
+            <h3 className="feature-name">{name}</h3>
+            <p className="feature-copy">{copy}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -548,7 +626,7 @@ export function CtaBand({
   photo: PhotoKey;
   alt: string;
   title: string;
-  copy: string;
+  copy?: string;
   position?: string;
   image?: string;
 }) {
@@ -566,7 +644,7 @@ export function CtaBand({
           <div className="cta-shade" aria-hidden="true" />
           <div className="cta-content">
             <h2 className="h2">{title}</h2>
-            <p className="lede">{copy}</p>
+            {copy ? <p className="lede">{copy}</p> : null}
             <BookButton />
           </div>
         </div>
@@ -586,7 +664,7 @@ export function Collage({
 }: {
   kicker?: string;
   title: string;
-  copy: string;
+  copy?: string;
   images: [
     { name: PhotoKey; alt: string; position?: string },
     { name: PhotoKey; alt: string; position?: string },
@@ -598,11 +676,11 @@ export function Collage({
   return (
     <section className="section">
       <div className="wrap">
-        <div className={cn("panel collage", reverse && "collage--reverse")} data-reveal>
+        <div className={cn("collage", reverse && "collage--reverse")} data-reveal>
           <div className="collage-text">
             {kicker ? <p className="kicker">{kicker}</p> : null}
             <h2 className="h2">{title}</h2>
-            <p className="lede">{copy}</p>
+            {copy ? <p className="lede">{copy}</p> : null}
             {actions ? <div className="action-stack">{actions}</div> : null}
           </div>
           <div className="collage-stack">
@@ -633,7 +711,7 @@ export function HighlightCarousel({
   id?: string;
   title: string;
   kicker?: string;
-  items: { photo: PhotoKey; title: string; copy: string; position?: string }[];
+  items: { photo: PhotoKey; title: string; copy?: string; position?: string }[];
 }) {
   const trackRef = useRef<HTMLOListElement>(null);
   const [atStart, setAtStart] = useState(true);
@@ -704,7 +782,7 @@ export function HighlightCarousel({
             />
             <div className="highlight-text">
               <h3 className="highlight-title">{item.title}</h3>
-              <p className="highlight-copy">{item.copy}</p>
+              {item.copy ? <p className="highlight-copy">{item.copy}</p> : null}
             </div>
           </li>
         ))}
@@ -830,3 +908,73 @@ export function ColourPicker() {
     </div>
   );
 }
+
+/**
+ * A space for a photo the team will add later. Put the file in public/photos/
+ * with the name shown (for example public/photos/home-1.jpg) and it appears
+ * here. Until then a dashed placeholder marks the space.
+ */
+export function PhotoSlot({
+  file,
+  label,
+  className,
+}: {
+  file: string;
+  label: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const img = ref.current;
+    if (img?.complete && img.naturalWidth > 0) setReady(true);
+  }, []);
+
+  return (
+    <figure className={cn("photo-slot", className)} data-ready={ready}>
+      <img
+        ref={ref}
+        src={`/photos/${file}`}
+        alt={label}
+        loading="lazy"
+        decoding="async"
+        onLoad={(event) => setReady(event.currentTarget.naturalWidth > 0)}
+        onError={() => setReady(false)}
+      />
+      {ready ? null : (
+        <figcaption className="photo-slot-empty">
+          <ImagePlus aria-hidden="true" />
+          <span className="photo-slot-label">{label}</span>
+          <span className="photo-slot-file">photos/{file}</span>
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+/** Four photo spaces in an offset layout, for photos added later. */
+export function PhotoGallery({
+  id,
+  kicker,
+  title,
+  slots,
+}: {
+  id?: string;
+  kicker?: string;
+  title: string;
+  slots: { file: string; label: string }[];
+}) {
+  return (
+    <Section id={id} bare>
+      <SectionHead kicker={kicker} title={title} />
+      <div className={`gallery gallery--${slots.length}`}>
+        {slots.map((slot) => (
+          <PhotoSlot key={slot.file} file={slot.file} label={slot.label} className="gallery-item" />
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export const icons = { Zap, MapPin, House, Thermometer, RouteIcon };

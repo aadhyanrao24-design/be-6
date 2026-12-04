@@ -7,6 +7,7 @@ import {
   CtaBand,
   HighlightCarousel,
   HomeHero,
+  PhotoGallery,
   photoUrl,
   Section,
   SectionHead,
@@ -54,7 +55,6 @@ function HomePage() {
       <Collage
         kicker="Cockpit"
         title="Three screens. One driver."
-        copy="A coast-to-coast digital cockpit, Racing Tan interiors and ambient light in 16 million hues."
         images={[
           { name: "dashboard", alt: "Three-screen digital cockpit of the BE 6 SPORTEQ" },
           { name: "cabin", alt: "Racing Tan cabin seen from the rear seats" },
@@ -74,28 +74,35 @@ function HomePage() {
           {
             photo: "decal",
             title: "Freedom decal",
-            copy: "A tricolour decal celebrating India's racing ambition.",
           },
           {
             photo: "wheel",
             title: "R20 alloy wheels",
-            copy: "Larger wheels for a race-ready stance.",
           },
           {
             photo: "seats",
             title: "Formula E seats",
-            copy: "Exclusive badging with illuminated detailing.",
           },
           {
             photo: "drift",
             title: "Drift Mode",
-            copy: "Turns off ESP for controlled drifting in suitable conditions.",
           },
           {
             photo: "platform",
             title: "Adaptive suspension",
-            copy: "Adjusts to the road for comfort and control.",
           },
+        ]}
+      />
+
+      <PhotoGallery
+        id="gallery"
+        kicker="Gallery"
+        title="Up close"
+        slots={[
+          { file: "home-1.jpg", label: "Main gallery photo" },
+          { file: "home-2.jpg", label: "Detail photo" },
+          { file: "home-3.jpg", label: "Detail photo" },
+          { file: "home-4.jpg", label: "Wide photo" },
         ]}
       />
 
@@ -112,7 +119,6 @@ function HomePage() {
         photo="rearRed"
         alt="Rear of a red BE 6 SPORTEQ with its tail-light bar glowing"
         title="Feel it on the road"
-        copy="Pick a city and a date for a test drive."
         position="50% 60%"
       />
     </SiteFrame>
