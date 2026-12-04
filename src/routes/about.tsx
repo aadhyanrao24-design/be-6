@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import {
   PageMeta,
+  ReadMoreText,
   CtaBand,
   PageHeader,
   photoUrl,
@@ -68,17 +69,8 @@ function AboutPage() {
       <Section id="disclosure" bare>
         <SectionHead kicker="Important" title="Independent student project" />
         <div className="prose">
-          <p>
-            This is coursework, not Mahindra&rsquo;s official website. The project is not
-            affiliated with, endorsed by or sponsored by Mahindra &amp; Mahindra. Product names
-            and trademarks belong to their respective owners.
-          </p>
-          <p>
-            The contact-page test-drive form is a demonstration only. It does not send or store
-            submissions; do not enter real personal details. For binding specifications, prices
-            or warranty decisions, check Mahindra&rsquo;s official material or contact an
-            authorised dealer.
-          </p>
+          <p><ReadMoreText text="This is coursework, not Mahindra’s official website. The project is not affiliated with, endorsed by or sponsored by Mahindra & Mahindra. Product names and trademarks belong to their respective owners." /></p>
+          <p><ReadMoreText text="The contact-page test-drive form is a demonstration only. It does not send or store submissions; do not enter real personal details. For binding specifications, prices or warranty decisions, check Mahindra’s official material or contact an authorised dealer." /></p>
           <p className="prose-byline">Written by {AUTHOR_NAME}.</p>
         </div>
       </Section>
