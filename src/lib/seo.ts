@@ -60,7 +60,17 @@ const vehicle = {
   "@type": "Car",
   "@id": `${SITE_URL}/#vehicle`,
   name: "Mahindra BE 6 SPORTEQ",
-  brand: { "@type": "Brand", name: "Mahindra" },
+  brand: {
+    "@type": "Brand",
+    name: "Mahindra",
+    sameAs: [
+      "https://www.instagram.com/mahindraelectricsuvs/",
+      "https://www.youtube.com/@mahindraelectricsuvs/",
+      "https://x.com/mahindraesuvs",
+      "https://www.facebook.com/MahindraElectricOriginSUVs",
+      "https://www.linkedin.com/company/mahindraelectricsuvs",
+    ],
+  },
   model: "BE 6 SPORTEQ",
   bodyType: "SUV coupé",
   fuelType: "Electric",
