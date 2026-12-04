@@ -124,7 +124,7 @@ function HomePage() {
           {
             question: "What does the Mahindra BE 6 battery warranty cover?",
             answer:
-              "Mahindra states that the BE 6 high-voltage traction battery is covered for the lifetime of the first private owner, subject to the warranty's terms and conditions. The high-voltage battery is the main rechargeable pack that powers the electric motor; this is the component the lifetime statement refers to, not an unlimited warranty on every vehicle part. If the car is sold to a subsequent owner, the battery warranty is stated as 10 years or 2,00,000 km from the original delivery date, whichever comes first. Check the warranty booklet and the terms for the exact eligibility, exclusions and transfer conditions that apply to the specific variant and purchase.",
+              "The Mahindra BE 6 battery warranty depends on who owns the vehicle. For the first private owner, Mahindra states that the high-voltage traction battery is covered for the owner's lifetime, subject to the warranty terms. This lifetime cover applies to the main battery pack that powers the electric motor; it is not a lifetime warranty on the entire vehicle or every electrical component. If the car is transferred to a subsequent owner, the stated battery cover is 10 years or 2,00,000 km from the original delivery date, whichever comes first. Before purchase or resale, check the warranty booklet for eligibility, exclusions, servicing requirements and the exact transfer conditions applicable to the vehicle and variant.",
           },
         ]}
       />
