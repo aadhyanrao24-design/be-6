@@ -476,6 +476,26 @@ export function PageMeta() {
   );
 }
 
+
+function sentenceParts(value: string) {
+  return value.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map((part) => part.trim()).filter(Boolean) ?? [value];
+}
+
+/** Keeps the first two sentences visible and places supporting detail behind a native disclosure. */
+export function ReadMoreText({ text, label = "Read more" }: { text: string; label?: string }) {
+  const parts = sentenceParts(text);
+  if (parts.length <= 2) return <>{text}</>;
+  return (
+    <>
+      {parts.slice(0, 2).join(" ")}{" "}
+      <details className="read-more">
+        <summary>{label}</summary>
+        <span>{parts.slice(2).join(" ")}</span>
+      </details>
+    </>
+  );
+}
+
 /**
  * Short, self-contained answers. Each block states the question in its
  * heading and answers it in full in the paragraph, without relying on the
@@ -497,7 +517,7 @@ export function QuickAnswers({
         {items.map((item) => (
           <article className="answer-block" key={item.question} data-reveal>
             <h3 className="answer-question">{item.question}</h3>
-            <p className="answer-copy">{item.answer}</p>
+            <p className="answer-copy"><ReadMoreText text={item.answer} /></p>
           </article>
         ))}
       </div>
@@ -637,7 +657,7 @@ export function SectionHead({
       <div className="section-head-text">
         {kicker ? <p className="kicker">{kicker}</p> : null}
         <h2 className="h2">{title}</h2>
-        {copy ? <p className="lede">{copy}</p> : null}
+        {copy ? <p className="lede"><ReadMoreText text={copy} /></p> : null}
       </div>
       {action ? <div className="section-head-action">{action}</div> : null}
     </div>
@@ -674,7 +694,7 @@ export function PageHero({
           <div className="page-hero-shade" aria-hidden="true" />
           <div className="page-hero-content">
             <h1 className="h1">{title}</h1>
-            <p className="lede">{copy}</p>
+            <p className="lede"><ReadMoreText text={copy} /></p>
           </div>
         </div>
       </div>
