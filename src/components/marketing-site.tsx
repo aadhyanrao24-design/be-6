@@ -462,11 +462,17 @@ export function PageMeta() {
           credentials, the first-hand checking and the sources. The longer
           explanation folds away under it so a phone is not swamped. */}
       <p className="page-meta-line">
-        This independent BE 6 SPORTEQ buyer guide is researched and written by {AUTHOR_NAME}.
-        Published <time dateTime="2026-11-28">28 November 2026</time> and last reviewed{" "}
-        <time dateTime={UPDATED}>{UPDATED_LABEL}</time>, it compares the 59, 70 and 79 kWh battery
-        packs, separates Mahindra&rsquo;s MIDC range claims from Autocar India&rsquo;s 79 kWh road
-        test, and explains Bengaluru charging costs and battery-warranty conditions.
+        This BE 6 SPORTEQ buyer guide is an independent student project researched and written
+        by {AUTHOR_NAME}, a BBA Marketing student team at Atlas SkillTech University, Mumbai.
+        Published <time dateTime="2026-11-28">28 November 2026</time> and reviewed{" "}
+        <time dateTime={UPDATED}>{UPDATED_LABEL}</time>, it compares all three battery packs,
+        distinguishes Mahindra&rsquo;s certified MIDC figures from Autocar India&rsquo;s independent
+        79 kWh road test, and shows how Bengaluru home and public charging affect estimated cost
+        per kilometre. We identify which figures are manufacturer claims, which come from a
+        published road test and which are our own calculations. The guide also explains the
+        first-private-owner battery warranty and the different cover stated for later owners.
+        It is a student buyer guide, not a Mahindra publication or a substitute for the vehicle
+        specification sheet, live charger information or the written warranty booklet.
       </p>
       <details className="page-meta-more">
         <summary>How we checked this page</summary>
